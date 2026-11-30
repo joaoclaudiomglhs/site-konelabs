@@ -2,6 +2,7 @@ import { Clientes, Contato, Faq, Hero, Projetos, Servicos, Sobre } from "@/compo
 import JsonLd from "@/components/JsonLd";
 import PageLoader from "@/components/PageLoader";
 import { contato, faq, hero, servicos } from "@/content/site";
+import type { Viewport } from "next";
 import { siteNome, siteUrl } from "@/lib/site";
 
 // Organizacao, site e perguntas frequentes, com os mesmos dados que aparecem na pagina.
@@ -41,9 +42,16 @@ const dados = {
   ],
 };
 
+// Teste do tema claro: so a home usa. O marcador .tema-claro troca os tokens em :root (ver globals.css),
+// entao header, rodape e fundo animado acompanham sem mudar as outras paginas.
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
+};
+
 export default function Home() {
   return (
-    <>
+    <div className="tema-claro">
       <PageLoader />
       <JsonLd data={dados} />
       <Hero />
@@ -53,6 +61,6 @@ export default function Home() {
       <Sobre />
       <Faq />
       <Contato />
-    </>
+    </div>
   );
 }
