@@ -4,9 +4,10 @@ Documento único com todas as regras de interface, experiência e motion para pr
 
 ## 1. Identidade visual
 
-- Cor primária: #02FF55.
-- Cor de fundo: #0F0F0F, usada como base da interface.
-- Superfícies e divisores: tons escuros e cinzas neutros.
+- Cor da marca: #02FF55. No site, que usa tema claro, ela fica no símbolo, nas ilustrações e em pequenos detalhes gráficos. Em texto, ícones, bordas de estado, foco e no botão principal, o site usa o verde de interface #007A33.
+- Por que dois verdes: #02FF55 tem contraste de 1,4:1 no branco e reprova no WCAG AA. #007A33 tem 5,5:1 no branco (texto, ícones e foco) e 5,5:1 com texto branco por cima. Nunca usar #02FF55 em texto ou foco sobre fundo claro.
+- Cor de fundo do site: #FFFFFF. A proposta comercial continua no tema escuro, com fundo #0F0F0F.
+- Superfícies e divisores: cinzas neutros claros no site, tons escuros na proposta.
 - Divisores: linhas finas em tons de cinza para separar seções, grupos de informações e conteúdos relacionados.
 - Verde: usar exclusivamente em detalhes de destaque, como ícones, pequenos indicadores, bordas pontuais, estados ativos e elementos de ênfase.
 - Nunca usar verde como fundo de blocos, cards, seções ou grandes superfícies.
@@ -15,16 +16,31 @@ Documento único com todas as regras de interface, experiência e motion para pr
 
 ### Estética de superfícies
 
-- Menu com blur no fundo: o cabeçalho fixo usa fundo escuro translúcido (#0F0F0F com cerca de 55% de opacidade) e backdrop-filter com blur de 20px. O blur faz parte da estética da Konelabs e deve ser mantido em todo menu fixo, inclusive no menu mobile.
-- Noise em todo background, sempre: o fundo da página, o header, os cards, os blocos de logo e os controles levam uma textura de ruído fina e de baixa opacidade (cerca de 5% a 7%). Nenhuma superfície fica lisa. O noise fica atrás do conteúdo, não recebe cliques e nunca prejudica a leitura. No código, use o token `--noise` como primeira camada do `background` de qualquer superfície nova.
-- Cards de destaque em cinza mais claro: para destacar um card (por exemplo números, a ação de contato principal ou resultados), usar uma superfície cinza mais clara que a padrão (#212121, com borda #3A3A3A). Cards comuns usam #151515. Usar com moderação: só alguns cards por tela ficam em destaque.
+- Menu com blur no fundo: o cabeçalho fixo usa fundo translúcido (no site, branco com cerca de 72% de opacidade; na proposta, #0F0F0F com cerca de 55%) e backdrop-filter com blur de 20px. O blur faz parte da estética da Konelabs e deve ser mantido em todo menu fixo, inclusive no menu mobile.
+- Noise em todo background, sempre: o fundo da página, o header, os cards, os blocos de logo e os controles levam uma textura de ruído fina e de baixa opacidade (cerca de 5% a 7% em ruído claro no tema escuro, cerca de 4% em ruído escuro no tema claro). Nenhuma superfície fica lisa. O noise fica atrás do conteúdo, não recebe cliques e nunca prejudica a leitura. No código, use o token `--noise` como primeira camada do `background` de qualquer superfície nova.
+- Cards de destaque: para destacar um card (por exemplo números, a ação de contato principal ou resultados), usar uma superfície que se separa da padrão. No site, #F0F0F0 com borda #CFCFCF, e cards comuns em #F7F7F7. Na proposta, #212121 com borda #3A3A3A, e cards comuns em #151515. Usar com moderação: só alguns cards por tela ficam em destaque.
 
-### Tokens compartilhados entre site e proposta comercial
+### Tokens do site (tema claro, em app/globals.css)
+
+Contrastes medidos sobre #FFFFFF.
+
+- Fundo #FFFFFF, superfície #F7F7F7, superfície 2 #F0F0F0, destaque #F0F0F0.
+- Linhas #E4E4E4, linha suave #EDEDED, linha forte #CFCFCF.
+- Texto #0F0F0F (19,4:1), texto de apoio #5C5C5C (6,7:1), texto corrido em blocos #2E2E2E.
+- Verde de interface #007A33 (5,5:1), com hover #006B2D (6,7:1) só no botão principal. Texto sobre o verde: branco (token `--on-accent`).
+- Erro #C62828 (5,6:1).
+- Logo do header com texto escuro: public/logo-konelabs-escuro.svg.
+- O fundo animado e as ilustrações dos serviços continuam desenhados nos tons escuros e são invertidos por filtro CSS no site, para manter um só desenho.
+
+### Tokens da proposta comercial (tema escuro)
 
 - Fundo #0F0F0F, superfície #151515, superfície 2 #1B1B1B, destaque #212121.
 - Linhas #2B2B2B, linha suave #212121, linha forte #3A3A3A.
 - Texto #EDEDED, texto de apoio #A3A3A3, texto corrido em blocos #CFCFCF.
-- Verde #02FF55, com hover #4DFF82 só no botão principal.
+- Verde #02FF55, com hover #4DFF82 só no botão principal, e texto #0F0F0F sobre o verde.
+
+### Comum às duas peças
+
 - Raio de 14px em cards, 12px em blocos de logo e mídia, 10px em botões e controles.
 
 ## 2. Regras gerais de conteúdo e componentes
@@ -51,7 +67,7 @@ Documento único com todas as regras de interface, experiência e motion para pr
 - Não posicionar tags ao lado dos títulos.
 - Tags, quando usadas, ficam somente antes dos títulos H2, sem ícones decorativos e sem substituir a hierarquia.
 - Na proposta comercial, por decisão do cliente, as tags acima dos títulos foram removidas. Nesse projeto, não usar tags.
-- No site, as tags continuam antes dos H2, no estilo de tag da proposta: pílula com borda #2B2B2B, ponto verde e texto em Space Mono 12px, caixa alta, cinza.
+- No site, as tags continuam antes dos H2, no estilo de tag da proposta: pílula com borda na cor de linha do tema, ponto verde e texto em Space Mono 12px, caixa alta, cinza.
 - Usar capitalização de frase por padrão e evitar texto todo em caixa alta, exceto rótulos pequenos de apoio.
 
 ### Sem numeração de itens
@@ -81,8 +97,8 @@ Documento único com todas as regras de interface, experiência e motion para pr
 - Manter estados claros: padrão, hover, foco, ativo, pressionado, desabilitado, carregando, sucesso, erro, vazio e selecionado, quando aplicáveis.
 - Foco sempre visível.
 - Botão principal evidente. Ações secundárias não competem com um botão preenchido: usar links, ações terciárias ou controles mais discretos.
-- Botões no padrão da proposta: cantos de 10px, fundo de superfície, borda #2B2B2B e ícone verde. No hover, borda verde e subida de 2px com mola.
-- Botão principal: verde preenchido com texto #0F0F0F, só na ação mais importante da tela (no site, falar no WhatsApp). O botão do menu usa o estilo padrão.
+- Botões no padrão da proposta: cantos de 10px, fundo de superfície, borda na cor de linha do tema e ícone verde. No hover, borda verde e subida de 2px com mola.
+- Botão principal: verde preenchido, só na ação mais importante da tela (no site, falar no WhatsApp). No site, #007A33 com texto branco; na proposta, #02FF55 com texto #0F0F0F. O botão do menu usa o estilo padrão.
 - Cards interativos sobem 3px com mola no hover e clareiam a borda. Ícones de card ficam em verde, sem caixa em volta.
 - Evitar modal para toda interação. Preferir edição em linha, seções expansivas ou painéis contextuais quando preservarem melhor o fluxo.
 
@@ -134,7 +150,7 @@ Imagens, cronogramas e resultados:
 - Space Mono para detalhes: rótulos pequenos, metadados, números de apoio, códigos e legendas técnicas. Não usar Space Mono em texto corrido nem em títulos.
 - Em documentos Word, usar Inter quando instalada. Sem ela, o Word troca por uma fonte do sistema.
 - Títulos em Inter peso 600, espaçamento de letras entre -0,01em e -0,02em e entrelinha de 1,1 a 1,2. Corpo com entrelinha de 1,65.
-- Rótulos em Space Mono: 12px, caixa alta, espaçamento de letras 0,04em, cor #A3A3A3. Usar em metadados (cliente, ano, setor), títulos de listas (aplicações, setores) e nomes de canais de contato. Números de sequência em Space Mono 700, verde.
+- Rótulos em Space Mono: 12px, caixa alta, espaçamento de letras 0,04em, cor de texto de apoio (#5C5C5C no site, #A3A3A3 na proposta). Usar em metadados (cliente, ano, setor), títulos de listas (aplicações, setores) e nomes de canais de contato. Números de sequência em Space Mono 700, verde.
 - No site, as fontes vêm dos pacotes @fontsource-variable/inter e @fontsource/space-mono, sem depender de serviço externo.
 
 ## 10. Motion e animações
@@ -243,6 +259,7 @@ Sequência e animação:
 - Teclado, foco visível, nomes acessíveis, rótulos e contraste verificados.
 - Sem emojis, sem travessão longo, sem bordas laterais em cards arredondados, sem verde em grandes áreas.
 - Resultado de validação informado com honestidade.
-- Menu com blur no fundo, noise em todas as superfícies e cards de destaque em cinza mais claro.
-- Site e proposta comercial com os mesmos tokens, fontes (Inter e Space Mono), botões e cards.
+- Menu com blur no fundo, noise em todas as superfícies e cards de destaque.
+- Site (tema claro) e proposta comercial (tema escuro) com a mesma estrutura de tokens, fontes (Inter e Space Mono), botões e cards.
+- Nenhum texto ou foco em #02FF55 sobre fundo claro.
 - Nenhum item enumerado em listas, menus, serviços, setores ou etapas.

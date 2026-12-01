@@ -26,7 +26,7 @@ export default function Header() {
       <div className="container header-inner">
         <Link href="/" className="header-logo" aria-label="Konelabs, página inicial">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-konelabs.svg" alt="Konelabs" width={120} height={28} />
+          <img src="/logo-konelabs-escuro.svg" alt="Konelabs" width={120} height={28} />
         </Link>
 
         <nav className="header-nav" aria-label="Principal">
