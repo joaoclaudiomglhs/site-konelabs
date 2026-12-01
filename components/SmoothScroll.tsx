@@ -22,7 +22,12 @@ export default function SmoothScroll() {
     };
     frame = requestAnimationFrame(raf);
 
+    // O menu mobile pede para pausar a rolagem suave enquanto esta aberto.
+    const onTravar = (e: Event) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start());
+    window.addEventListener("kl:travar-rolagem", onTravar);
+
     return () => {
+      window.removeEventListener("kl:travar-rolagem", onTravar);
       cancelAnimationFrame(frame);
       lenis.destroy();
       lenisRef.current = null;

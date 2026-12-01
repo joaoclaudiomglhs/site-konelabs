@@ -126,7 +126,7 @@ export function Servicos({ cabecalho = true }: SecaoProps) {
           {servicos.map((s) => {
             return (
               <RevealItem as="li" key={s.id}>
-                <article className="service">
+                <article className="service" id={`servico-${s.id}`}>
                   <ServiceArt tipo={s.icone} />
                   <div>
                     <h3>{s.titulo}</h3>
