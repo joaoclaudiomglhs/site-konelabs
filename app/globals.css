@@ -1622,12 +1622,9 @@ html.menu-aberto {
   }
 }
 
-/* Rodape */
+/* Rodape: tema claro, como o resto do site */
 .footer {
-  --text: #ffffff;
-  --text-muted: #e1dfe7;
-  --accent-ink: var(--accent-light);
-  background: var(--noise) 0 0 / var(--noise-size), #101011;
+  background: var(--noise) 0 0 / var(--noise-size), var(--bg);
   border-top: 1px solid var(--line);
   padding-block: 32px;
   font-size: 14px;
