@@ -91,6 +91,9 @@ export default function Header() {
   // Indicador que desliza entre os itens do menu desktop: segue o item sob o mouse, com foco ou com painel aberto.
   // A pagina atual nao e destacada.
   const trackRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
   const [hovered, setHovered] = useState<string | null>(null);
   const [rects, setRects] = useState<Record<string, { x: number; w: number }>>({});
@@ -109,6 +112,22 @@ export default function Header() {
       novo[chave] = { x: r.left - base, w: r.width };
     }
     setRects(novo);
+
+    // Largura da barra depois de rolar: os links no centro e, dos dois lados, o maior entre a logo
+    // e o botao Contato, mais o espaco entre colunas e o espaco interno. Assim os links continuam
+    // centralizados e a barra abraca o conteudo.
+    const header = headerRef.current;
+    const logo = logoRef.current;
+    const cta = ctaRef.current;
+    if (header && logo && cta) {
+      const inner = logo.parentElement as HTMLElement;
+      const estilo = getComputedStyle(inner);
+      const gap = parseFloat(estilo.columnGap) || 0;
+      const pad = parseFloat(estilo.getPropertyValue("--menu-pad-rolado")) || 0;
+      const lado = Math.max(logo.offsetWidth, cta.offsetWidth);
+      const largura = Math.ceil(track.offsetWidth + 2 * lado + 2 * gap + 2 * pad);
+      header.style.setProperty("--menu-largura", `${largura}px`);
+    }
   }, []);
 
   useLayoutEffect(() => {
@@ -118,6 +137,8 @@ export default function Header() {
     // Remede quando a fonte carrega ou a largura muda.
     const ro = new ResizeObserver(medir);
     ro.observe(track);
+    if (logoRef.current) ro.observe(logoRef.current);
+    if (ctaRef.current) ro.observe(ctaRef.current);
     document.fonts?.ready.then(medir);
     return () => ro.disconnect();
   }, [medir]);
@@ -219,7 +240,7 @@ export default function Header() {
   };
 
   return (
-    <header className="header" data-scrolled={rolado} data-menu-aberto={mobileAberto || undefined}>
+    <header ref={headerRef} className="header" data-scrolled={rolado} data-menu-aberto={mobileAberto || undefined}>
       <div className="container header-inner">
         {/* Superficie flutuante que aparece ao rolar; a largura do menu se ajusta no CSS (data-scrolled) */}
         <m.div
@@ -230,7 +251,7 @@ export default function Header() {
           transition={transicao}
         />
 
-        <Link href="/" className="header-logo" aria-label="Konelabs, página inicial">
+        <Link ref={logoRef} href="/" className="header-logo" aria-label="Konelabs, página inicial">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-konelabs-tema-claro.svg" alt="Konelabs" width={120} height={28} />
         </Link>
@@ -341,7 +362,7 @@ export default function Header() {
           </div>
         </nav>
 
-        <Link className="btn btn-primary header-contato" href={ctaProjeto.href} aria-current={isCurrent(ctaProjeto.href) ? "page" : undefined}>
+        <Link ref={ctaRef} className="btn btn-primary header-contato" href={ctaProjeto.href} aria-current={isCurrent(ctaProjeto.href) ? "page" : undefined}>
           Contato
           <ArrowRight className="btn-icon icon-right" size={18} aria-hidden="true" />
         </Link>

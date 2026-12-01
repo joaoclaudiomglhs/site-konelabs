@@ -400,14 +400,19 @@ button {
   align-items: center;
   gap: 16px;
   min-height: 58px;
-  padding-inline: 14px;
-  transition: max-width var(--spring-duration) var(--spring);
+  /* Espaco interno da barra depois de rolar; o Header.tsx usa o mesmo valor para calcular a largura */
+  --menu-pad-rolado: 20px;
+  transition:
+    max-width var(--spring-duration) var(--spring),
+    padding-inline var(--spring-duration) var(--spring);
 }
 
-/* Ao rolar, o menu fica mais estreito e ganha a superficie flutuante */
+/* Ao rolar, a barra encolhe ate a largura dos itens (logo, links e Contato), calculada em
+   Header.tsx e passada em --menu-largura, e ganha a superficie flutuante */
 @media (min-width: 1001px) {
   .header[data-scrolled="true"] .header-inner {
-    max-width: min(920px, calc(100% - 2 * var(--gutter)));
+    max-width: min(var(--menu-largura, 1120px), calc(100% - 2 * var(--gutter)));
+    padding-inline: var(--menu-pad-rolado);
   }
 }
 
@@ -706,11 +711,10 @@ html.menu-aberto {
   .header-inner {
     grid-template-columns: 1fr auto;
     width: calc(100% - 2 * var(--gutter));
-    padding: 4px 8px 4px 16px;
+    padding: 4px clamp(10px, 2.6vw, 16px);
     border: 1px solid transparent;
     border-radius: 999px;
     transition:
-      width var(--spring-duration) var(--spring),
       border-color 0.25s var(--ease),
       background-color 0.25s var(--ease),
       box-shadow 0.25s var(--ease);
@@ -724,15 +728,6 @@ html.menu-aberto {
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
     box-shadow: var(--shadow-float);
-  }
-
-  .header[data-scrolled="true"] .header-inner {
-    width: calc(100% - 2 * var(--gutter) - 16px);
-  }
-
-  .header[data-scrolled="true"] .mobile-nav {
-    left: calc(var(--gutter) + 8px);
-    right: calc(var(--gutter) + 8px);
   }
 
   .header-nav,

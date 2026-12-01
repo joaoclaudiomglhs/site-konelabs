@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contato, navRodape, rodape } from "@/content/site";
+import { navRodape, rodape } from "@/content/site";
 
 export default function Footer() {
   return (
@@ -20,9 +20,6 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
-        <a href={contato.site} target="_blank" rel="noreferrer">
-          {contato.pessoa}
-        </a>
       </div>
     </footer>
   );
