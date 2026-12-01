@@ -1,4 +1,4 @@
-import { contato, faq, hero, projetos, servicos, sobre } from "@/content/site";
+import { areaAtendida, contato, faq, perfis, hero, projetos, servicos, sobre } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 
 // llms.txt (llmstxt.org): resumo em Markdown para assistentes de IA, gerado do mesmo conteudo do site.
@@ -17,6 +17,8 @@ export function GET() {
     `> ${hero.descricao}`,
     "",
     `${sobre.texto} Empresa fundada em 2018 por ${contato.pessoa}.`,
+    "",
+    `Área atendida: ${areaAtendida.texto}`,
     "",
     "## Serviços",
     "",
@@ -42,6 +44,7 @@ export function GET() {
     "",
     `- E-mail: ${contato.email}`,
     `- Telefone e WhatsApp: ${contato.telefone}`,
+    ...perfis.map((p) => `- ${p.nome}: ${p.url}`),
     "",
   ];
   return new Response(linhas.join("\n"), {

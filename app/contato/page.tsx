@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import { Contato, Faq } from "@/components/Sections";
-import { chamadaContato, contato } from "@/content/site";
+import { areaAtendida, chamadaContato, contato } from "@/content/site";
 import { metadadosPagina, siteNome, siteUrl } from "@/lib/site";
 
 const descricao = "Solicite uma proposta da Konelabs para desenvolvimento de sites, software sob medida ou consultoria SEO e GEO.";
@@ -25,7 +25,7 @@ const dados = {
       contactType: "sales",
       email: contato.email,
       telephone: contato.telefone,
-      areaServed: "BR",
+      areaServed: areaAtendida.schema,
       availableLanguage: "Portuguese",
     },
   },

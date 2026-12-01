@@ -2,7 +2,7 @@ import { Clientes, Contato, Faq, Hero, Projetos, Servicos, Sobre } from "@/compo
 import HeroArt from "@/components/HeroArt";
 import JsonLd from "@/components/JsonLd";
 import PageLoader from "@/components/PageLoader";
-import { contato, faq, hero, rodape, servicos } from "@/content/site";
+import { areaAtendida, contato, faq, hero, perfis, rodape, servicos } from "@/content/site";
 import { siteNome, siteUrl } from "@/lib/site";
 
 // Organizacao, site e perguntas frequentes, com os mesmos dados que aparecem na pagina.
@@ -21,7 +21,8 @@ const dados = {
       taxID: rodape.cnpj,
       email: contato.email,
       telephone: contato.telefone,
-      areaServed: { "@type": "Country", name: "Brasil" },
+      areaServed: areaAtendida.schema,
+      sameAs: perfis.map((p) => p.url),
       knowsAbout: [...servicos.map((s) => s.titulo), "Sistemas SaaS", "Produtos digitais", "Inteligência artificial"],
       founder: { "@type": "Person", name: contato.pessoa, url: contato.site },
       // Mesmos servicos da pagina /servicos, para buscadores e assistentes de IA ligarem a empresa ao que ela oferece.
