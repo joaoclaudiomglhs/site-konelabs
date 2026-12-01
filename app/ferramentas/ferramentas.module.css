@@ -1,0 +1,53 @@
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 440px));
+  gap: 16px;
+  list-style: none;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-bottom: var(--section-y);
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  height: 100%;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--noise) var(--surface);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--line-strong);
+  background-color: var(--surface-raised);
+}
+
+.card h2,
+.card p {
+  margin: 0;
+}
+
+.card h2 {
+  font-size: 1.35rem;
+}
+
+.card p {
+  color: var(--text-muted);
+}
+
+.icone,
+.acao svg {
+  color: var(--accent-ink);
+}
+
+.acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-weight: 600;
+}

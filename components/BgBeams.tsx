@@ -65,7 +65,7 @@ export default function BgBeams() {
           const ddx = (u - mx) * aspect;
           const ddy = v - my;
           L += Math.exp(-(ddx * ddx + ddy * ddy) * 22) * 0.38 * act; // brilho suave ao redor do cursor
-          L = L > 0.18 ? Math.min((L - 0.18) / 0.82, 1) : 0; // corta os tons baixos: a maior parte da tela fica escura
+          L = L > 0.18 ? Math.min((L - 0.18) / 0.82, 1) : 0; // corta os tons baixos: mantém a maior parte do fundo uniforme
           const q = L * (PAL.length - 1);
           let c = Math.floor(q);
           if (q - c > B4[(y & 3) * 4 + (x & 3)]) c++;

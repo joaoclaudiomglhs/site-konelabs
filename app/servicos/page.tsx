@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
-import { Contato, Servicos, servicosCabecalho } from "@/components/Sections";
+import { Contato, Servicos, servicosTitulo } from "@/components/Sections";
 import { servicos } from "@/content/site";
 import { metadadosPagina, siteUrl } from "@/lib/site";
 
 const descricao =
-  "Web design e desenvolvimento, estratégia de produto, criação de produtos digitais, front-end e consultoria para times. Conheça os serviços da Konelabs.";
+  "Conheça os serviços da Konelabs para criar e evoluir sua presença digital: desenvolvimento de sites, software sob medida e consultoria SEO e GEO.";
 
 export const metadata: Metadata = metadadosPagina({ titulo: "Serviços", descricao, caminho: "/servicos" });
 
@@ -22,7 +22,7 @@ const dados = {
       "@type": "Service",
       name: s.titulo,
       description: s.texto,
-      serviceType: s.aplicacoes.join(", "),
+      serviceType: s.titulo,
       areaServed: "BR",
       provider: { "@id": `${siteUrl}/#organizacao` },
     },
@@ -33,7 +33,7 @@ export default function ServicosPage() {
   return (
     <>
       <JsonLd data={dados} />
-      <PageHero pagina="Serviços" caminho="/servicos" titulo={servicosCabecalho.titulo} apoio={servicosCabecalho.apoio} />
+      <PageHero pagina="Serviços" caminho="/servicos" titulo={servicosTitulo} />
       <Servicos cabecalho={false} />
       <Contato />
     </>

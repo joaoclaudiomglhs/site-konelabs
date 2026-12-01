@@ -1,4 +1,5 @@
 import { Clientes, Contato, Faq, Hero, Projetos, Servicos, Sobre } from "@/components/Sections";
+import HeroArt from "@/components/HeroArt";
 import JsonLd from "@/components/JsonLd";
 import PageLoader from "@/components/PageLoader";
 import { contato, faq, hero, servicos } from "@/content/site";
@@ -53,6 +54,11 @@ export default function Home() {
       <Sobre />
       <Faq />
       <Contato />
+      <section className="container secao-ilustracao" aria-label="Ilustração da Konelabs">
+        <div className="ilustracao-encerramento">
+          <HeroArt />
+        </div>
+      </section>
     </>
   );
 }

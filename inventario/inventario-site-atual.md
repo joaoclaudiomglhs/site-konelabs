@@ -13,7 +13,7 @@ Fonte: https://konelabs.com.br/ (Framer), lido em 09/11/2026. O site atual está
 
 ## 2. Capas de projetos
 
-As imagens não puderam ser baixadas daqui (o acesso de rede ao site é bloqueado tanto na nuvem quanto na VM). O script `baixar-imagens.sh` (nesta pasta) baixa todas no seu Mac: `bash baixar-imagens.sh`.
+As imagens não puderam ser baixadas daqui (o acesso de rede ao site é bloqueado tanto na nuvem quanto na VM). O script `baixar-imagens.sh` baixa todas no seu Mac.
 
 | Projeto | Ano | Categoria | Descrição atual (EN) | Site no ar | Capa |
 |---|---|---|---|---|---|
@@ -71,15 +71,6 @@ Autoinsp aparece nos projetos mas não na faixa de clientes.
 
 **404:** "404" e link "back to the homepage".
 
-## 4b. Conteúdo de apoio encontrado na pasta local (Proposta Comercial/fonte/content.js)
-
-- Posicionamento: "Expertise em transformação digital potencializada com IA"
-- Texto: "Atuamos com transformação digital potencializada com IA, com clientes em todo o Brasil e mais de oito anos de história."
-- Números: Brasil (clientes em todo o país), +8 anos de história, +X clientes atendidos (valor ainda não definido)
-- Setores: Finanças e fintechs; Logística e comércio exterior; Varejo e e-commerce; Indústria; Tecnologia e serviços
-- Tipografia usada na proposta: Geist e Sora. Ícones: Lucide.
-- Contato na proposta: (61) 98225-6762, joao.magalhaes@konelabs.com.br
-
 ## 5. Serviços novos (texto enviado pelo Joca)
 
 Transcrito como recebido. Numeração original preservada onde existia.
@@ -126,9 +117,6 @@ Site atual
 13. A maioria das imagens não tem texto alternativo.
 14. O hero diz "Strategic websites & Apps"; os serviços novos são mais amplos (produto, consultoria, times).
 
-15. Telefone diferente: o site atual usa +55 (61) 98225-7872 e a proposta comercial usa (61) 98225-6762. Qual é o correto?
-16. A proposta fala em "+X clientes atendidos": falta o número real.
-
 Guia visual
-17. O guia pede "linguagem adequada ao contexto de saúde". Parece herdado de outro projeto (Grupo Santa ou Invisual?). Para a Konelabs vou assumir linguagem profissional sem esse recorte, a menos que você diga o contrário.
-18. Cor primária assumida como #02FF55.
+15. O guia pede "linguagem adequada ao contexto de saúde". Parece herdado de outro projeto (Grupo Santa ou Invisual?). Para a Konelabs vou assumir linguagem profissional sem esse recorte, a menos que você diga o contrário.
+16. Cor primária assumida como #02FF55.
