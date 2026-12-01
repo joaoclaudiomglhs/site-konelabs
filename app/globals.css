@@ -425,13 +425,6 @@ button {
     isolation: isolate;
   }
 
-  /* Com a superficie flutuante visivel, a pilula dos links perde o proprio fundo */
-  .header[data-scrolled="true"] .header-nav-track {
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: none;
-  }
 }
 
 .header-logo {
@@ -443,15 +436,12 @@ button {
   height: 26px;
 }
 
+/* Sem fundo nem sombra: no topo da pagina o menu fica direto sobre a pagina;
+   ao rolar, a superficie flutuante (.header-fundo) aparece por tras de tudo. */
 .header-nav-track {
   position: relative;
   padding: 5px;
   border-radius: 16px;
-  background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-float);
-  transition: box-shadow 0.25s var(--ease);
 }
 
 .header-links {
@@ -706,13 +696,23 @@ html.menu-aberto {
     grid-template-columns: 1fr auto;
     width: calc(100% - 2 * var(--gutter));
     padding: 4px 8px 4px 16px;
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
     border-radius: 20px;
+    transition:
+      width var(--spring-duration) var(--spring),
+      border-color 0.25s var(--ease),
+      background-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  /* No topo, a barra fica sem fundo nem sombra; ao rolar ou com o menu aberto, ganha a superficie */
+  .header[data-scrolled="true"] .header-inner,
+  .header[data-menu-aberto] .header-inner {
+    border-color: var(--line);
     background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
     box-shadow: var(--shadow-float);
-    transition: width var(--spring-duration) var(--spring);
   }
 
   .header[data-scrolled="true"] .header-inner {
