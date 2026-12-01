@@ -983,29 +983,69 @@ html.menu-aberto {
 }
 
 /* Servicos */
-.services-list > li {
-  border-top: 1px solid var(--line);
-}
-
-.services-list > li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.service {
+.services-list {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-  padding-block: clamp(28px, 4vw, 44px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.5vw, 28px);
+  list-style: none;
+  padding: 0;
 }
 
-/* Ilustracao 3D isometrica do servico (components/ServiceArt.tsx) */
+.service,
+.service-link {
+  height: 100%;
+}
+
+.service-link {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--noise), var(--surface);
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+.service-link:hover,
+.service-link:focus-visible,
+.service:target .service-link {
+  border-color: var(--accent-ink);
+  box-shadow: var(--shadow-float);
+}
+
+.service-visual {
+  display: grid;
+  place-items: center;
+  min-height: 176px;
+  padding: 8px 16px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--noise), radial-gradient(ellipse at center, var(--surface) 0%, var(--surface-2) 78%);
+}
+
+.service-copy {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 2.4vw, 28px);
+}
+
+.service-action {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--accent-ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+/* Ilustracao isometrica original do serviço. */
 .service-art {
   display: block;
-  width: 168px;
+  width: clamp(136px, 16vw, 184px);
   height: auto;
   overflow: visible;
-  margin-top: -12px;
   filter: invert(1) hue-rotate(180deg);
 }
 
@@ -1120,24 +1160,41 @@ html.menu-aberto {
   max-width: 56ch;
 }
 
-@media (max-width: 1000px) {
-  .service {
-    grid-template-columns: 140px minmax(0, 1fr);
+@media (max-width: 760px) {
+  .services-list {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .service-art {
-    width: 140px;
+
+  .service-link {
+    grid-template-columns: minmax(116px, 32%) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  .service-visual {
+    min-height: 0;
+    border-right: 1px solid var(--line-soft);
+    border-bottom: 0;
+    border-radius: var(--radius) 0 0 var(--radius);
   }
 }
 
-@media (max-width: 560px) {
-  .service {
-    grid-template-columns: 1fr;
-    gap: 16px;
+@media (max-width: 420px) {
+  .service-link {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
-  .service-art {
-    width: 136px;
-    margin-top: 0;
+
+  .service-visual {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+    border-radius: var(--radius) var(--radius) 0 0;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-link,
+  .service .service-art { transition: none; }
+  .service:hover .service-art { transform: none; }
 }
 
 /* Projetos */

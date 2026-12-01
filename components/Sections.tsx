@@ -121,16 +121,28 @@ export function Servicos({ cabecalho = true }: SecaoProps) {
   return (
     <section className={cabecalho ? "section" : "section section-page"} id="servicos" aria-labelledby={cabecalho ? "servicos-title" : undefined} aria-label={cabecalho ? undefined : "Lista de serviços"}>
       <div className="container">
-        {cabecalho && <SectionHead tag="Serviços" id="servicos-title" titulo={servicosTitulo} />}
+        {cabecalho && (
+          <RevealGroup className="section-head">
+            <RevealItem><h2 className="h2" id="servicos-title">{servicosTitulo}</h2></RevealItem>
+          </RevealGroup>
+        )}
         <RevealGroup as="ul" className="services-list">
           {servicos.map((servico) => (
             <RevealItem as="li" key={servico.id}>
               <article className="service" id={servico.id}>
-                <ServiceArt tipo={servico.icone} />
-                <div>
-                  <h3>{servico.titulo}</h3>
-                  <p>{servico.texto}</p>
-                </div>
+                <Link className="service-link" href={cabecalho ? `/servicos#${servico.id}` : ctaProjeto.href}>
+                  <div className="service-visual" aria-hidden="true">
+                    <ServiceArt tipo={servico.icone} />
+                  </div>
+                  <div className="service-copy">
+                    <h3>{servico.titulo}</h3>
+                    <p>{servico.texto}</p>
+                    <span className="service-action">
+                      {cabecalho ? "Ver serviço" : "Conversar sobre o projeto"}
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
               </article>
             </RevealItem>
           ))}
