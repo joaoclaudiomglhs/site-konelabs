@@ -88,15 +88,14 @@ export default function Header() {
     setRolado(window.scrollY > 42);
   }, []);
 
-  // Indicador que desliza entre os itens do menu desktop: segue o item sob o mouse ou com foco
-  // e volta para a pagina atual quando o ponteiro sai.
+  // Indicador que desliza entre os itens do menu desktop: segue o item sob o mouse, com foco ou com painel aberto.
+  // A pagina atual nao e destacada.
   const trackRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
   const [hovered, setHovered] = useState<string | null>(null);
   const [rects, setRects] = useState<Record<string, { x: number; w: number }>>({});
 
-  const chaveAtual = itens.find((n) => isCurrent(n.href))?.href ?? null;
-  const alvo = hovered ?? submenu ?? chaveAtual;
+  const alvo = hovered ?? submenu;
   const rectAlvo = alvo ? rects[alvo] : undefined;
 
   const medir = useCallback(() => {
@@ -222,12 +221,12 @@ export default function Header() {
   return (
     <header className="header" data-scrolled={rolado} data-menu-aberto={mobileAberto || undefined}>
       <div className="container header-inner">
-        {/* Superficie flutuante que aparece ao rolar, sem deslocar os links */}
+        {/* Superficie flutuante que aparece ao rolar; a largura do menu se ajusta no CSS (data-scrolled) */}
         <m.div
           className="header-fundo"
           aria-hidden="true"
           initial={false}
-          animate={{ opacity: rolado ? 1 : 0, insetInline: rolado ? 0 : 24 }}
+          animate={{ opacity: rolado ? 1 : 0 }}
           transition={transicao}
         />
 
@@ -286,7 +285,6 @@ export default function Header() {
                       className="header-item"
                       aria-expanded={aberto}
                       aria-controls={id}
-                      data-current={isCurrent(href) || undefined}
                       onClick={() => setSubmenu(aberto ? null : href)}
                       onKeyDown={onBotaoKey(href)}
                       onPointerEnter={() => setHovered(href)}

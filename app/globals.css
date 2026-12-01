@@ -390,12 +390,26 @@ button {
   gap: 16px;
   min-height: 58px;
   padding-inline: 14px;
+  transition: max-width var(--spring-duration) var(--spring);
+}
+
+/* Ao rolar, o menu fica mais estreito e ganha a superficie flutuante */
+@media (min-width: 1001px) {
+  .header[data-scrolled="true"] .header-inner {
+    max-width: min(920px, calc(100% - 2 * var(--gutter)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .header-inner {
+    transition: none;
+  }
 }
 
 /* A superficie flutuante muda sem deslocar os links da navegacao. */
 .header-fundo {
   position: absolute;
-  inset-block: 0;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   border: 1px solid var(--line);
@@ -480,13 +494,6 @@ button {
   color: var(--text);
 }
 
-/* Pagina atual: verde e sublinhado, sem depender so da cor */
-.header-item[aria-current="page"],
-.header-item[data-current="true"] {
-  color: var(--accent-ink);
-  box-shadow: inset 0 -2px 0 var(--accent);
-}
-
 .header-item-chevron {
   display: inline-flex;
 }
@@ -544,8 +551,7 @@ button {
 }
 
 .nav-panel-link:hover,
-.nav-panel-link:focus-visible,
-.nav-panel-link[aria-current="page"] {
+.nav-panel-link:focus-visible {
   background: var(--noise) 0 0 / var(--noise-size), var(--surface-raised);
 }
 
@@ -648,18 +654,8 @@ html.menu-aberto {
   transition: background-color 0.2s var(--ease);
 }
 
-.mobile-nav-link:hover,
-.mobile-nav-link[aria-current="page"] {
+.mobile-nav-link:hover {
   background: var(--noise) 0 0 / var(--noise-size), var(--surface-raised);
-}
-
-/* Item atual: ponto verde, sem depender so da cor */
-.mobile-nav-link[aria-current="page"]::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .mobile-nav-group {
@@ -716,6 +712,16 @@ html.menu-aberto {
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
     box-shadow: var(--shadow-float);
+    transition: width var(--spring-duration) var(--spring);
+  }
+
+  .header[data-scrolled="true"] .header-inner {
+    width: calc(100% - 2 * var(--gutter) - 16px);
+  }
+
+  .header[data-scrolled="true"] .mobile-nav {
+    left: calc(var(--gutter) + 8px);
+    right: calc(var(--gutter) + 8px);
   }
 
   .header-nav,
