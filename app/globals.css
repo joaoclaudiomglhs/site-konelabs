@@ -830,7 +830,7 @@ html.menu-aberto {
   padding-block: clamp(24px, 5vw, 56px);
 }
 
-/* Ilustracao 3D dentro de um circulo transparente com borda cinza; um brilho percorre a borda */
+/* Ilustracao 3D dentro de um circulo com fundo branco translucido e borda cinza; um brilho percorre a borda */
 .ilustracao-encerramento {
   position: relative;
   width: min(64%, 300px);
@@ -838,6 +838,7 @@ html.menu-aberto {
   margin-inline: auto;
   border: 1px solid var(--line);
   border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
 
 /* Posicionada de forma absoluta para o canvas ter um tamanho definido e nao crescer junto com o circulo */
