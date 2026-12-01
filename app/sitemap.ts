@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${siteUrl}/`, changeFrequency: "monthly", priority: 1 },
-    ...["/servicos", "/projetos", "/sobre", "/contato"].map((caminho) => ({
+    ...["/servicos", "/projetos", "/sobre", "/contato", "/ferramentas", "/ferramentas/seo-geo", "/ferramentas/serp"].map((caminho) => ({
       url: `${siteUrl}${caminho}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,

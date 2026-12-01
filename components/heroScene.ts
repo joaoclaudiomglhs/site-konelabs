@@ -16,10 +16,11 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 export type Cena = { destruir: () => void };
 
 const COR = {
-  fundo: 0x0f0f0f,
+  fundo: 0xffffff,
   g1: 0x1b1b1b,
-  g2: 0x2b2b2b,
-  g3: 0x3a3a3a,
+  faceCartao: 0xf6f6f6,
+  corpoCartao: 0xe2e2e5,
+  detalheCartao: 0xe6e6ea,
   g4: 0x6b6b6b,
   papel: 0xededed,
   verde: 0x02ff55,
@@ -137,15 +138,15 @@ function faceIcone(icone: NoIcone[], fundo: number, traco: number) {
 
 const FACES = {
   pessoas: faceIcone(ICONES.pessoas, COR.papel, COR.g1),
-  robos: faceIcone(ICONES.robos, COR.g3, COR.verde),
-  metricas: faceIcone(ICONES.metricas, COR.g2, COR.verde),
+  robos: faceIcone(ICONES.robos, COR.faceCartao, COR.verde),
+  metricas: faceIcone(ICONES.metricas, COR.faceCartao, COR.verde),
   web: faceIcone(ICONES.web, COR.papel, COR.g1),
   janela: (c: CanvasRenderingContext2D, w: number, h: number) => {
-    retangulo(c, 0, 0, w, h, 36, COR.g2);
-    retangulo(c, 0, 0, w, 70, 0, COR.g3);
+    retangulo(c, 0, 0, w, h, 36, COR.faceCartao);
+    retangulo(c, 0, 0, w, 70, 0, COR.detalheCartao);
     c.clearRect(0, 0, 1, 1);
     [0, 1, 2].forEach((i) => retangulo(c, 32 + i * 30, 26, 18, 18, 9, COR.g4));
-    retangulo(c, 48, 120, w * 0.62, 34, 17, COR.papel);
+    retangulo(c, 48, 120, w * 0.62, 34, 17, COR.g4);
     retangulo(c, 48, 172, w * 0.44, 34, 17, 0xa3a3a3);
     retangulo(c, 48, 236, w * 0.7, 16, 8, 0x4a4a4a);
     retangulo(c, 48, 266, w * 0.56, 16, 8, 0x4a4a4a);
@@ -181,7 +182,7 @@ const FACES = {
     retangulo(c, 28, h - 92, w - 56, 48, 24, COR.verde);
   },
   grafico: (c: CanvasRenderingContext2D, w: number, h: number) => {
-    retangulo(c, 0, 0, w, h, 36, COR.g2);
+    retangulo(c, 0, 0, w, h, 36, COR.faceCartao);
     const alturas = [0.28, 0.46, 0.62, 0.84];
     alturas.forEach((a, i) => {
       const bw = 52;
@@ -189,7 +190,7 @@ const FACES = {
       const bh = (h - 110) * a;
       retangulo(c, x, h - 56 - bh, bw, bh, 10, i === alturas.length - 1 ? COR.verde : i === 2 ? 0xa3a3a3 : COR.g4);
     });
-    retangulo(c, 40, h - 46, w - 80, 4, 2, COR.g3);
+    retangulo(c, 40, h - 46, w - 80, 4, 2, COR.detalheCartao);
   },
   camada: (c: CanvasRenderingContext2D, w: number, h: number) => {
     retangulo(c, 0, 0, w, h, 36, COR.papel);
@@ -200,7 +201,7 @@ const FACES = {
     c.beginPath(); c.arc(w - 70, h - 70, 22, 0, Math.PI * 2); c.fill();
   },
   ia: (c: CanvasRenderingContext2D, w: number, h: number) => {
-    retangulo(c, 0, 0, w, h, 40, COR.g3);
+    retangulo(c, 0, 0, w, h, 40, COR.faceCartao);
     // Faisca de quatro pontas
     const cx = w / 2, cy = h / 2, R = w * 0.3, r = w * 0.08;
     c.fillStyle = hex(COR.verde);
@@ -329,7 +330,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   raiz.add(brilho);
   const sombra = new THREE.Mesh(
     new THREE.PlaneGeometry(4, 4),
-    new THREE.MeshBasicMaterial({ map: gradienteRadial("rgba(0,0,0,A)", 0.75), transparent: true, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ map: gradienteRadial("rgba(24,44,29,A)", 0.23), transparent: true, depthWrite: false }),
   );
   sombra.rotation.x = -Math.PI / 2;
   sombra.position.y = -1.55;
@@ -399,20 +400,20 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
     return g;
   }
 
-  const janela = cartao("janela", 1.5, 1.05, 0.08, COR.g2);
+  const janela = cartao("janela", 1.5, 1.05, 0.08, COR.corpoCartao);
   const codigo = cartao("codigo", 1.05, 0.78, 0.08, 0xd9d9d9);
   const celular = cartao("celular", 0.52, 1.0, 0.07, 0xd9d9d9, 256);
-  const grafico = cartao("grafico", 0.98, 0.72, 0.08, COR.g2);
-  const ia = cartao("ia", 0.5, 0.5, 0.22, COR.g3, 256);
+  const grafico = cartao("grafico", 0.98, 0.72, 0.08, COR.corpoCartao);
+  const ia = cartao("ia", 0.5, 0.5, 0.22, COR.corpoCartao, 256);
   // Cards com icones: pessoas, robos, metricas e web
   const pessoas = cartao("pessoas", 0.56, 0.56, 0.14, 0xd9d9d9, 256);
-  const robos = cartao("robos", 0.56, 0.56, 0.14, COR.g3, 256);
-  const metricas = cartao("metricas", 0.56, 0.56, 0.14, COR.g2, 256);
+  const robos = cartao("robos", 0.56, 0.56, 0.14, COR.corpoCartao, 256);
+  const metricas = cartao("metricas", 0.56, 0.56, 0.14, COR.corpoCartao, 256);
   const web = cartao("web", 0.56, 0.56, 0.14, 0xd9d9d9, 256);
 
   // Camadas de produto: tres placas empilhadas que respiram
   const camadas = new THREE.Group();
-  const placas = [COR.g2, COR.g3, COR.papel].map((cor, i) => {
+  const placas = [COR.corpoCartao, COR.detalheCartao, COR.papel].map((cor, i) => {
     const p = i === 2 ? cartao("camada", 0.82, 0.82, 0.05, 0xd9d9d9, 384) : (() => {
       const geo = new RoundedBoxGeometry(0.82 + (2 - i) * 0.1, 0.82 + (2 - i) * 0.1, 0.05, 4, 0.06);
       const mat = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.55 });

@@ -4,6 +4,9 @@ import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useAnimationFrame, useInView, useReducedMotion } from "motion/react";
 import { Caixa, FaceEsquerda, P, TONS, Topo } from "@/components/ServiceArt";
 
+const cartaoClaro = { top: "#f8f8fa", left: "#eeeef1", right: "#dedee2" };
+const cartaoSombreado = { top: "#efeff2", left: "#e4e4e8", right: "#d8d8dd" };
+
 // Ilustracao 3D do hero: o simbolo da Konelabs (o cone) em 3D, girando devagar,
 // com os elementos do que a Konelabs faz flutuando em orbita ao redor dele.
 // Linhas pontilhadas animadas marcam as orbitas, com pontos verdes que as percorrem, como na proposta comercial.
@@ -83,12 +86,12 @@ const ELEMENTOS: Elemento[] = [
     centro: [25, 2, 16],
     desenho: (
       <>
-        <Caixa x={0} y={0} z={0} w={50} d={4} h={34} tom={TONS.medio} />
+        <Caixa x={0} y={0} z={0} w={50} d={4} h={34} tom={cartaoClaro} />
         <FaceEsquerda y0={4}>
-          <rect x={0} y={28} width={50} height={6} fill="#3a3a3a" />
+          <rect x={0} y={28} width={50} height={6} fill="#e6e6ea" />
           <circle cx={4} cy={31} r={1.2} fill="#6b6b6b" />
           <circle cx={8} cy={31} r={1.2} fill="#6b6b6b" />
-          <rect x={5} y={20} width={28} height={3.4} rx={1.7} fill="#ededed" />
+          <rect x={5} y={20} width={28} height={3.4} rx={1.7} fill="#6b6b6b" />
           <rect x={5} y={14} width={34} height={2} rx={1} fill="#4a4a4a" />
           <rect x={5} y={5} width={14} height={5} rx={2.5} fill="#02ff55" />
         </FaceEsquerda>
@@ -116,8 +119,8 @@ const ELEMENTOS: Elemento[] = [
     centro: [11, 11, 14],
     desenho: (
       <>
-        <Caixa x={0} y={0} z={0} w={22} d={22} h={2.5} tom={TONS.medio} />
-        <Caixa x={2} y={2} z={12} w={18} d={18} h={2.5} tom={TONS.claro} />
+        <Caixa x={0} y={0} z={0} w={22} d={22} h={2.5} tom={cartaoClaro} />
+        <Caixa x={2} y={2} z={12} w={18} d={18} h={2.5} tom={cartaoClaro} />
         <Caixa x={4} y={4} z={24} w={14} d={14} h={2.5} tom={TONS.papel} />
         <Topo z0={26.5}>
           <rect x={6} y={6} width={5} height={5} rx={1} fill="#c9c9c9" />
@@ -131,9 +134,9 @@ const ELEMENTOS: Elemento[] = [
     centro: [11, 5, 12],
     desenho: (
       <>
-        <Caixa x={0} y={0} z={0} w={24} d={10} h={2} tom={TONS.base} />
-        <Caixa x={1} y={0} z={2} w={6} d={10} h={8} tom={TONS.medio} />
-        <Caixa x={9} y={0} z={2} w={6} d={10} h={16} tom={TONS.claro} />
+        <Caixa x={0} y={0} z={0} w={24} d={10} h={2} tom={cartaoSombreado} />
+        <Caixa x={1} y={0} z={2} w={6} d={10} h={8} tom={cartaoClaro} />
+        <Caixa x={9} y={0} z={2} w={6} d={10} h={16} tom={cartaoClaro} />
         <Caixa x={17} y={0} z={2} w={6} d={10} h={26} tom={TONS.papel} />
       </>
     ),
@@ -157,7 +160,7 @@ const ELEMENTOS: Elemento[] = [
     centro: [7, 7, 8],
     desenho: (
       <>
-        <Caixa x={0} y={0} z={0} w={14} d={14} h={5} tom={TONS.claro} />
+        <Caixa x={0} y={0} z={0} w={14} d={14} h={5} tom={cartaoClaro} />
         <Topo z0={5}>
           <rect x={3} y={3} width={8} height={8} rx={1} fill="#4a4a4a" />
         </Topo>
@@ -280,7 +283,7 @@ export default function HeroArtSvg() {
           </radialGradient>
         </defs>
         <ellipse cx={0} cy={-60} rx={170} ry={170} fill="url(#hero-brilho)" />
-        <ellipse cx={coneX} cy={64} rx={80} ry={10} fill="#0a0a0a" opacity={0.7} />
+        <ellipse cx={coneX} cy={64} rx={80} ry={10} fill="#557761" opacity={0.2} />
 
         <Orbitas frente={false} pontos={pontos} />
         {desenhar(false)}

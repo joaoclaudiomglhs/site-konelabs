@@ -1,97 +1,459 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, m } from "motion/react";
-import { ArrowRight, Menu, X } from "lucide-react";
-import { springUi } from "@/lib/motion";
-import { nav } from "@/content/site";
+import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "motion/react";
+import {
+  ArrowRight,
+  ChartLine,
+  ChevronDown,
+  Code,
+  Compass,
+  Layers,
+  MonitorSmartphone,
+  SearchCheck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { springUi, staggerStep } from "@/lib/motion";
+import { ctaProjeto, ferramentaSeoGeo, ferramentaSerp, nav, servicos, type Servico } from "@/content/site";
+
+// Icones dos servicos, pelos nomes usados em content/site.ts.
+const iconesServicos: Record<Servico["icone"], LucideIcon> = {
+  "monitor-smartphone": MonitorSmartphone,
+  compass: Compass,
+  layers: Layers,
+  code: Code,
+  users: Users,
+};
+
+type ItemPainel = { href: string; titulo: string; texto: string; Icone: LucideIcon };
+type Painel = { itens: ItemPainel[]; todos: { href: string; label: string }; estreito?: boolean };
+
+// Itens com painel: Servicos e Ferramentas. Cada painel termina com o link para a pagina da secao.
+const paineis: Record<string, Painel> = {
+  "/servicos": {
+    itens: servicos.map((s) => ({ href: `/servicos#${s.id}`, titulo: s.titulo, texto: s.texto, Icone: iconesServicos[s.icone] })),
+    todos: { href: "/servicos", label: "Todos os serviços" },
+  },
+  "/ferramentas": {
+    itens: [
+      { href: ferramentaSeoGeo.href, titulo: ferramentaSeoGeo.titulo, texto: ferramentaSeoGeo.descricao, Icone: SearchCheck },
+      { href: ferramentaSerp.href, titulo: ferramentaSerp.titulo, texto: ferramentaSerp.descricao, Icone: ChartLine },
+    ],
+    todos: { href: "/ferramentas", label: "Todas as ferramentas" },
+    estreito: true,
+  },
+};
+
+const itens = [{ href: "/", label: "Início" }, ...nav];
+
+// Paineis e menu mobile: entram com opacidade e um leve deslocamento, saem mais rapido.
+const painelVar: Variants = {
+  closed: { opacity: 0, y: -6, transition: { duration: 0.14 } },
+  open: { opacity: 1, y: 0, transition: { ...springUi, staggerChildren: staggerStep / 2, delayChildren: 0.04 } },
+};
+
+const itemVar: Variants = {
+  closed: { opacity: 0, y: 6 },
+  open: { opacity: 1, y: 0, transition: springUi },
+};
+
+const FOCAVEIS = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  // A pagina atual (e as paginas de projeto, dentro de /projetos) fica marcada no menu.
-  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isCurrent = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+
+  const [mobileAberto, setMobileAberto] = useState(false);
+  const [submenu, setSubmenu] = useState<string | null>(null);
+  const [rolado, setRolado] = useState(false);
+
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const mobileRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+
+  const { scrollY } = useScroll();
+  const reduzirMovimento = useReducedMotion();
+  const transicao = reduzirMovimento ? { duration: 0 } : springUi;
+
+  // Com histerese, para a superficie flutuante nao piscar perto do limite.
+  useMotionValueEvent(scrollY, "change", (posicao) => {
+    setRolado((anterior) => (anterior ? posicao > 18 : posicao > 42));
+  });
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    setRolado(window.scrollY > 42);
+  }, []);
+
+  // Indicador que desliza entre os itens do menu desktop: segue o item sob o mouse ou com foco
+  // e volta para a pagina atual quando o ponteiro sai.
+  const trackRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Record<string, HTMLElement | null>>({});
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [rects, setRects] = useState<Record<string, { x: number; w: number }>>({});
+
+  const chaveAtual = itens.find((n) => isCurrent(n.href))?.href ?? null;
+  const alvo = hovered ?? submenu ?? chaveAtual;
+  const rectAlvo = alvo ? rects[alvo] : undefined;
+
+  const medir = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const base = track.getBoundingClientRect().left;
+    const novo: Record<string, { x: number; w: number }> = {};
+    for (const [chave, el] of Object.entries(itemRefs.current)) {
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      novo[chave] = { x: r.left - base, w: r.width };
+    }
+    setRects(novo);
+  }, []);
+
+  useLayoutEffect(() => {
+    medir();
+    const track = trackRef.current;
+    if (!track) return;
+    // Remede quando a fonte carrega ou a largura muda.
+    const ro = new ResizeObserver(medir);
+    ro.observe(track);
+    document.fonts?.ready.then(medir);
+    return () => ro.disconnect();
+  }, [medir]);
+
+  // Trocar de pagina fecha os menus.
+  useEffect(() => {
+    setMobileAberto(false);
+    setSubmenu(null);
+    setHovered(null);
+  }, [pathname]);
+
+  // Menu mobile aberto: trava a rolagem da pagina (inclusive a rolagem suave) e prende o foco no menu.
+  useEffect(() => {
+    if (!mobileAberto) return;
+    const html = document.documentElement;
+    html.classList.add("menu-aberto");
+    window.dispatchEvent(new CustomEvent("kl:travar-rolagem", { detail: true }));
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileAberto(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focaveis = [toggleRef.current, ...Array.from(mobileRef.current?.querySelectorAll<HTMLElement>(FOCAVEIS) ?? [])].filter(
+        (el): el is HTMLElement => !!el,
+      );
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      const ativo = document.activeElement as HTMLElement | null;
+      if (!ativo || !focaveis.includes(ativo)) {
+        e.preventDefault();
+        primeiro.focus();
+      } else if (e.shiftKey && ativo === primeiro) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && ativo === ultimo) {
+        e.preventDefault();
+        primeiro.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+
+    // Se a tela crescer ate o layout desktop, o menu mobile fecha.
+    const mq = window.matchMedia("(min-width: 1001px)");
+    const onMq = () => mq.matches && setMobileAberto(false);
+    mq.addEventListener("change", onMq);
+
+    return () => {
+      html.classList.remove("menu-aberto");
+      window.dispatchEvent(new CustomEvent("kl:travar-rolagem", { detail: false }));
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [mobileAberto]);
+
+  // Painel aberto no desktop: fecha com Esc (devolvendo o foco ao botao) e com clique fora.
+  useEffect(() => {
+    if (!submenu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const chave = submenu;
+      setSubmenu(null);
+      itemRefs.current[chave]?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setSubmenu(null);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [submenu]);
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  // Com mouse, o painel abre ao passar sobre o item e fecha com uma pequena tolerancia ao sair.
+  // Toque e teclado usam o clique no botao.
+  const abrirNoHover = (href: string) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setSubmenu(href), 60);
+  };
+  const fecharNoHover = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setSubmenu(null), 160);
+  };
+
+  // Seta para baixo no botao abre o painel e leva o foco ao primeiro item.
+  const onBotaoKey = (href: string) => (e: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== "ArrowDown") return;
+    e.preventDefault();
+    setSubmenu(href);
+    requestAnimationFrame(() => navRef.current?.querySelector<HTMLElement>(".nav-panel a")?.focus());
+  };
 
   return (
-    <header className="header">
+    <header className="header" data-scrolled={rolado} data-menu-aberto={mobileAberto || undefined}>
       <div className="container header-inner">
+        {/* Superficie flutuante que aparece ao rolar, sem deslocar os links */}
+        <m.div
+          className="header-fundo"
+          aria-hidden="true"
+          initial={false}
+          animate={{ opacity: rolado ? 1 : 0, insetInline: rolado ? 0 : 24 }}
+          transition={transicao}
+        />
+
         <Link href="/" className="header-logo" aria-label="Konelabs, página inicial">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-konelabs-escuro.svg" alt="Konelabs" width={120} height={28} />
+          <img src="/logo-konelabs-tema-claro.svg" alt="Konelabs" width={120} height={28} />
         </Link>
 
-        <nav className="header-nav" aria-label="Principal">
-          <ul>
-            {nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav ref={navRef} className="header-nav" aria-label="Principal">
+          <div ref={trackRef} className="header-nav-track" onPointerLeave={() => setHovered(null)}>
+            <m.span
+              className="header-nav-indicator"
+              aria-hidden="true"
+              initial={false}
+              animate={rectAlvo ? { opacity: 1, x: rectAlvo.x, width: rectAlvo.w } : { opacity: 0 }}
+              transition={transicao}
+            />
+            <ul className="header-links">
+              {itens.map(({ href, label }) => {
+                const painel = paineis[href];
+                if (!painel) {
+                  return (
+                    <li key={href}>
+                      <Link
+                        ref={(el) => {
+                          itemRefs.current[href] = el;
+                        }}
+                        href={href}
+                        className="header-item"
+                        aria-current={isCurrent(href) ? "page" : undefined}
+                        onPointerEnter={() => setHovered(href)}
+                        onFocus={() => setHovered(href)}
+                        onBlur={() => setHovered(null)}
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                }
+                const aberto = submenu === href;
+                const id = `painel${href.replace("/", "-")}`;
+                return (
+                  <li
+                    key={href}
+                    onPointerEnter={abrirNoHover(href)}
+                    onPointerLeave={fecharNoHover}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node | null) && submenu === href) setSubmenu(null);
+                    }}
+                  >
+                    <button
+                      ref={(el) => {
+                        itemRefs.current[href] = el;
+                      }}
+                      type="button"
+                      className="header-item"
+                      aria-expanded={aberto}
+                      aria-controls={id}
+                      data-current={isCurrent(href) || undefined}
+                      onClick={() => setSubmenu(aberto ? null : href)}
+                      onKeyDown={onBotaoKey(href)}
+                      onPointerEnter={() => setHovered(href)}
+                      onFocus={() => setHovered(href)}
+                      onBlur={() => setHovered(null)}
+                    >
+                      {label}
+                      <m.span className="header-item-chevron" initial={false} animate={{ rotate: aberto ? 180 : 0 }} transition={transicao} aria-hidden="true">
+                        <ChevronDown size={16} />
+                      </m.span>
+                    </button>
+
+                    <AnimatePresence>
+                      {aberto && (
+                        <m.div
+                          id={id}
+                          className={painel.estreito ? "nav-panel nav-panel-estreito" : "nav-panel"}
+                          variants={painelVar}
+                          initial="closed"
+                          animate="open"
+                          exit="closed"
+                        >
+                          <ul>
+                            {painel.itens.map(({ href: link, titulo, texto, Icone }) => (
+                              <m.li key={link} variants={itemVar}>
+                                <Link href={link} className="nav-panel-link" aria-current={pathname === link ? "page" : undefined} onClick={() => setSubmenu(null)}>
+                                  <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />
+                                  <span>
+                                    <span className="nav-panel-title">{titulo}</span>
+                                    <span className="nav-panel-text">{texto}</span>
+                                  </span>
+                                </Link>
+                              </m.li>
+                            ))}
+                            <m.li variants={itemVar}>
+                              <Link
+                                href={painel.todos.href}
+                                className="nav-panel-link nav-panel-all"
+                                aria-current={pathname === painel.todos.href ? "page" : undefined}
+                                onClick={() => setSubmenu(null)}
+                              >
+                                <span className="nav-panel-title">{painel.todos.label}</span>
+                                <ArrowRight size={18} aria-hidden="true" />
+                              </Link>
+                            </m.li>
+                          </ul>
+                        </m.div>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </nav>
 
-        <div className="header-actions">
-          <Link className="btn" href="/contato" aria-current={isCurrent("/contato") ? "page" : undefined}>
-            Vamos conversar
-            <ArrowRight className="btn-icon icon-right" size={18} aria-hidden="true" />
-          </Link>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-          </button>
-        </div>
+        <Link className="btn btn-primary header-contato" href={ctaProjeto.href} aria-current={isCurrent(ctaProjeto.href) ? "page" : undefined}>
+          Contato
+          <ArrowRight className="btn-icon icon-right" size={18} aria-hidden="true" />
+        </Link>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          className="menu-toggle"
+          aria-expanded={mobileAberto}
+          aria-controls="menu-mobile"
+          aria-label={mobileAberto ? "Fechar menu" : "Abrir menu"}
+          onClick={() => setMobileAberto((v) => !v)}
+        >
+          {/* Duas linhas que giram e formam um X ao abrir */}
+          <span className="menu-toggle-lines" aria-hidden="true">
+            <m.span initial={false} animate={mobileAberto ? { y: 0, rotate: 45 } : { y: -4, rotate: 0 }} transition={transicao} />
+            <m.span initial={false} animate={mobileAberto ? { y: 0, rotate: -45 } : { y: 4, rotate: 0 }} transition={transicao} />
+          </span>
+        </button>
       </div>
 
-      {/* O menu mobile entra e sai com opacidade e um leve deslocamento vertical. */}
       <AnimatePresence>
-        {open && (
-          <m.nav
-            id="menu-mobile"
-            className="mobile-nav"
-            aria-label="Menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
-            transition={springUi}
-          >
-            <ul>
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined} onClick={() => setOpen(false)}>
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
+        {mobileAberto && (
+          <>
+            <m.div
+              key="fundo"
+              className="mobile-nav-scrim"
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.15 } }}
+              onClick={() => setMobileAberto(false)}
+            />
+            <m.nav
+              key="menu"
+              ref={mobileRef}
+              id="menu-mobile"
+              className="mobile-nav"
+              aria-label="Menu"
+              data-lenis-prevent
+              variants={painelVar}
+              initial="closed"
+              animate="open"
+              exit="closed"
+            >
+              {itens.map(({ href, label }) => {
+                const painel = paineis[href];
+                if (!painel) {
+                  return (
+                    <m.div key={href} variants={itemVar}>
+                      <Link
+                        href={href}
+                        className="mobile-nav-link"
+                        aria-current={isCurrent(href) ? "page" : undefined}
+                        onClick={() => setMobileAberto(false)}
+                      >
+                        {label}
+                      </Link>
+                    </m.div>
+                  );
+                }
+                const idGrupo = `menu-mobile${href.replace("/", "-")}`;
+                return (
+                  <Fragment key={href}>
+                    <m.p className="mobile-nav-group" id={idGrupo} variants={itemVar}>
+                      {label}
+                    </m.p>
+                    <ul className="mobile-nav-sub" aria-labelledby={idGrupo}>
+                      {painel.itens.map(({ href: link, titulo, Icone }) => (
+                        <m.li key={link} variants={itemVar}>
+                          <Link
+                            href={link}
+                            className="nav-panel-link"
+                            aria-current={pathname === link ? "page" : undefined}
+                            onClick={() => setMobileAberto(false)}
+                          >
+                            <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />
+                            <span className="nav-panel-title">{titulo}</span>
+                          </Link>
+                        </m.li>
+                      ))}
+                      <m.li variants={itemVar}>
+                        <Link
+                          href={painel.todos.href}
+                          className="nav-panel-link nav-panel-all"
+                          aria-current={pathname === painel.todos.href ? "page" : undefined}
+                          onClick={() => setMobileAberto(false)}
+                        >
+                          <span className="nav-panel-title">{painel.todos.label}</span>
+                          <ArrowRight size={18} aria-hidden="true" />
+                        </Link>
+                      </m.li>
+                    </ul>
+                  </Fragment>
+                );
+              })}
+
+              <m.div variants={itemVar}>
                 <Link
-                  href="/contato"
-                  className="mobile-nav-cta"
-                  aria-current={isCurrent("/contato") ? "page" : undefined}
-                  onClick={() => setOpen(false)}
+                  href={ctaProjeto.href}
+                  className="btn btn-primary mobile-nav-cta"
+                  aria-current={isCurrent(ctaProjeto.href) ? "page" : undefined}
+                  onClick={() => setMobileAberto(false)}
                 >
-                  Vamos conversar
-                  <ArrowRight size={18} aria-hidden="true" />
+                  Contato
+                  <ArrowRight className="btn-icon icon-right" size={18} aria-hidden="true" />
                 </Link>
-              </li>
-            </ul>
-          </m.nav>
+              </m.div>
+            </m.nav>
+          </>
         )}
       </AnimatePresence>
     </header>

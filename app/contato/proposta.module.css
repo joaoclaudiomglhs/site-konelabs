@@ -1,0 +1,123 @@
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(24px, 6vw, 72px);
+  padding-bottom: clamp(32px, 6vw, 72px);
+}
+
+.introducao h2 {
+  font-size: clamp(1.45rem, 3vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.introducao p,
+.rodape p {
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+
+.formulario {
+  min-width: 0;
+  padding: clamp(18px, 3.5vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--noise), var(--surface);
+}
+
+.formulario fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.formulario legend {
+  margin-bottom: 14px;
+  padding: 0;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.formulario fieldset + fieldset {
+  margin-top: 28px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.campos label {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.campos label span {
+  color: var(--text-muted);
+  font-size: .78rem;
+  font-weight: 400;
+}
+
+.campos :is(input:not([type="checkbox"], [type="range"]), select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.campos textarea { resize: vertical; }
+.larguraTotal { grid-column: 1 / -1; }
+
+.investimento {
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+
+.investimentoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+}
+
+.investimento output { color: var(--accent-ink); font-weight: 700; }
+.investimento input { accent-color: var(--accent); }
+.investimento input[type="range"] { width: 100%; margin: 12px 0; }
+
+.campos .opcaoOrcamento {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.rodape {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.rodape p { font-size: .88rem; }
+
+@media (max-width: 780px) {
+  .secao { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  .campos { grid-template-columns: 1fr; }
+}
