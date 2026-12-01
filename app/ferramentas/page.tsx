@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ChartNoAxesCombined, Search, type LucideIcon } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { ferramentaSeoGeo, ferramentaSerp } from "@/content/site";
 import { metadadosPagina } from "@/lib/site";
-import AppIcon, { type TemaIcone } from "./AppIcon";
+import AppIcon, { iconeSeoGeo, iconeSerp, type IconeApp } from "@/components/AppIcon";
 import styles from "./ferramentas.module.css";
 
 const caminho = "/ferramentas";
@@ -12,12 +11,12 @@ const descricao = "Ferramentas da Konelabs para analisar e melhorar seu site.";
 
 export const metadata = metadadosPagina({ titulo, descricao, caminho });
 
-type App = { href: string; nome: string; categoria: string; descricao: string; Icone: LucideIcon; tema: TemaIcone };
+type App = IconeApp & { href: string; nome: string; categoria: string; descricao: string };
 
 // Cada ferramenta aparece como um app: nome curto, categoria e icone proprio.
 const apps: App[] = [
-  { ...ferramentaSeoGeo, nome: "Análise de SEO e GEO", categoria: "SEO e buscas com IA · Gratuita", Icone: Search, tema: "verde" },
-  { ...ferramentaSerp, nome: "Analisador de SERP", categoria: "Posição no Google", Icone: ChartNoAxesCombined, tema: "grafite" },
+  { ...ferramentaSeoGeo, nome: "Análise de SEO e GEO", categoria: "SEO e buscas com IA · Gratuita", ...iconeSeoGeo },
+  { ...ferramentaSerp, nome: "Analisador de SERP", categoria: "Posição no Google", ...iconeSerp },
 ];
 
 const destaque = apps[0];
@@ -36,7 +35,7 @@ export default function FerramentasPage() {
               <p>{destaque.descricao}</p>
               <span className={styles.abrir}>Abrir</span>
             </div>
-            <AppIcon Icone={destaque.Icone} tema={destaque.tema} tamanho="lg" />
+            <AppIcon Icone={destaque.Icone} tema={destaque.tema} tamanho="lg" className={styles.destaqueIcone} />
           </Link>
         </section>
 
@@ -46,7 +45,7 @@ export default function FerramentasPage() {
             {apps.map(({ href, nome, categoria, descricao, Icone, tema }) => (
               <li key={href}>
                 <Link href={href} className={styles.app}>
-                  <AppIcon Icone={Icone} tema={tema} tamanho="md" />
+                  <AppIcon Icone={Icone} tema={tema} tamanho="md" className={styles.appIconeLista} />
                   <div className={styles.appTexto}>
                     <h3>{nome}</h3>
                     <span className={styles.categoria}>{categoria}</span>
