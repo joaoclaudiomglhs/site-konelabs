@@ -1114,6 +1114,11 @@ html.menu-aberto {
   animation: art-flow 1.6s linear infinite;
 }
 
+/* Fora da tela, as ilustracoes param (ver PausaForaDaTela) */
+[data-fora-da-tela="true"] * {
+  animation-play-state: paused;
+}
+
 .art-delay-1 {
   animation-delay: -2s;
 }
