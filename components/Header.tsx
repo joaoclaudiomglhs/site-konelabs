@@ -124,8 +124,14 @@ export default function Header() {
       const estilo = getComputedStyle(inner);
       const gap = parseFloat(estilo.columnGap) || 0;
       const pad = parseFloat(estilo.getPropertyValue("--menu-pad-rolado")) || 0;
+      // A variavel do fim vem como calc(); o valor resolvido sai de uma medida no proprio elemento.
+      const sonda = document.createElement("div");
+      sonda.style.cssText = "position:absolute;visibility:hidden;width:var(--menu-pad-rolado-fim)";
+      inner.appendChild(sonda);
+      const padFim = sonda.getBoundingClientRect().width;
+      sonda.remove();
       const lado = Math.max(logo.offsetWidth, cta.offsetWidth);
-      const largura = Math.ceil(track.offsetWidth + 2 * lado + 2 * gap + 2 * pad);
+      const largura = Math.ceil(track.offsetWidth + 2 * lado + 2 * gap + pad + padFim);
       header.style.setProperty("--menu-largura", `${largura}px`);
     }
   }, []);

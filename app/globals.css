@@ -400,8 +400,10 @@ button {
   align-items: center;
   gap: 16px;
   min-height: 58px;
-  /* Espaco interno da barra depois de rolar; o Header.tsx usa o mesmo valor para calcular a largura */
+  /* Espaco interno da barra depois de rolar; o Header.tsx usa os mesmos valores para calcular a largura.
+     A direita, o espaco e igual ao de cima e de baixo do botao Contato (altura da barra menos a do botao, dividido por 2). */
   --menu-pad-rolado: 20px;
+  --menu-pad-rolado-fim: calc((58px - 48px) / 2);
   transition:
     max-width var(--spring-duration) var(--spring),
     padding-inline var(--spring-duration) var(--spring);
@@ -412,7 +414,7 @@ button {
 @media (min-width: 1001px) {
   .header[data-scrolled="true"] .header-inner {
     max-width: min(var(--menu-largura, 1120px), calc(100% - 2 * var(--gutter)));
-    padding-inline: var(--menu-pad-rolado);
+    padding-inline: var(--menu-pad-rolado) var(--menu-pad-rolado-fim);
   }
 }
 
