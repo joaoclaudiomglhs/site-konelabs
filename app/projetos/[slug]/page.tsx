@@ -7,7 +7,7 @@ import Pending from "@/components/Pending";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Contato } from "@/components/Sections";
 import JsonLd from "@/components/JsonLd";
-import { projetos, type Projeto } from "@/content/site";
+import { clientes, projetos, type Projeto } from "@/content/site";
 import { siteNome, siteUrl } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -81,6 +81,8 @@ export default async function ProjetoPage({ params }: Params) {
   const p = projetos[index];
   const anterior = projetos[(index - 1 + projetos.length) % projetos.length];
   const proximo = projetos[(index + 1) % projetos.length];
+  // A logo vem da faixa de clientes, pelo mesmo nome. Projeto sem logo cadastrada nao mostra imagem.
+  const cliente = clientes.find((c) => c.nome === p.nome);
 
   const dados = {
     "@context": "https://schema.org",
@@ -119,6 +121,12 @@ export default async function ProjetoPage({ params }: Params) {
                 Todos os projetos
               </Link>
             </RevealItem>
+            {cliente && (
+              <RevealItem>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="project-logo" src={cliente.logo} alt={`Logo ${cliente.nome}`} />
+              </RevealItem>
+            )}
             <RevealItem>
               <h1 className="project-title">{p.nome}</h1>
             </RevealItem>
