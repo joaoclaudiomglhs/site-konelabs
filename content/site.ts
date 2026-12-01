@@ -38,9 +38,12 @@ export const ferramentaSerp = {
 };
 
 export const hero = {
-  titulo: "Criamos Sites, Sistemas SaaS e Produtos Digitais com IA integrada para sua empresa",
-  apoio: "Estratégia, design e tecnologia que geram confiança e crescimento.",
-  destaquesApoio: ["Estratégia", "confiança", "crescimento"],
+  titulo: "Criamos sites, sistemas SaaS e produtos digitais com IA integrada para sua empresa",
+  apoio: "Estratégia, design e desenvolvimento do planejamento ao lançamento, com foco em resultado para o seu negócio.",
+  destaquesApoio: ["Estratégia", "resultado"],
+  // Resumo para buscadores e assistentes de IA (meta description da home e dados estruturados).
+  descricao:
+    "A Konelabs cria sites, sistemas SaaS e produtos digitais com IA integrada para empresas. Estratégia, design e desenvolvimento do planejamento ao lançamento.",
 };
 
 export type Servico = {
@@ -60,7 +63,7 @@ export const servicos: Servico[] = [
   {
     id: "software-sob-medida",
     titulo: "Software sob medida",
-    texto: "Aplicativos e plataformas com UX, design e desenvolvimento sob medida.",
+    texto: "Aplicativos, sistemas SaaS e plataformas com UX, design e desenvolvimento sob medida.",
     icone: "layers",
   },
   {

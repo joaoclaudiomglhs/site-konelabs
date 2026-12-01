@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: siteTitulo,
     template: "%s | Konelabs",
   },
-  description: hero.apoio,
+  description: hero.descricao,
   applicationName: siteNome,
   alternates: { canonical: "/" },
   // Favicon e icone da Apple vem de app/favicon.ico, app/icon.svg e app/apple-icon.png (icone oficial da marca).
@@ -27,14 +27,14 @@ export const metadata: Metadata = {
     url: "/",
     siteName: siteNome,
     title: siteTitulo,
-    description: hero.apoio,
+    description: hero.descricao,
     // Mesma imagem de compartilhamento do site atual em Framer.
     images: [ogImagem],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitulo,
-    description: hero.apoio,
+    description: hero.descricao,
     images: [ogImagem.url],
   },
   formatDetection: { telephone: false },
