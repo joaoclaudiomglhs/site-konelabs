@@ -190,6 +190,17 @@ button {
   border-radius: 6px;
 }
 
+/* Botoes e itens do menu sao pilulas: o contorno de foco segue o mesmo formato */
+.btn:focus-visible,
+.copy-btn:focus-visible,
+.header-item:focus-visible {
+  border-radius: 999px;
+}
+
+.menu-toggle:focus-visible {
+  border-radius: 50%;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--on-accent);
@@ -292,7 +303,7 @@ button {
   gap: 10px;
   min-height: 48px;
   padding: 0 20px;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--noise) 0 0 / var(--noise-size), var(--surface);
   color: var(--text);
@@ -413,7 +424,7 @@ button {
   z-index: -1;
   pointer-events: none;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 999px;
   background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   backdrop-filter: blur(24px) saturate(140%);
@@ -441,7 +452,7 @@ button {
 .header-nav-track {
   position: relative;
   padding: 5px;
-  border-radius: 16px;
+  border-radius: 999px;
 }
 
 .header-links {
@@ -456,7 +467,7 @@ button {
   top: 5px;
   bottom: 5px;
   left: 0;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   background: var(--noise) 0 0 / var(--noise-size), var(--surface-2);
   pointer-events: none;
 }
@@ -468,7 +479,7 @@ button {
   min-height: 44px;
   padding: 8px 12px;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
@@ -697,7 +708,7 @@ html.menu-aberto {
     width: calc(100% - 2 * var(--gutter));
     padding: 4px 8px 4px 16px;
     border: 1px solid transparent;
-    border-radius: 20px;
+    border-radius: 999px;
     transition:
       width var(--spring-duration) var(--spring),
       border-color 0.25s var(--ease),
@@ -737,7 +748,7 @@ html.menu-aberto {
     height: 44px;
     padding: 0;
     border: 0;
-    border-radius: var(--radius-control);
+    border-radius: 50%;
     background: transparent;
     color: var(--text);
     cursor: pointer;
@@ -1586,7 +1597,7 @@ html.menu-aberto {
   width: fit-content;
   min-height: 40px;
   padding: 0 14px;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--noise) 0 0 / var(--noise-size), var(--surface-2);
   font-size: 14px;
