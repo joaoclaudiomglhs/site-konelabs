@@ -1,5 +1,4 @@
 import { Clientes, Contato, Faq, Hero, Projetos, Servicos, Sobre } from "@/components/Sections";
-import GrupoSantaDuo from "@/components/GrupoSantaDuo";
 import HeroArt from "@/components/HeroArt";
 import JsonLd from "@/components/JsonLd";
 import PageLoader from "@/components/PageLoader";
@@ -62,7 +61,6 @@ export default function Home() {
       <PageLoader />
       <JsonLd data={dados} />
       <Hero />
-      <GrupoSantaDuo />
       <Servicos />
       <Projetos />
       <Clientes />
