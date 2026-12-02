@@ -10,73 +10,85 @@ export const contato = {
   site: "https://joaoclaudiomagalhaes.com/",
 };
 
+// Perfis oficiais da Konelabs, usados nos dados estruturados (sameAs) e no llms.txt.
+export const perfis = [
+  { nome: "Instagram", url: "https://www.instagram.com/kone.labs/" },
+  { nome: "LinkedIn", url: "https://www.linkedin.com/company/konelabs/" },
+  { nome: "Google Maps", url: "https://maps.app.goo.gl/W6QY36JqchCWAFEu5" },
+];
+
+// Area atendida: foco em Brasilia, com clientes em todo o Brasil, nos EUA e no Canada.
+export const areaAtendida = {
+  texto: "Foco em Brasília, com clientes em todo o Brasil, nos EUA e no Canadá.",
+  schema: [
+    { "@type": "City", name: "Brasília" },
+    { "@type": "Country", name: "Brasil" },
+    { "@type": "Country", name: "Estados Unidos" },
+    { "@type": "Country", name: "Canadá" },
+  ],
+};
+
+export const ctaProjeto = { href: "/contato", label: "Conversar sobre meu projeto" };
+
 export const nav = [
   { href: "/servicos", label: "Serviços" },
   { href: "/projetos", label: "Projetos" },
   { href: "/sobre", label: "Sobre" },
+  { href: "/ferramentas", label: "Ferramentas" },
 ];
 
 // Rodape: todas as paginas proprias, para navegacao e rastreamento.
-export const navRodape = [...nav, { href: "/contato", label: "Contato" }];
+export const navRodape = [
+  ...nav,
+  { href: "/contato", label: "Contato" },
+];
+
+export const ferramentaSeoGeo = {
+  href: "/ferramentas/seo-geo",
+  titulo: "Análise de SEO e GEO gratuita para seu site",
+  descricao: "Analise o SEO de uma página e identifique oportunidades de otimização para mecanismos de busca com IA.",
+};
+
+export const ferramentaSerp = {
+  href: "/ferramentas/serp",
+  titulo: "Analisador de SERP",
+  descricao: "Acompanhe a posição de um domínio no Google por palavra-chave, região e dispositivo.",
+};
 
 export const hero = {
-  // As palavras em "destaques" aparecem em verde dentro do titulo.
-  titulo: "Estratégia, design e tecnologia que geram confiança e crescimento.",
-  destaques: ["Estratégia", "confiança", "crescimento"],
-  apoio:
-    "Do primeiro clique ao fechamento, criamos sites, sistemas e produtos digitais que fazem sua marca vender.",
+  titulo: "Criamos sites, sistemas SaaS e produtos digitais com IA integrada para sua empresa",
+  apoio: "Estratégia, design e desenvolvimento do planejamento ao lançamento, com foco em resultado para o seu negócio.",
+  destaquesApoio: ["Estratégia", "resultado"],
+  // Resumo para buscadores e assistentes de IA (meta description da home e dados estruturados).
+  descricao:
+    "A Konelabs cria sites, sistemas SaaS e produtos digitais com IA integrada para empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
 };
 
 export type Servico = {
   id: string;
   titulo: string;
   texto: string;
-  aplicacoes: string[];
   icone: "monitor-smartphone" | "compass" | "layers" | "code" | "users";
 };
 
-// Numeracao de 01 a 05 depois de remover a duplicata de "Criacao e evolucao de produtos digitais".
-// "Branding de marca" ficou de fora ate o Joca confirmar se e um servico separado.
 export const servicos: Servico[] = [
   {
-    id: "01",
-    titulo: "Web design e desenvolvimento",
-    texto:
-      "Quando seu site não comunica bem ou não gera resultado, criamos experiências digitais que ajudam o usuário a entender, confiar e avançar na decisão, conectando estrutura, conteúdo e tecnologia ao objetivo do negócio.",
-    aplicacoes: ["Sites institucionais", "Landing pages", "One pages", "E-commerce", "Blogs e portais", "Hotsites"],
+    id: "desenvolvimento-de-sites",
+    titulo: "Desenvolvimento de sites",
+    texto: "Sites institucionais, landing pages e lojas virtuais com design próprio.",
     icone: "monitor-smartphone",
   },
   {
-    id: "02",
-    titulo: "Estratégia e estrutura de produto",
-    texto:
-      "Quando falta clareza sobre o que fazer ou por onde começar, estruturamos o produto, organizamos a arquitetura e definimos prioridades para evitar retrabalho e direcionar o investimento com mais segurança.",
-    aplicacoes: ["Novos produtos", "Redesign", "Diagnóstico de produto", "Evolução de produto"],
-    icone: "compass",
-  },
-  {
-    id: "03",
-    titulo: "Criação e evolução de produtos digitais",
-    texto:
-      "Quando seu produto já existe mas não performa como poderia, criamos e evoluímos experiências com foco em usabilidade, clareza e resultado, alinhando o que o usuário precisa com o que o negócio exige.",
-    aplicacoes: ["SaaS", "Aplicativos", "Plataformas", "Sistemas internos", "Interfaces de autocompra", "Totens"],
+    id: "software-sob-medida",
+    titulo: "Software sob medida",
+    texto: "Aplicativos, sistemas SaaS e plataformas com UX, design e desenvolvimento sob medida.",
     icone: "layers",
   },
   {
-    id: "04",
-    titulo: "Desenvolvimento front-end",
-    texto:
-      "Quando o design precisa virar um produto real sem perder qualidade, implementamos com código estruturado, garantindo fidelidade, performance e consistência em diferentes cenários.",
-    aplicacoes: ["Sites institucionais", "Landing pages", "One pages", "E-commerce", "Blogs e portais", "Hotsites"],
-    icone: "code",
-  },
-  {
-    id: "05",
-    titulo: "Consultoria e evolução de times",
-    texto:
-      "Quando seu time precisa evoluir com mais direção e qualidade, atuamos de forma prática e estratégica para melhorar decisões, processos e entregas no dia a dia.",
-    aplicacoes: ["Mentoria", "Diagnóstico de interfaces", "Otimização de interfaces", "DesignOps", "Formação de time", "Evolução de times"],
-    icone: "users",
+    id: "consultoria-seo-geo",
+    titulo: "Consultoria SEO e GEO",
+    texto: "SEO técnico e preparo para seu site ser encontrado nas buscas com IA.",
+    icone: "compass",
   },
 ];
 
@@ -97,11 +109,30 @@ export type Projeto = {
   desafio?: string;
   solucao?: string;
   resultados?: { valor: string; rotulo: string }[];
+  resultadosAviso?: string;
   depoimento?: { texto: string; autor: string; cargo: string };
 };
 
 // Descricoes traduzidas do site atual (em ingles).
-export const projetos: Projeto[] = [   {     slug: "pedro-nomu",     nome: "Pedro Nomu",     ano: 2026,     categoria: "Site institucional",     setor: "Tatuagem e arte visual",     descricao: "Site de Pedro Nomu, tatuador e artista visual em Brasília. Reúne portfólio autoral, processo criativo, informações do estúdio e canais para agendamento.",     url: "https://www.pedronomu.com.br/",     capa: "/capas/pedro-nomu.png",     entregas: ["Design do site", "Desenvolvimento do site"],     ferramentas: ["Web"],     desafio: "Apresentar o trabalho autoral de Pedro Nomu e ajudar quem chega ao site a explorar as tatuagens, conhecer o processo e encontrar o caminho para agendar.",     solucao: "O site reúne portfólio com filtros por estilo, páginas individuais para os trabalhos, conteúdo sobre o processo de criação, dúvidas frequentes, artigos e canais de contato.",   },
+export const projetos: Projeto[] = [
+  {
+    slug: "pedro-nomu",
+    nome: "Pedro Nomu",
+    ano: 2026,
+    categoria: "Site institucional",
+    setor: "Tatuagem e arte visual",
+    descricao:
+      "Site de Pedro Nomu, tatuador e artista visual em Brasília. Reúne portfólio autoral, processo criativo, informações do estúdio e canais para agendamento.",
+    url: "https://www.pedronomu.com.br/",
+    capa: "/capas/pedro-nomu.png",
+    entregas: ["Design do site", "Desenvolvimento do site"],
+    ferramentas: ["Web"],
+    desafio:
+      "Apresentar o trabalho autoral de Pedro Nomu e ajudar quem chega ao site a explorar as tatuagens, conhecer o processo e encontrar o caminho para agendar.",
+    solucao:
+      "O site reúne portfólio com filtros por estilo, páginas individuais para os trabalhos, conteúdo sobre o processo de criação, dúvidas frequentes, artigos e canais de contato.",
+    resultadosAviso: "Resultados em breve*",
+  },
   {
     slug: "aranet-play",
     nome: "Aranet Play",
@@ -205,7 +236,7 @@ export const clientes: { nome: string; logo: string; url?: string }[] = [
 export const sobre = {
   titulo: "Sua visão, nosso design, seu resultado",
   texto:
-    "Criamos soluções para marcas que lideram o seu mercado, unindo design, tecnologia e inovação. Atuamos com transformação digital potencializada com IA, com clientes em todo o Brasil.",
+    "Criamos soluções para marcas que lideram o seu mercado, unindo design, tecnologia e inovação. Atuamos com transformação digital potencializada com IA, com foco em Brasília e clientes em todo o Brasil, nos EUA e no Canadá.",
   numeros: [
     // icone: nome do icone Lucide mostrado acima do numero (mapeado em components/Sections.tsx).
     { valor: "+8 anos", rotulo: "de história, desde 2018", icone: "calendar-clock" },

@@ -7,7 +7,6 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
-import BgBeams from "@/components/BgBeams";
 import MotionProvider from "@/components/MotionProvider";
 import { hero } from "@/content/site";
 import { ogImagem, siteNome, siteTitulo, siteUrl } from "@/lib/site";
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
     default: siteTitulo,
     template: "%s | Konelabs",
   },
-  description: hero.apoio,
+  description: hero.descricao,
   applicationName: siteNome,
   alternates: { canonical: "/" },
   // Favicon e icone da Apple vem de app/favicon.ico, app/icon.svg e app/apple-icon.png (icone oficial da marca).
@@ -28,14 +27,14 @@ export const metadata: Metadata = {
     url: "/",
     siteName: siteNome,
     title: siteTitulo,
-    description: hero.apoio,
+    description: hero.descricao,
     // Mesma imagem de compartilhamento do site atual em Framer.
     images: [ogImagem],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitulo,
-    description: hero.apoio,
+    description: hero.descricao,
     images: [ogImagem.url],
   },
   formatDetection: { telephone: false },
@@ -50,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR">
       <body>
-        <BgBeams />
+        <div className="fundo-difuso" aria-hidden="true" />
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>

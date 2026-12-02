@@ -1,33 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
 
-// Rolagem suave com inercia, no mesmo ritmo da proposta comercial (lerp 0.14). Desligada quando o usuario prefere menos movimento.
-// A cada troca de pagina, volta ao topo imediatamente (sem animar), a menos que a URL tenha uma ancora.
+// Rolagem nativa do navegador: segue o trackpad e o mouse sem atraso e roda fora da thread principal.
+// So os links de ancora da pagina atual rolam com animacao (instantaneo com prefers-reduced-motion).
+// A cada troca de pagina, volta ao topo imediatamente, a menos que a URL tenha uma ancora.
 export default function SmoothScroll() {
-  const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const lenis = new Lenis({ lerp: 0.14 });
-    lenisRef.current = lenis;
-    let frame = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    };
-    frame = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
 
   // Links para ancoras da pagina atual (ex.: "/#contato" estando na home) rolam ate a secao.
   useEffect(() => {
@@ -42,8 +22,8 @@ export default function SmoothScroll() {
       e.preventDefault();
       history.pushState(null, "", url.hash);
       const top = target.getBoundingClientRect().top + window.scrollY - 80;
-      if (lenisRef.current) lenisRef.current.scrollTo(top);
-      else window.scrollTo({ top });
+      const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top, behavior: reduzir ? "auto" : "smooth" });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -54,13 +34,10 @@ export default function SmoothScroll() {
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {
-        const top = target.getBoundingClientRect().top + window.scrollY - 80;
-        if (lenisRef.current) lenisRef.current.scrollTo(top, { immediate: true, force: true });
-        window.scrollTo(0, top);
+        window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 80);
         return;
       }
     }
-    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
     window.scrollTo(0, 0);
   }, [pathname]);
 

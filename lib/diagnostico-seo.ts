@@ -1,0 +1,226 @@
+import { detectarTecnologias, type CabecalhosTecnologia, type Tecnologia } from "./tecnologias-site";
+import { guiaCrawler, guias, type Criterio } from "./guias-seo-geo";
+import { analisarRobots, type ArquivoRobots } from "./robots-seo";
+
+type ElementoHtml = {
+  tagName: string;
+  text: string;
+  rawText: string;
+  querySelector(selector: string): ElementoHtml | null;
+  querySelectorAll(selector: string): ElementoHtml[];
+  getAttribute(nome: string): string | undefined;
+};
+
+// O Next já distribui este parser no pacote com versão fixada no projeto.
+const { parse } = require("next/dist/compiled/node-html-parser") as {
+  parse(html: string): ElementoHtml;
+};
+
+type Estado = "ok" | "ajuste" | "revisao" | "inconclusivo";
+type Resultado = { titulo: Criterio; estado: Estado; detalhe: string; acao?: string };
+type Verificacao = Omit<Resultado, "titulo"> & { titulo: string; guia: typeof guiaCrawler };
+type Grupo = { pontuacao: number; verificacoes: Verificacao[] };
+
+export type Diagnostico = {
+  url: string;
+  status: number;
+  tecnologias: Tecnologia[];
+  notaGeral: number;
+  totalAvaliados: number;
+  previa: {
+    nome: string;
+    titulo: string;
+    descricao: string;
+    imagem: string | null;
+    textoImagem: string;
+    favicon: string | null;
+  };
+  seo: Grupo;
+  geo: Grupo;
+  acesso: Verificacao[];
+};
+
+function verificar(titulo: Criterio, passou: boolean, evidencia: string, acao: string): Resultado {
+  return { titulo, estado: passou ? "ok" : "ajuste", detalhe: evidencia || "Nenhum valor correspondente encontrado.", acao: passou ? undefined : acao };
+}
+
+function comGuias(resultados: Resultado[]): Verificacao[] {
+  return resultados.map((resultado) => ({ ...resultado, guia: guias[resultado.titulo] }));
+}
+
+function grupo(resultados: Resultado[]): Grupo {
+  const verificacoes = comGuias(resultados);
+  return { pontuacao: calcularNota(verificacoes).notaGeral, verificacoes };
+}
+
+function calcularNota(verificacoes: Verificacao[]) {
+  const aprovadas = verificacoes.filter(({ estado }) => estado === "ok").length;
+  const totalAvaliados = verificacoes.filter(({ estado }) => estado === "ok" || estado === "ajuste").length;
+  return { notaGeral: totalAvaliados ? Math.round(100 * aprovadas / totalAvaliados) : 0, totalAvaliados };
+}
+
+function inspecionarJsonLd(scripts: ElementoHtml[]) {
+  let invalidos = 0;
+  const metadados = { autor: false, data: false, identidade: false };
+  const tipos = new Set<string>();
+  for (const script of scripts) {
+    try {
+      const documento: unknown = JSON.parse(script.rawText);
+      const itens = Array.isArray(documento) ? documento : [documento];
+      for (const item of itens) {
+        const nos = Array.isArray(item?.["@graph"]) ? [item, ...item["@graph"]] : [item];
+        for (const no of nos) {
+          if (!no || typeof no !== "object") continue;
+          metadados.autor ||= Boolean(no.author || no.creator);
+          metadados.data ||= Boolean(no.datePublished || no.dateModified);
+          const tipo = no["@type"];
+          metadados.identidade ||= Boolean(no.name && (Array.isArray(tipo) ? tipo : [tipo])
+            .some((valor) => typeof valor === "string" && /(?:^|\/)(Organization|LocalBusiness|Person|Corporation)$/i.test(valor)));
+          for (const valor of Array.isArray(tipo) ? tipo : [tipo]) {
+            if (typeof valor === "string" && valor.trim()) tipos.add(valor.trim().slice(0, 80));
+          }
+        }
+      }
+    } catch {
+      invalidos++;
+    }
+  }
+  return { tipos: [...tipos].slice(0, 8), invalidos, ...metadados };
+}
+
+function httpUrl(valor: string, base?: URL) {
+  try {
+    const url = new URL(valor, base);
+    return url.protocol === "http:" || url.protocol === "https:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+export function analisarPagina({ html, url, status, robots, cabecalhos }: { html: string; url: URL; status: number; robots: string; cabecalhos?: CabecalhosTecnologia }, arquivoRobots: ArquivoRobots): Diagnostico {
+  const pagina = parse(html);
+  const head = pagina.querySelector("head") ?? pagina;
+  const corpo = pagina.querySelector("body") ?? pagina;
+  const titulo = head.querySelector("title")?.text.trim().slice(0, 180) ?? "";
+  const metas = head.querySelectorAll("meta");
+  const meta = (nome: string) => metas.find((el) => el.getAttribute("name")?.toLowerCase() === nome)?.getAttribute("content")?.trim() ?? "";
+  const descricao = meta("description");
+  const metadado = (nome: string) => metas.find((el) =>
+    [el.getAttribute("property"), el.getAttribute("name")].some((chave) => chave?.toLowerCase() === nome)
+  )?.getAttribute("content")?.trim() ?? "";
+  const baseHref = head.querySelector("base[href]")?.getAttribute("href");
+  const base = (baseHref && httpUrl(baseHref, url)) || url;
+  const resolverImagem = (valor: string) => valor ? httpUrl(valor, base)?.href ?? null : null;
+  const icone = head.querySelector('link[rel~="icon"][href], link[rel="apple-touch-icon"][href]');
+  const previa = {
+    nome: (metadado("og:site_name") || url.hostname).slice(0, 120),
+    titulo: (metadado("og:title") || metadado("twitter:title") || titulo || url.hostname).slice(0, 180),
+    descricao: (metadado("og:description") || metadado("twitter:description") || descricao).slice(0, 320),
+    imagem: resolverImagem(metadado("og:image:secure_url") || metadado("og:image") || metadado("og:image:url") || metadado("twitter:image")),
+    textoImagem: (metadado("og:image:alt") || metadado("twitter:image:alt")).slice(0, 200),
+    favicon: resolverImagem(icone?.getAttribute("href")?.trim() ?? "") ?? new URL("/favicon.ico", url).href,
+  };
+  const principal = corpo.querySelector("main, [role=main]") ?? corpo.querySelector("article");
+  const conteudo = principal ?? corpo;
+  const h1 = conteudo.querySelectorAll("h1");
+  const idioma = pagina.querySelector("html")?.getAttribute("lang")?.trim().slice(0, 32) ?? "";
+  const canonicos = head.querySelectorAll("link").filter((el) => el.getAttribute("rel")?.toLowerCase().split(/\s+/).includes("canonical"));
+  const canonico = httpUrl(canonicos[0]?.getAttribute("href")?.trim() ?? "");
+  const metaBots = metas.flatMap((el) => {
+    const agente = el.getAttribute("name")?.toLowerCase();
+    return agente ? [{ agente, valor: el.getAttribute("content") ?? "" }] : [];
+  });
+  const cabecalhoBots: typeof metaBots = [];
+  let escopo = "robots";
+  for (const parte of robots.split(",")) {
+    const valor = parte.trim();
+    const prefixo = valor.match(/^([a-z][a-z0-9_-]*):\s*/i);
+    const temAgente = prefixo && !/^(max-snippet|max-image-preview|max-video-preview|unavailable_after)$/i.test(prefixo[1]);
+    if (temAgente) escopo = prefixo[1].toLowerCase();
+    cabecalhoBots.push({ agente: escopo, valor: temAgente ? valor.slice(prefixo[0].length) : valor });
+  }
+  const bots = [...metaBots, ...cabecalhoBots];
+  const diretivasPara = (agente: string) => bots.filter((d) => d.agente === "robots" || d.agente === agente.toLowerCase()).map((d) => d.valor);
+  const bloqueia = (diretivas: string[]) => diretivas.some((d) => /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(d));
+  const bloqueiaIndexacao = bloqueia([...diretivasPara("Googlebot"), ...diretivasPara("Bingbot")]);
+  const restringeTrechos = [...diretivasPara("Googlebot"), ...diretivasPara("Bingbot")]
+    .some((d) => /(?:^|[\s,])(?:nosnippet|none|max-snippet:\s*0)(?:$|[\s,])/i.test(d));
+  const acesso = analisarRobots(arquivoRobots, url);
+  const imagens = corpo.querySelectorAll("img");
+  const semAlt = imagens.filter((img) => img.getAttribute("alt") === undefined).length;
+
+  const schema = inspecionarJsonLd(pagina.querySelectorAll('script[type="application/ld+json"]'));
+  const autorVisivel = conteudo.querySelector('[rel~="author"], [itemprop="author"]');
+  const autor = Boolean(autorVisivel?.text.trim() || meta("author") || schema.autor);
+  const artigo = conteudo.querySelector("article") || corpo.querySelector("article") ||
+    schema.tipos.some((tipo) => /(?:Article|BlogPosting)$/i.test(tipo));
+  const data = schema.data || Boolean(conteudo.querySelector("time[datetime]") ||
+    metas.some((el) => /^article:(published|modified)_time$/i.test(el.getAttribute("property") ?? "") && el.getAttribute("content")));
+  const titulos = conteudo.querySelectorAll("h1, h2, h3, h4, h5, h6");
+  const niveis = titulos.map((el) => Number(el.tagName.slice(1)));
+  const saltos = niveis.filter((nivel, i) => i > 0 && nivel > niveis[i - 1] + 1).length;
+  const tituloOuSecao = titulos.some((el) => el.text.trim());
+  const linksInternos = new Set<string>();
+  const subtitulos = conteudo.querySelectorAll("h2, h3").filter((el) => el.text.trim()).length;
+  const paragrafos = conteudo.querySelectorAll("p, li, dd").filter((el) => el.text.trim().split(/\s+/).length >= 8).length;
+  const linksExternos = new Set(conteudo.querySelectorAll("a[href], blockquote[cite]").flatMap((el) => {
+    const destino = httpUrl(el.getAttribute("href") ?? el.getAttribute("cite") ?? "", url);
+    if (!destino) return [];
+    if (destino.hostname.replace(/^www\./, "") !== url.hostname.replace(/^www\./, "")) return [destino.hostname];
+    if (destino.pathname !== url.pathname) linksInternos.add(destino.pathname);
+    return [];
+  }));
+
+  const resultado = {
+    url: url.href,
+    status,
+    previa,
+    tecnologias: detectarTecnologias(pagina, url, cabecalhos),
+    acesso: [
+      ...acesso.crawlers.map(({ bot, nome, permitido, detalhe }): Verificacao => ({
+        titulo: `${nome} · ${bot}`,
+        guia: guiaCrawler,
+        estado: permitido === null ? "inconclusivo" : permitido ? "ok" : "ajuste",
+        detalhe: permitido === false ? `${detalhe} Revise o bloqueio se quiser permitir a descoberta desta página.` : detalhe,
+      })),
+      ...comGuias([
+      verificar("Permissão para gerar trechos", !restringeTrechos, restringeTrechos ? "Foi detectada uma restrição total de trechos para Googlebot ou Bingbot." : "Nenhuma restrição total de trechos foi detectada para Googlebot ou Bingbot.", "Revise nosnippet, max-snippet:0 ou none nas diretivas aplicáveis à busca."),
+      { titulo: "Sitemap no robots.txt", estado: acesso.sitemaps ? "ok" : arquivoRobots ? "revisao" : "inconclusivo",
+        detalhe: acesso.sitemaps ? `${acesso.sitemaps} referências declaradas. Verifique se o sitemap inclui a URL canônica.` : "Se houver um sitemap, indique sua URL ou confirme o envio no painel do buscador." },
+      ]),
+    ],
+    seo: grupo([
+      verificar("HTTPS", url.protocol === "https:", `Protocolo da URL final: ${url.protocol.slice(0, -1).toUpperCase()}.`, "Sirva a página em HTTPS e redirecione o endereço HTTP."),
+      verificar("Título da página", Boolean(titulo), titulo, "Inclua um título único e descritivo no elemento title."),
+      verificar("Meta description", Boolean(descricao), descricao.slice(0, 240), "Escreva uma descrição específica para esta página."),
+      verificar("Título principal", h1.length === 1 && Boolean(h1[0].text.trim()), `${h1.length} elementos H1. ${h1[0]?.text.trim().slice(0, 180) ?? ""}`.trim(), "Use um H1 com texto que identifique o assunto."),
+      verificar("URL canônica", canonicos.length === 1 && Boolean(canonico), `${canonicos.length} declarações. ${canonico?.href.slice(0, 240) ?? ""}`.trim(), "Defina um único link canonical com a URL absoluta preferida."),
+      verificar("Diretivas de indexação", !bloqueiaIndexacao, bloqueiaIndexacao ? "Diretiva noindex ou none detectada para Googlebot ou Bingbot." : "Nenhuma diretiva noindex encontrada para Googlebot ou Bingbot.", "Foi encontrada uma diretiva de exclusão. Se a página deve aparecer na busca, revise as meta tags de robots e o cabeçalho X-Robots-Tag."),
+      verificar("Idioma do documento", Boolean(idioma), idioma, "Declare o idioma principal no atributo lang do elemento html."),
+      verificar("Alternativas de imagem", semAlt === 0, `${semAlt} de ${imagens.length} imagens sem atributo alt.`, `${semAlt} de ${imagens.length} imagens sem alt. Descreva imagens informativas e use alt vazio em imagens decorativas.`),
+      verificar("Viewport para celulares", /(?:^|,)\s*width\s*=\s*device-width(?:\s*,|\s*$)/i.test(meta("viewport")), meta("viewport").slice(0, 180), "Defina o viewport com largura igual à do dispositivo."),
+      { titulo: "Versões internacionais", estado: "revisao", detalhe: `${head.querySelectorAll('link[hreflang]').length} referências hreflang no HTML. Aplique esta revisão se houver versões equivalentes em outros idiomas ou regiões.` },
+      { titulo: "Desempenho e Core Web Vitals", estado: "revisao", detalhe: "A medição exige dados de navegação ou um teste de desempenho." },
+      { titulo: "Indexação real e descoberta", estado: "revisao", detalhe: "Consulte a URL nas ferramentas de inspeção dos buscadores." },
+    ]),
+    geo: grupo([
+      verificar("Texto no HTML inicial", paragrafos > 0, `${paragrafos} blocos de texto substantivo detectados no HTML recebido.`, "Entregue a informação central como texto no HTML inicial."),
+      verificar("Conteúdo principal identificável", Boolean(principal), principal ? `Região identificada em <${principal.tagName.toLowerCase()}>.` : "Nenhuma região main ou article foi encontrada.", "Delimite semanticamente o conteúdo central da página."),
+      verificar("Hierarquia dos títulos", tituloOuSecao && saltos === 0, `${subtitulos} subtítulos H2 ou H3 e ${saltos} saltos de nível detectados.`, "Use títulos descritivos e organize subtítulos em ordem hierárquica."),
+      verificar("Links internos de contexto", linksInternos.size > 0, `${linksInternos.size} caminhos internos distintos no conteúdo analisado.`, "Onde fizer sentido, conecte a página a guias, serviços, casos ou tópicos relacionados por links HTML."),
+      { titulo: "Dados estruturados", estado: schema.invalidos ? "ajuste" : schema.tipos.length ? "ok" : "revisao",
+        detalhe: schema.invalidos ? `${schema.invalidos} blocos com erro de sintaxe JSON. Corrija o código e confira a correspondência com o conteúdo visível.` : schema.tipos.length ? `Tipos declarados: ${schema.tipos.join(", ")}. A auditoria verifica sintaxe e tipos detectados.` : "Se houver um tipo aplicável, descreva a entidade principal com marcação coerente com o conteúdo visível." },
+      { titulo: "Autoria e organização responsável", estado: autor || schema.identidade ? "ok" : artigo ? "ajuste" : "revisao",
+        detalhe: autor || schema.identidade ? "Foram detectados sinais de autoria ou identidade da organização. Confira se a informação é clara para o leitor." : "Identifique o responsável pelo conteúdo ou pelo site. Em artigos, inclua uma assinatura acompanhada de perfil quando pertinente." },
+      { titulo: "Data editorial", estado: data ? "ok" : "revisao",
+        detalhe: data ? "Data editorial encontrada na marcação. Confira se ela corresponde à publicação ou à última alteração relevante." : "Em artigos e informações que mudam com o tempo, indique a data de publicação ou de atualização." },
+      { titulo: "Fontes e evidências", estado: "revisao",
+        detalhe: `${linksExternos.size} domínios externos encontrados no conteúdo analisado. Confira se afirmações importantes se apoiam em fontes primárias, dados próprios ou evidências verificáveis.` },
+      { titulo: "Respostas úteis para o público", estado: "revisao", detalhe: "Compare o texto com as perguntas e necessidades reais do público." },
+      { titulo: "Originalidade e experiência", estado: "revisao", detalhe: "Revise contribuições próprias, exemplos e evidências práticas." },
+      { titulo: "Menções e citações em respostas de IA", estado: "revisao", detalhe: "Confirme a presença da URL diretamente nas plataformas de busca com IA." },
+    ]),
+  };
+  const nota = calcularNota([...resultado.acesso, ...resultado.seo.verificacoes, ...resultado.geo.verificacoes]);
+  return { ...resultado, ...nota };
+}

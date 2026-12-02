@@ -18,7 +18,7 @@ import {
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import WorkCard from "@/components/WorkCard";
 import ServiceArt from "@/components/ServiceArt";
-import HeroArt from "@/components/HeroArt";
+import PausaForaDaTela from "@/components/PausaForaDaTela";
 import FaqList from "@/components/FaqList";
 import CopyEmail from "@/components/CopyEmail";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -26,6 +26,7 @@ import {
   chamadaContato,
   clientes,
   contato,
+  ctaProjeto,
   faq,
   hero,
   projetos,
@@ -78,28 +79,31 @@ function SectionHead({ tag, id, titulo, apoio }: { tag: string; id: string; titu
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <RevealGroup className="container hero-grid">
+      <RevealGroup className="container">
         <div className="hero-text">
           <RevealItem>
             <h1 className="hero-title" id="hero-title">
-              {hero.titulo
-                .split(new RegExp(`(${hero.destaques.join("|")})`))
-                .map((parte, i) => (hero.destaques.includes(parte) ? <em key={i}>{parte}</em> : <span key={i}>{parte}</span>))}
+              {hero.titulo}
             </h1>
           </RevealItem>
           <RevealItem className="hero-bottom">
-            <p className="lead">{hero.apoio}</p>
+            <p className="lead">
+              {hero.apoio.split(new RegExp(`(${hero.destaquesApoio.join("|")})`)).map((parte, i) =>
+                hero.destaquesApoio.includes(parte) ? <em key={i}>{parte}</em> : parte
+              )}
+            </p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" href="/projetos">
-                Ver projetos
+              <Link className="btn btn-primary" href={ctaProjeto.href}>
+                {ctaProjeto.label}
+                <ArrowRight className="btn-icon icon-right" size={18} aria-hidden="true" />
+              </Link>
+              <Link className="btn" href="/projetos">
+                Projetos
                 <ArrowRight className="btn-icon icon-right" size={18} aria-hidden="true" />
               </Link>
             </div>
           </RevealItem>
         </div>
-        <RevealItem className="hero-art-wrap">
-          <HeroArt />
-        </RevealItem>
       </RevealGroup>
       {/* Indicador de rolagem, como na capa da proposta comercial: mouse com ponto que desce e seta que pulsa */}
       <a className="scroll-cue" href="#servicos" aria-label="Rolar para os serviços">
@@ -112,38 +116,37 @@ export function Hero() {
   );
 }
 
-export const servicosCabecalho = {
-  titulo: "Do primeiro esboço ao produto em evolução",
-  apoio: "Atuamos onde o seu negócio precisa de clareza: no site, no produto, no código ou no time.",
-};
+export const servicosTitulo = "Serviços para criar e evoluir sua presença digital";
 
 export function Servicos({ cabecalho = true }: SecaoProps) {
   return (
     <section className={cabecalho ? "section" : "section section-page"} id="servicos" aria-labelledby={cabecalho ? "servicos-title" : undefined} aria-label={cabecalho ? undefined : "Lista de serviços"}>
       <div className="container">
-        {cabecalho && <SectionHead tag="Serviços" id="servicos-title" titulo={servicosCabecalho.titulo} apoio={servicosCabecalho.apoio} />}
+        {cabecalho && (
+          <RevealGroup className="section-head">
+            <RevealItem><h2 className="h2" id="servicos-title">{servicosTitulo}</h2></RevealItem>
+          </RevealGroup>
+        )}
         <RevealGroup as="ul" className="services-list">
-          {servicos.map((s) => {
-            return (
-              <RevealItem as="li" key={s.id}>
-                <article className="service">
-                  <ServiceArt tipo={s.icone} />
-                  <div>
-                    <h3>{s.titulo}</h3>
-                    <p>{s.texto}</p>
+          {servicos.map((servico) => (
+            <RevealItem as="li" key={servico.id}>
+              <article className="service" id={servico.id}>
+                <Link className="service-link" href={cabecalho ? `/servicos#${servico.id}` : ctaProjeto.href}>
+                  <PausaForaDaTela className="service-visual">
+                    <ServiceArt tipo={servico.icone} />
+                  </PausaForaDaTela>
+                  <div className="service-copy">
+                    <h3>{servico.titulo}</h3>
+                    <p>{servico.texto}</p>
+                    <span className="service-action">
+                      {cabecalho ? "Ver serviço" : "Conversar sobre o projeto"}
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </span>
                   </div>
-                  <div className="service-apps-wrap">
-                    <p className="service-apps-label label">Aplicações</p>
-                    <ul className="service-apps">
-                      {s.aplicacoes.map((a) => (
-                        <li key={a}>{a}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              </RevealItem>
-            );
-          })}
+                </Link>
+              </article>
+            </RevealItem>
+          ))}
         </RevealGroup>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
@@ -10,18 +11,23 @@ export default function PageHero({
   apoio,
   pagina,
   caminho,
+  pai,
+  complemento,
 }: {
   titulo: string;
   apoio?: string;
+  complemento?: ReactNode;
   pagina: string;
   caminho: string;
+  pai?: { nome: string; caminho: string };
 }) {
   const trilha = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Início", item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name: pagina, item: `${siteUrl}${caminho}` },
+      ...(pai ? [{ "@type": "ListItem", position: 2, name: pai.nome, item: `${siteUrl}${pai.caminho}` }] : []),
+      { "@type": "ListItem", position: pai ? 3 : 2, name: pagina, item: `${siteUrl}${caminho}` },
     ],
   };
 
@@ -33,6 +39,12 @@ export default function PageHero({
           <nav aria-label="Trilha de navegação" className="breadcrumb">
             <Link href="/">Início</Link>
             <ChevronRight size={14} aria-hidden="true" />
+            {pai && (
+              <>
+                <Link href={pai.caminho}>{pai.nome}</Link>
+                <ChevronRight size={14} aria-hidden="true" />
+              </>
+            )}
             <span aria-current="page">{pagina}</span>
           </nav>
         </RevealItem>
@@ -46,6 +58,7 @@ export default function PageHero({
             <p className="lead page-lead">{apoio}</p>
           </RevealItem>
         )}
+        {complemento && <RevealItem>{complemento}</RevealItem>}
       </RevealGroup>
     </section>
   );

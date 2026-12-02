@@ -34,7 +34,7 @@ export default function PageLoader() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: cssCarregamento }} />
+      <style dangerouslySetInnerHTML={{ __html: cssCarregamento + ".kl-carregando{background:var(--noise) 0 0 / var(--noise-size), var(--bg)}.kl-carregando-trilho{stroke:var(--line)}.kl-carregando-arco{stroke:var(--accent)}" }} />
       <noscript>
         <style>{".kl-carregando{display:none}"}</style>
       </noscript>

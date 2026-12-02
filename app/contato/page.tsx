@@ -1,11 +1,12 @@
+import FormularioProposta from "./FormularioProposta";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import { Contato, Faq } from "@/components/Sections";
-import { chamadaContato, contato } from "@/content/site";
+import { areaAtendida, chamadaContato, contato } from "@/content/site";
 import { metadadosPagina, siteNome, siteUrl } from "@/lib/site";
 
-const descricao = "Fale com a Konelabs pelo WhatsApp, e-mail ou telefone e conte qual é o seu próximo projeto. Atendemos clientes em todo o Brasil.";
+const descricao = "Solicite uma proposta da Konelabs para desenvolvimento de sites, software sob medida ou consultoria SEO e GEO.";
 
 export const metadata: Metadata = metadadosPagina({ titulo: "Contato", descricao, caminho: "/contato" });
 
@@ -24,7 +25,7 @@ const dados = {
       contactType: "sales",
       email: contato.email,
       telephone: contato.telefone,
-      areaServed: "BR",
+      areaServed: areaAtendida.schema,
       availableLanguage: "Portuguese",
     },
   },
@@ -35,6 +36,7 @@ export default function ContatoPage() {
     <>
       <JsonLd data={dados} />
       <PageHero pagina="Contato" caminho="/contato" titulo={chamadaContato.titulo} apoio={chamadaContato.texto} />
+      <FormularioProposta />
       <Contato cabecalho={false} />
       <Faq />
     </>
