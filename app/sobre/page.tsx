@@ -6,7 +6,7 @@ import { sobre } from "@/content/site";
 import { metadadosPagina, siteUrl } from "@/lib/site";
 
 const descricao =
-  "Konelabs, desde 2018: sites e produtos digitais para marcas que lideram o seu mercado, unindo design, tecnologia e IA, com clientes em todo o Brasil.";
+  "Konelabs, desde 2018: sites e produtos digitais para marcas que lideram o seu mercado, unindo design, tecnologia e IA, com foco em Brasília e clientes no Brasil, nos EUA e no Canadá.";
 
 export const metadata: Metadata = metadadosPagina({ titulo: "Sobre", descricao, caminho: "/sobre" });
 

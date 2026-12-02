@@ -8,7 +8,7 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 export const siteNome = "Konelabs";
-export const siteTitulo = "Konelabs | Sites e produtos digitais estratégicos";
+export const siteTitulo = "Konelabs | Sites, sistemas SaaS e produtos digitais com IA";
 export const ogImagem = {
   url: "/og-konelabs.png",
   width: 1200,

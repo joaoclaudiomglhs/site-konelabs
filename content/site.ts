@@ -10,6 +10,24 @@ export const contato = {
   site: "https://joaoclaudiomagalhaes.com/",
 };
 
+// Perfis oficiais da Konelabs, usados nos dados estruturados (sameAs) e no llms.txt.
+export const perfis = [
+  { nome: "Instagram", url: "https://www.instagram.com/kone.labs/" },
+  { nome: "LinkedIn", url: "https://www.linkedin.com/company/konelabs/" },
+  { nome: "Google Maps", url: "https://maps.app.goo.gl/W6QY36JqchCWAFEu5" },
+];
+
+// Area atendida: foco em Brasilia, com clientes em todo o Brasil, nos EUA e no Canada.
+export const areaAtendida = {
+  texto: "Foco em Brasília, com clientes em todo o Brasil, nos EUA e no Canadá.",
+  schema: [
+    { "@type": "City", name: "Brasília" },
+    { "@type": "Country", name: "Brasil" },
+    { "@type": "Country", name: "Estados Unidos" },
+    { "@type": "Country", name: "Canadá" },
+  ],
+};
+
 export const ctaProjeto = { href: "/contato", label: "Conversar sobre meu projeto" };
 
 export const nav = [
@@ -38,9 +56,12 @@ export const ferramentaSerp = {
 };
 
 export const hero = {
-  titulo: "Criamos Sites, Sistemas SaaS e Produtos Digitais com IA integrada para sua empresa",
-  apoio: "Estratégia, design e tecnologia que geram confiança e crescimento.",
-  destaquesApoio: ["Estratégia", "confiança", "crescimento"],
+  titulo: "Criamos sites, sistemas SaaS e produtos digitais com IA integrada para sua empresa",
+  apoio: "Estratégia, design e desenvolvimento do planejamento ao lançamento, com foco em resultado para o seu negócio.",
+  destaquesApoio: ["Estratégia", "resultado"],
+  // Resumo para buscadores e assistentes de IA (meta description da home e dados estruturados).
+  descricao:
+    "A Konelabs cria sites, sistemas SaaS e produtos digitais com IA integrada para empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
 };
 
 export type Servico = {
@@ -60,7 +81,7 @@ export const servicos: Servico[] = [
   {
     id: "software-sob-medida",
     titulo: "Software sob medida",
-    texto: "Aplicativos e plataformas com UX, design e desenvolvimento sob medida.",
+    texto: "Aplicativos, sistemas SaaS e plataformas com UX, design e desenvolvimento sob medida.",
     icone: "layers",
   },
   {
@@ -215,7 +236,7 @@ export const clientes: { nome: string; logo: string; url?: string }[] = [
 export const sobre = {
   titulo: "Sua visão, nosso design, seu resultado",
   texto:
-    "Criamos soluções para marcas que lideram o seu mercado, unindo design, tecnologia e inovação. Atuamos com transformação digital potencializada com IA, com clientes em todo o Brasil.",
+    "Criamos soluções para marcas que lideram o seu mercado, unindo design, tecnologia e inovação. Atuamos com transformação digital potencializada com IA, com foco em Brasília e clientes em todo o Brasil, nos EUA e no Canadá.",
   numeros: [
     // icone: nome do icone Lucide mostrado acima do numero (mapeado em components/Sections.tsx).
     { valor: "+8 anos", rotulo: "de história, desde 2018", icone: "calendar-clock" },
