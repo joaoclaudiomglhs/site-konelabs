@@ -55,15 +55,6 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
 body {
   margin: 0;
   min-height: 100dvh;
@@ -830,9 +821,53 @@ html.menu-aberto {
   padding-block: clamp(24px, 5vw, 56px);
 }
 
+/* Ilustracao 3D dentro de um circulo com fundo branco translucido e borda cinza; um brilho percorre a borda */
 .ilustracao-encerramento {
-  width: min(70%, 364px);
+  position: relative;
+  width: min(64%, 300px);
+  aspect-ratio: 1;
   margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+/* Posicionada de forma absoluta para o canvas ter um tamanho definido e nao crescer junto com o circulo */
+.ilustracao-encerramento .hero-scene,
+.ilustracao-encerramento .hero-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 86%;
+  transform: translate(-50%, -50%);
+}
+
+/* Anel com um arco de luz: o gradiente conico so aparece na faixa da borda (mascara) e o anel gira */
+.ilustracao-encerramento::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0deg 250deg, var(--accent-light) 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: luz-borda 6s linear infinite;
+}
+
+@keyframes luz-borda {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilustracao-encerramento::before {
+    animation: none;
+  }
 }
 
 .hero-art {
@@ -1068,6 +1103,11 @@ html.menu-aberto {
 
 .art-flow {
   animation: art-flow 1.6s linear infinite;
+}
+
+/* Fora da tela, as ilustracoes param (ver PausaForaDaTela) */
+[data-fora-da-tela="true"] * {
+  animation-play-state: paused;
 }
 
 .art-delay-1 {
