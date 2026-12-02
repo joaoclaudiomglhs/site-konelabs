@@ -18,6 +18,7 @@ import {
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import WorkCard from "@/components/WorkCard";
 import ServiceArt from "@/components/ServiceArt";
+import PausaForaDaTela from "@/components/PausaForaDaTela";
 import FaqList from "@/components/FaqList";
 import CopyEmail from "@/components/CopyEmail";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -131,9 +132,9 @@ export function Servicos({ cabecalho = true }: SecaoProps) {
             <RevealItem as="li" key={servico.id}>
               <article className="service" id={servico.id}>
                 <Link className="service-link" href={cabecalho ? `/servicos#${servico.id}` : ctaProjeto.href}>
-                  <div className="service-visual" aria-hidden="true">
+                  <PausaForaDaTela className="service-visual">
                     <ServiceArt tipo={servico.icone} />
-                  </div>
+                  </PausaForaDaTela>
                   <div className="service-copy">
                     <h3>{servico.titulo}</h3>
                     <p>{servico.texto}</p>
