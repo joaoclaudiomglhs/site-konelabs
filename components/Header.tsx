@@ -130,7 +130,7 @@ export default function Header() {
     setHovered(null);
   }, [pathname]);
 
-  // Menu mobile aberto: trava a rolagem da pagina (inclusive a rolagem suave) e prende o foco no menu.
+  // Menu mobile aberto: trava a rolagem da pagina e prende o foco no menu.
   useEffect(() => {
     if (!mobileAberto) return;
     const html = document.documentElement;
