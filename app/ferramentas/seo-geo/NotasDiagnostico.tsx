@@ -5,7 +5,14 @@ import { Monitor, Search, Smartphone, Sparkles } from "lucide-react";
 import type { Diagnostico } from "@/lib/diagnostico-seo";
 import styles from "./seo-geo.module.css";
 
-type Velocidade = { celular: number | null; computador: number | null };
+type Falha = "cota" | "tempo" | "erro" | null;
+type Velocidade = { celular: number | null; computador: number | null; falhas?: { celular: Falha; computador: Falha } };
+
+const textosFalha: Record<Exclude<Falha, null>, string> = {
+  cota: "Limite de medições do Google atingido",
+  tempo: "A medição demorou mais que o limite",
+  erro: "Medição indisponível",
+};
 const segmentos = 39;
 
 function faixa(nota: number) {
@@ -37,10 +44,10 @@ export default function NotasDiagnostico({ diagnostico }: { diagnostico: Diagnos
   }, [url]);
 
   const notas = [
-    { titulo: "SEO técnico", Icone: Search, valor: seo.pontuacao, medindo: false },
-    { titulo: "Preparo para IA · GEO", Icone: Sparkles, valor: geo.pontuacao, medindo: false },
-    { titulo: "Velocidade no celular", Icone: Smartphone, valor: velocidade?.celular ?? null, medindo: !velocidade },
-    { titulo: "Velocidade no computador", Icone: Monitor, valor: velocidade?.computador ?? null, medindo: !velocidade },
+    { titulo: "SEO técnico", Icone: Search, valor: seo.pontuacao, medindo: false, falha: null as Falha },
+    { titulo: "Preparo para IA · GEO", Icone: Sparkles, valor: geo.pontuacao, medindo: false, falha: null as Falha },
+    { titulo: "Velocidade no celular", Icone: Smartphone, valor: velocidade?.celular ?? null, medindo: !velocidade, falha: velocidade?.falhas?.celular ?? null },
+    { titulo: "Velocidade no computador", Icone: Monitor, valor: velocidade?.computador ?? null, medindo: !velocidade, falha: velocidade?.falhas?.computador ?? null },
   ];
 
   return (
@@ -66,7 +73,7 @@ export default function NotasDiagnostico({ diagnostico }: { diagnostico: Diagnos
       </div>
 
       <div className={styles.gradeNotas}>
-        {notas.map(({ titulo, Icone, valor, medindo }) => {
+        {notas.map(({ titulo, Icone, valor, medindo, falha }) => {
           const estado = valor === null ? null : faixa(valor);
           return (
             <article key={titulo} className={`${styles.card} ${styles.cartaoNota}`}>
@@ -85,7 +92,7 @@ export default function NotasDiagnostico({ diagnostico }: { diagnostico: Diagnos
                 <span aria-hidden="true">{valor ?? "–"}</span>
               </div>
               <p aria-live={valor === null || titulo.startsWith("Velocidade") ? "polite" : undefined}>
-                {estado?.texto ?? (medindo ? "Medindo…" : "Medição indisponível")}
+                {estado?.texto ?? (medindo ? "Medindo…" : textosFalha[falha ?? "erro"])}
                 {valor === null && !medindo && <> · <a href={paginaPsi} target="_blank" rel="noopener noreferrer">Testar no PageSpeed</a></>}
               </p>
             </article>

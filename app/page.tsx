@@ -31,7 +31,7 @@ const dados = {
         name: "Serviços da Konelabs",
         itemListElement: servicos.map((s) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: s.titulo, description: s.texto, url: `${siteUrl}/servicos` },
+          itemOffered: { "@type": "Service", name: s.titulo, description: s.pagina.resumo, url: `${siteUrl}/servicos/${s.id}` },
         })),
       },
     },

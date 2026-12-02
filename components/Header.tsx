@@ -34,7 +34,7 @@ type Painel = { itens: ItemPainel[]; todos: { href: string; label: string }; est
 // Itens com painel: Servicos e Ferramentas. Cada painel termina com o link para a pagina da secao.
 const paineis: Record<string, Painel> = {
   "/servicos": {
-    itens: servicos.map((s) => ({ href: `/servicos#${s.id}`, titulo: s.titulo, texto: s.texto, Icone: iconesServicos[s.icone] })),
+    itens: servicos.map((s) => ({ href: `/servicos/${s.id}`, titulo: s.titulo, texto: s.texto, Icone: iconesServicos[s.icone] })),
     todos: { href: "/servicos", label: "Todos os serviços" },
   },
   "/ferramentas": {

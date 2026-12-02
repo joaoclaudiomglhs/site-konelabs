@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projetos } from "@/content/site";
+import { projetos, servicos } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,6 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}${caminho}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...servicos.map((s) => ({
+      url: `${siteUrl}/servicos/${s.id}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
     })),
     ...projetos.map((p) => ({
       url: `${siteUrl}/projetos/${p.slug}`,

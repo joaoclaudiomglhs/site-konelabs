@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import CaseMedia from "@/components/CaseMedia";
+import CaseSection from "@/components/CaseSection";
 import Pending from "@/components/Pending";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Contato } from "@/components/Sections";
@@ -55,22 +56,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       images: [p.capa],
     },
   };
-}
-
-function CaseSection({ id, tag, titulo, children }: { id: string; tag: string; titulo: string; children: React.ReactNode }) {
-  return (
-    <section className="case-section" aria-labelledby={id}>
-      <RevealGroup className="case-row">
-        <RevealItem className="case-head">
-          <p className="tag">{tag}</p>
-          <h2 className="case-h2" id={id}>
-            {titulo}
-          </h2>
-        </RevealItem>
-        <RevealItem className="case-body">{children}</RevealItem>
-      </RevealGroup>
-    </section>
-  );
 }
 
 export default async function ProjetoPage({ params }: Params) {
