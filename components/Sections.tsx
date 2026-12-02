@@ -131,7 +131,7 @@ export function Servicos({ cabecalho = true }: SecaoProps) {
           {servicos.map((servico) => (
             <RevealItem as="li" key={servico.id}>
               <article className="service" id={servico.id}>
-                <Link className="service-link" href={cabecalho ? `/servicos#${servico.id}` : ctaProjeto.href}>
+                <Link className="service-link" href={`/servicos/${servico.id}`}>
                   <PausaForaDaTela className="service-visual">
                     <ServiceArt tipo={servico.icone} />
                   </PausaForaDaTela>
@@ -139,7 +139,7 @@ export function Servicos({ cabecalho = true }: SecaoProps) {
                     <h3>{servico.titulo}</h3>
                     <p>{servico.texto}</p>
                     <span className="service-action">
-                      {cabecalho ? "Ver serviço" : "Conversar sobre o projeto"}
+                      Ver serviço
                       <ArrowRight size={18} aria-hidden="true" />
                     </span>
                   </div>

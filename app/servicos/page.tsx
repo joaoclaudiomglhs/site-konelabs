@@ -21,8 +21,9 @@ const dados = {
     item: {
       "@type": "Service",
       name: s.titulo,
-      description: s.texto,
+      description: s.pagina.resumo,
       serviceType: s.titulo,
+      url: `${siteUrl}/servicos/${s.id}`,
       areaServed: areaAtendida.schema,
       provider: { "@id": `${siteUrl}/#organizacao` },
     },

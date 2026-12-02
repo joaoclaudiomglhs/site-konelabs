@@ -64,11 +64,34 @@ export const hero = {
     "A Konelabs cria sites, sistemas SaaS e produtos digitais com IA integrada para empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
 };
 
+export type PerguntaFaq = { p: string; r: string };
+
 export type Servico = {
   id: string;
   titulo: string;
   texto: string;
   icone: "monitor-smartphone" | "compass" | "layers" | "code" | "users";
+  // Pagina propria do servico (/servicos/[id]). Textos escritos para busca e para citacao por IA:
+  // a primeira frase de cada bloco responde a pergunta sozinha, sem depender do resto da pagina.
+  pagina: {
+    // Titulo da aba e do resultado de busca (o layout acrescenta "| Konelabs").
+    tituloSeo: string;
+    // H1 da pagina, com o termo principal e a regiao.
+    h1: string;
+    // Resposta direta: o que e, para quem e onde. Usada no topo, na meta description e nos dados estruturados.
+    resumo: string;
+    descricaoSeo: string;
+    // Outros nomes pelos quais o servico e buscado (alternateName no schema.org).
+    sinonimos: string[];
+    oQueE: string[];
+    entregas: string[];
+    paraQuem: string;
+    etapas: { titulo: string; texto: string }[];
+    // Projetos do portfolio ligados ao servico, pelo slug. So projetos que ja estao no site.
+    projetos?: string[];
+    recurso?: { href: string; label: string; texto: string };
+    faq: PerguntaFaq[];
+  };
 };
 
 export const servicos: Servico[] = [
@@ -77,18 +100,194 @@ export const servicos: Servico[] = [
     titulo: "Desenvolvimento de sites",
     texto: "Sites institucionais, landing pages e lojas virtuais com design próprio.",
     icone: "monitor-smartphone",
+    pagina: {
+      tituloSeo: "Desenvolvimento de sites em Brasília",
+      h1: "Desenvolvimento de sites para empresas em Brasília e em todo o Brasil",
+      resumo:
+        "A Konelabs cria sites institucionais, landing pages e lojas virtuais com design próprio, conteúdo organizado e base técnica de SEO. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
+      descricaoSeo:
+        "Criação de sites institucionais, landing pages e lojas virtuais em Brasília, com design próprio e base de SEO. Atendemos todo o Brasil, EUA e Canadá.",
+      sinonimos: ["Criação de sites", "Web design", "Desenvolvimento web", "Site institucional", "Landing page"],
+      oQueE: [
+        "Quando o site não comunica bem ou não gera resultado, criamos uma experiência que ajuda o visitante a entender a empresa, confiar e avançar na decisão. Conectamos estrutura, conteúdo e tecnologia ao objetivo do negócio, do planejamento das páginas ao site publicado.",
+        "Desenvolvemos em Framer ou em código, conforme o que o projeto pede. Também implementamos sites a partir de um design pronto, com fidelidade ao layout, boa performance e consistência em diferentes telas.",
+      ],
+      entregas: [
+        "Sites institucionais",
+        "Landing pages",
+        "One pages",
+        "Lojas virtuais (e-commerce)",
+        "Blogs e portais",
+        "Hotsites",
+        "Redesign de sites",
+        "Desenvolvimento front-end a partir de um design existente",
+      ],
+      paraQuem:
+        "Empresas que precisam de um site novo, de um redesign ou de uma página para uma campanha. Já criamos sites para empresas de saúde, telecomunicações, segurança, sustentabilidade, tecnologia e arte.",
+      etapas: [
+        { titulo: "Conversa e diagnóstico", texto: "Entendemos o objetivo do site, o público e o que a presença digital atual entrega ou deixa de entregar." },
+        { titulo: "Estrutura e conteúdo", texto: "Definimos as páginas, a hierarquia das informações e as chamadas para ação de cada uma." },
+        { titulo: "Design", texto: "Criamos uma interface própria, alinhada à sua marca. Você aprova cada etapa antes de seguirmos." },
+        { titulo: "Desenvolvimento e publicação", texto: "Implementamos o site para celular e computador, com títulos, descrições e dados estruturados para buscadores, e publicamos no seu domínio." },
+      ],
+      projetos: ["grupo-santa", "aranet-play", "abramar", "pedro-nomu"],
+      faq: [
+        {
+          p: "Quanto custa criar um site com a Konelabs?",
+          r: "O investimento depende do tipo de site, da quantidade de páginas e das funcionalidades. Depois da primeira conversa enviamos uma proposta com escopo, prazo e valor.",
+        },
+        {
+          p: "Quanto tempo leva para desenvolver um site?",
+          r: "Depende do tamanho do projeto. Uma landing page fica pronta mais rápido do que um site institucional com várias páginas ou uma loja virtual. O prazo de cada etapa vem na proposta, assim que o escopo é definido.",
+        },
+        {
+          p: "Vocês criam sites em Framer?",
+          r: "Sim. Os sites do Grupo Santa, da Aranet Play, da Brasimpex, da Abramar e da Invisual foram desenvolvidos em Framer. Quando o projeto pede, desenvolvemos em código.",
+        },
+        {
+          // Confirmar com o Joca: o que entra em todo projeto de site.
+          p: "O site já sai preparado para o Google e para buscas com IA?",
+          r: "Sim. Todo site sai com a base técnica: título e descrição em cada página, endereços limpos, sitemap, dados estruturados e versão para celular. Para um trabalho contínuo de posicionamento, existe a Consultoria SEO e GEO.",
+        },
+        {
+          p: "Vocês fazem redesign de sites que já existem?",
+          r: "Sim. Começamos pelo que o site atual entrega e pelo que precisa mudar, e redesenhamos estrutura, conteúdo e interface com foco no objetivo do negócio.",
+        },
+        {
+          p: "A Konelabs atende empresas fora de Brasília?",
+          r: "Sim. A Konelabs fica em Brasília e atende clientes em todo o Brasil, nos EUA e no Canadá.",
+        },
+      ],
+    },
   },
   {
     id: "software-sob-medida",
     titulo: "Software sob medida",
     texto: "Aplicativos, sistemas SaaS e plataformas com UX, design e desenvolvimento sob medida.",
     icone: "layers",
+    pagina: {
+      tituloSeo: "Software sob medida, SaaS e aplicativos",
+      h1: "Desenvolvimento de software sob medida: sistemas SaaS, aplicativos e plataformas com IA",
+      resumo:
+        "A Konelabs cria e evolui software sob medida, como sistemas SaaS, aplicativos, plataformas e sistemas internos, unindo estratégia de produto, UX, design de interface e desenvolvimento. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
+      descricaoSeo:
+        "Software sob medida, sistemas SaaS, aplicativos e plataformas com UX, design e IA integrada. Konelabs, em Brasília, atende todo o Brasil, EUA e Canadá.",
+      sinonimos: ["Desenvolvimento de software", "Desenvolvimento de SaaS", "Desenvolvimento de aplicativos", "Produto digital", "UX e UI design"],
+      oQueE: [
+        "Quando falta clareza sobre o que construir ou por onde começar, estruturamos o produto, organizamos a arquitetura e definimos prioridades para evitar retrabalho e direcionar o investimento com mais segurança.",
+        "Quando o produto já existe mas não performa como poderia, evoluímos a experiência com foco em usabilidade, clareza e resultado, alinhando o que o usuário precisa com o que o negócio exige. Quando faz sentido para o produto, integramos recursos de inteligência artificial, sempre a partir de um problema real do usuário.",
+      ],
+      entregas: [
+        "Sistemas SaaS",
+        "Aplicativos",
+        "Plataformas web",
+        "Sistemas internos",
+        "Interfaces de autocompra e totens",
+        "Estratégia e estrutura de produto",
+        "Diagnóstico e evolução de produtos existentes",
+        "Consultoria para times de produto e design",
+      ],
+      paraQuem:
+        "Empresas que vão lançar um produto digital, que precisam reorganizar um sistema que cresceu sem estrutura ou que querem um time de produto e design mais maduro.",
+      etapas: [
+        { titulo: "Diagnóstico", texto: "Entendemos o negócio, os usuários e o estado atual do produto ou da ideia." },
+        { titulo: "Estratégia e arquitetura", texto: "Definimos o escopo, a estrutura das funcionalidades e as prioridades de cada fase." },
+        { titulo: "UX e design de interface", texto: "Desenhamos fluxos e telas com foco em usabilidade. Você aprova cada etapa antes de seguirmos." },
+        { titulo: "Desenvolvimento e evolução", texto: "Implementamos com código estruturado, fiel ao design e consistente entre telas, e entregamos a documentação para o seu time continuar." },
+      ],
+      faq: [
+        {
+          p: "O que é software sob medida?",
+          r: "Software sob medida é um sistema criado para os processos e objetivos de uma empresa específica, em vez de um produto pronto adaptado. Faz sentido quando as ferramentas de mercado não atendem o fluxo do negócio ou quando o próprio software é o produto, como em um SaaS.",
+        },
+        {
+          p: "A Konelabs desenvolve sistemas SaaS?",
+          r: "Sim. Trabalhamos da estratégia e estrutura do produto ao design de interface e ao desenvolvimento, tanto em produtos novos quanto na evolução de um SaaS que já está no ar.",
+        },
+        {
+          p: "Vocês podem melhorar um sistema que já existe?",
+          r: "Sim. Fazemos um diagnóstico do produto e da interface, apontamos o que trava o usuário e o negócio e evoluímos o sistema em etapas, sem precisar começar do zero.",
+        },
+        {
+          p: "Como a inteligência artificial entra no projeto?",
+          r: "A IA entra quando resolve um problema real do usuário ou do negócio. Avaliamos essa possibilidade na fase de estratégia e só incluímos recursos de IA que façam sentido para o produto.",
+        },
+        {
+          p: "Quanto custa desenvolver um software sob medida?",
+          r: "O valor depende do escopo, da quantidade de funcionalidades e das integrações. Depois da primeira conversa enviamos uma proposta com escopo, prazo e investimento, dividida em etapas.",
+        },
+        {
+          p: "Vocês ajudam o time interno de produto e design?",
+          r: "Sim. Oferecemos mentoria, diagnóstico e otimização de interfaces, DesignOps e apoio na formação e evolução de times de produto e design.",
+        },
+      ],
+    },
   },
   {
     id: "consultoria-seo-geo",
     titulo: "Consultoria SEO e GEO",
     texto: "SEO técnico e preparo para seu site ser encontrado nas buscas com IA.",
     icone: "compass",
+    pagina: {
+      tituloSeo: "Consultoria SEO e GEO em Brasília",
+      h1: "Consultoria SEO e GEO para sua empresa ser encontrada no Google e nas buscas com IA",
+      resumo:
+        "A consultoria SEO e GEO da Konelabs prepara o site da sua empresa para aparecer no Google e ser citado por assistentes de IA, como ChatGPT, Gemini e Claude. Unimos SEO técnico, conteúdo com respostas diretas e dados estruturados. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
+      descricaoSeo:
+        "Consultoria SEO e GEO em Brasília: SEO técnico, dados estruturados e conteúdo para seu site aparecer no Google e ser citado por ChatGPT, Gemini e Claude.",
+      sinonimos: ["Consultoria de SEO", "SEO técnico", "GEO", "Generative Engine Optimization", "Otimização para buscas com IA"],
+      oQueE: [
+        "SEO (Search Engine Optimization) é o trabalho para um site ser rastreado, indexado e bem posicionado nos buscadores. GEO (Generative Engine Optimization) é a otimização para mecanismos de busca com IA, que respondem com um texto próprio e citam as fontes que usaram.",
+        "Os dois começam pela mesma base: um site acessível aos robôs dos buscadores e das IAs, com conteúdo claro, organizado e confiável. A consultoria encontra o que impede essa base e mostra, em ordem de prioridade, o que corrigir.",
+      ],
+      entregas: [
+        "Auditoria de SEO técnico: rastreamento, indexação, robots.txt, sitemap e URL canônica",
+        "Revisão de títulos, descrições e hierarquia do conteúdo",
+        "Dados estruturados (schema.org) para empresa, serviços e perguntas frequentes",
+        "Preparo para buscas com IA: acesso dos robôs de IA, llms.txt e respostas diretas",
+        "Conteúdo de páginas de serviço e perguntas frequentes orientado a palavras-chave",
+        "Acompanhamento de posição por palavra-chave, região e dispositivo",
+      ],
+      paraQuem:
+        "Empresas que têm site mas não aparecem nas buscas, que vão lançar ou migrar um site, ou que querem ser citadas nas respostas de assistentes de IA.",
+      etapas: [
+        { titulo: "Diagnóstico", texto: "Analisamos rastreamento, indexação, conteúdo e dados estruturados das páginas mais importantes do site." },
+        { titulo: "Plano de prioridades", texto: "Organizamos as correções pelo impacto e pelo esforço, com a evidência de cada problema." },
+        { titulo: "Implementação", texto: "Fazemos as correções no site ou orientamos o seu time, passo a passo." },
+        { titulo: "Acompanhamento", texto: "Conferimos as mudanças no site publicado e acompanhamos a posição das palavras-chave escolhidas." },
+      ],
+      recurso: {
+        href: "/ferramentas/seo-geo",
+        label: "Fazer análise gratuita",
+        texto: "Quer um primeiro retrato do seu site? A análise gratuita de SEO e GEO confere rastreamento, indexação e preparo para buscas com IA em uma página.",
+      },
+      faq: [
+        {
+          p: "O que é GEO (Generative Engine Optimization)?",
+          r: "GEO é a otimização de um site para ser encontrado e citado por mecanismos de busca com IA, como ChatGPT, Gemini, Claude e os resumos com IA do Google. O foco é deixar o conteúdo fácil de ler, entender e citar por esses sistemas.",
+        },
+        {
+          p: "Qual a diferença entre SEO e GEO?",
+          r: "SEO trabalha para a página aparecer bem posicionada na lista de resultados dos buscadores. GEO trabalha para o conteúdo ser usado e citado nas respostas geradas por IA. As duas estratégias compartilham a mesma base técnica e se reforçam.",
+        },
+        {
+          p: "Como fazer meu site aparecer no ChatGPT e em outras IAs?",
+          r: "Permita o acesso dos robôs de IA no robots.txt, entregue o texto principal no HTML, responda às perguntas do seu público de forma direta, use dados estruturados e mantenha as informações da empresa iguais no site e nos perfis públicos. Nenhuma dessas ações garante a citação, mas todas aumentam a chance.",
+        },
+        {
+          p: "A consultoria garante a primeira posição no Google?",
+          r: "Não. Nenhum profissional sério garante posição ou citação, porque quem decide são os buscadores e as plataformas de IA. O que fazemos é remover barreiras técnicas e melhorar o conteúdo para que o site tenha condições reais de competir.",
+        },
+        {
+          p: "Em quanto tempo o SEO traz resultado?",
+          r: "Correções técnicas são percebidas depois que os buscadores voltam a rastrear o site, o que pode levar de dias a semanas. Ganhos de posição com conteúdo costumam levar alguns meses, conforme a concorrência da palavra-chave.",
+        },
+        {
+          p: "Posso fazer uma análise antes de contratar?",
+          r: "Pode. A ferramenta gratuita de SEO e GEO da Konelabs analisa uma página e mostra o que ajustar, com evidências e instruções. A consultoria aprofunda essa análise para o site inteiro.",
+        },
+      ],
+    },
   },
 ];
 
