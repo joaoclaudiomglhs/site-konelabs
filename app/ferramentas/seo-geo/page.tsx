@@ -8,7 +8,7 @@ import styles from "./seo-geo.module.css";
 
 const { href: caminho, titulo, descricao } = ferramentaSeoGeo;
 
-const descricaoSeo = "Analise uma página gratuitamente. Confira rastreamento, indexação e preparo para buscas com IA, com evidências e instruções para corrigir cada item.";
+const descricaoSeo = "Analise uma página gratuitamente. Confira rastreamento, indexação, velocidade de carregamento e preparo para buscas com IA, com evidências e instruções para corrigir cada item.";
 
 export const metadata = metadadosPagina({ titulo, descricao: descricaoSeo, caminho });
 

@@ -46,7 +46,7 @@ export const navRodape = [
 export const ferramentaSeoGeo = {
   href: "/ferramentas/seo-geo",
   titulo: "Análise de SEO e GEO gratuita para seu site",
-  descricao: "Analise o SEO de uma página e identifique oportunidades de otimização para mecanismos de busca com IA.",
+  descricao: "Analise o SEO, a velocidade de carregamento e o preparo de uma página para mecanismos de busca com IA.",
 };
 
 export const ferramentaSerp = {
@@ -259,7 +259,7 @@ export const servicos: Servico[] = [
       recurso: {
         href: "/ferramentas/seo-geo",
         label: "Fazer análise gratuita",
-        texto: "Quer um primeiro retrato do seu site? A análise gratuita de SEO e GEO confere rastreamento, indexação e preparo para buscas com IA em uma página.",
+        texto: "Quer um primeiro retrato do seu site? A análise gratuita de SEO e GEO confere rastreamento, indexação, velocidade de carregamento no celular e no computador e preparo para buscas com IA em uma página.",
       },
       faq: [
         {
@@ -284,7 +284,7 @@ export const servicos: Servico[] = [
         },
         {
           p: "Posso fazer uma análise antes de contratar?",
-          r: "Pode. A ferramenta gratuita de SEO e GEO da Konelabs analisa uma página e mostra o que ajustar, com evidências e instruções. A consultoria aprofunda essa análise para o site inteiro.",
+          r: "Pode. A ferramenta gratuita de SEO e GEO da Konelabs analisa uma página, mede a velocidade de carregamento no celular e no computador e mostra o que ajustar, com evidências e instruções. A consultoria aprofunda essa análise para o site inteiro.",
         },
       ],
     },
