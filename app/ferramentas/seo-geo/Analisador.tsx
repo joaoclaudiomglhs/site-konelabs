@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ChevronDown, CircleAlert, CircleCheck, CircleHelp, Globe, LoaderCircle, Search } from "lucide-react";
 import type { Diagnostico } from "@/lib/diagnostico-seo";
+import CopyButton from "@/components/CopyButton";
 import NotasDiagnostico from "./NotasDiagnostico";
 import styles from "./seo-geo.module.css";
 
@@ -13,10 +14,30 @@ const estados = {
   inconclusivo: { rotulo: "Inconclusivo", icone: CircleHelp, classe: styles.neutro },
 };
 
-function Resultados({ titulo, verificacoes, pontuacao }: {
+type Verificacao = Diagnostico["acesso"][number];
+
+// Instrucoes de um item em texto simples, prontas para colar em um chamado, no CMS ou em um assistente de IA.
+function instrucoes(v: Verificacao, url: string) {
+  const { rotulo } = estados[v.estado];
+  return [
+    `${v.titulo} (${rotulo})`,
+    `Página analisada: ${url}`,
+    "",
+    `O que foi encontrado: ${v.detalhe}`,
+    `Por que importa: ${v.guia.motivo}`,
+    "",
+    v.estado === "ajuste" ? "Como corrigir:" : "Como verificar:",
+    ...(v.acao ? [v.acao] : []),
+    ...v.guia.passos.map((passo, i) => `${i + 1}. ${passo}`),
+    ...(v.guia.recurso ? ["", `Referência: ${v.guia.recurso.nome} (${v.guia.recurso.href})`] : []),
+  ].join("\n");
+}
+
+function Resultados({ titulo, verificacoes, pontuacao, url }: {
   titulo: string;
-  verificacoes: Diagnostico["acesso"];
+  verificacoes: Verificacao[];
   pontuacao?: number;
+  url: string;
 }) {
   return (
     <div className={styles.card}>
@@ -24,9 +45,19 @@ function Resultados({ titulo, verificacoes, pontuacao }: {
         <h3>{titulo}</h3>
         {pontuacao !== undefined && <span className={styles.nota}>{pontuacao}<small>/100</small></span>}
       </div>
+      {verificacoes.length > 1 && (
+        <div className={styles.copiarTodos}>
+          <CopyButton
+            texto={verificacoes.map((v) => instrucoes(v, url)).join("\n\n---\n\n")}
+            rotulo={`Copiar as ${verificacoes.length} instruções`}
+            rotuloCopiado="Instruções copiadas"
+          />
+        </div>
+      )}
       {verificacoes.length === 0 && <p className={styles.url}>Veja todos os itens desta área nas prioridades de correção.</p>}
       <ul className={styles.verificacoes}>
-        {verificacoes.map(({ titulo, estado, detalhe, acao, guia }) => {
+        {verificacoes.map((verificacao) => {
+          const { titulo, estado, detalhe, acao, guia } = verificacao;
           const { rotulo, icone: Icone, classe } = estados[estado];
           return (
             <li key={titulo}>
@@ -50,6 +81,9 @@ function Resultados({ titulo, verificacoes, pontuacao }: {
                     {guia.passos.map((passo) => <li key={passo}>{passo}</li>)}
                   </ol>
                   {guia.recurso && <a href={guia.recurso.href} target="_blank" rel="noopener noreferrer">{guia.recurso.nome}</a>}
+                  <div className={styles.copiarItem}>
+                    <CopyButton texto={instrucoes(verificacao, url)} rotulo="Copiar instruções" rotuloCopiado="Instruções copiadas" />
+                  </div>
                 </div>
               </details>
             </li>
@@ -192,18 +226,18 @@ export default function Analisador() {
           <h2 id="resultado-auditoria">Resultado da análise</h2>
           <ResumoDiagnostico diagnostico={diagnostico} />
           <NotasDiagnostico diagnostico={diagnostico} />
-          <p className={styles.url}>Selecione um item para ver a evidência e os passos de correção ou validação.</p>
+          <p className={styles.url}>Selecione um item para ver a evidência e os passos de correção ou validação. Use os botões de copiar para levar as instruções ao seu time, ao CMS ou a um assistente de IA.</p>
           {ajustes.length > 0 && (
             <div className={styles.acesso}>
-              <Resultados titulo={`Prioridades de correção (${ajustes.length})`} verificacoes={ajustes} />
+              <Resultados titulo={`Prioridades de correção (${ajustes.length})`} verificacoes={ajustes} url={diagnostico.url} />
             </div>
           )}
           <div className={styles.acesso}>
-            <Resultados titulo="Acesso por buscadores e IA" verificacoes={demais(diagnostico.acesso)} />
+            <Resultados titulo="Acesso por buscadores e IA" verificacoes={demais(diagnostico.acesso)} url={diagnostico.url} />
           </div>
           <div className={styles.grade}>
-            <Resultados titulo="SEO técnico" pontuacao={diagnostico.seo.pontuacao} verificacoes={demais(diagnostico.seo.verificacoes)} />
-            <Resultados titulo="GEO e qualidade do conteúdo" pontuacao={diagnostico.geo.pontuacao} verificacoes={demais(diagnostico.geo.verificacoes)} />
+            <Resultados titulo="SEO técnico" pontuacao={diagnostico.seo.pontuacao} verificacoes={demais(diagnostico.seo.verificacoes)} url={diagnostico.url} />
+            <Resultados titulo="GEO e qualidade do conteúdo" pontuacao={diagnostico.geo.pontuacao} verificacoes={demais(diagnostico.geo.verificacoes)} url={diagnostico.url} />
           </div>
           <TecnologiasDetectadas tecnologias={diagnostico.tecnologias} />
         </section>

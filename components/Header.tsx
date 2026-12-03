@@ -6,17 +6,16 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "motion/react";
 import {
   ArrowRight,
-  ChartLine,
   ChevronDown,
   Code,
   Compass,
   Layers,
   MonitorSmartphone,
-  SearchCheck,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import { springUi, staggerStep } from "@/lib/motion";
+import AppIcon, { iconeSeoGeo, iconeSerp, type TemaIcone } from "@/components/AppIcon";
 import { ctaProjeto, ferramentaSeoGeo, ferramentaSerp, nav, servicos, type Servico } from "@/content/site";
 
 // Icones dos servicos, pelos nomes usados em content/site.ts.
@@ -28,19 +27,20 @@ const iconesServicos: Record<Servico["icone"], LucideIcon> = {
   users: Users,
 };
 
-type ItemPainel = { href: string; titulo: string; texto: string; Icone: LucideIcon };
+// tema: as ferramentas usam o icone de app (degrade), igual ao da pagina de ferramentas.
+type ItemPainel = { href: string; titulo: string; texto: string; Icone: LucideIcon; tema?: TemaIcone };
 type Painel = { itens: ItemPainel[]; todos: { href: string; label: string }; estreito?: boolean };
 
 // Itens com painel: Servicos e Ferramentas. Cada painel termina com o link para a pagina da secao.
 const paineis: Record<string, Painel> = {
   "/servicos": {
-    itens: servicos.map((s) => ({ href: `/servicos#${s.id}`, titulo: s.titulo, texto: s.texto, Icone: iconesServicos[s.icone] })),
+    itens: servicos.map((s) => ({ href: `/servicos/${s.id}`, titulo: s.titulo, texto: s.texto, Icone: iconesServicos[s.icone] })),
     todos: { href: "/servicos", label: "Todos os serviços" },
   },
   "/ferramentas": {
     itens: [
-      { href: ferramentaSeoGeo.href, titulo: ferramentaSeoGeo.titulo, texto: ferramentaSeoGeo.descricao, Icone: SearchCheck },
-      { href: ferramentaSerp.href, titulo: ferramentaSerp.titulo, texto: ferramentaSerp.descricao, Icone: ChartLine },
+      { href: ferramentaSeoGeo.href, titulo: ferramentaSeoGeo.titulo, texto: ferramentaSeoGeo.descricao, ...iconeSeoGeo },
+      { href: ferramentaSerp.href, titulo: ferramentaSerp.titulo, texto: ferramentaSerp.descricao, ...iconeSerp },
     ],
     todos: { href: "/ferramentas", label: "Todas as ferramentas" },
     estreito: true,
@@ -88,15 +88,17 @@ export default function Header() {
     setRolado(window.scrollY > 42);
   }, []);
 
-  // Indicador que desliza entre os itens do menu desktop: segue o item sob o mouse ou com foco
-  // e volta para a pagina atual quando o ponteiro sai.
+  // Indicador que desliza entre os itens do menu desktop: segue o item sob o mouse, com foco ou com painel aberto.
+  // A pagina atual nao e destacada.
   const trackRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
   const [hovered, setHovered] = useState<string | null>(null);
   const [rects, setRects] = useState<Record<string, { x: number; w: number }>>({});
 
-  const chaveAtual = itens.find((n) => isCurrent(n.href))?.href ?? null;
-  const alvo = hovered ?? submenu ?? chaveAtual;
+  const alvo = hovered ?? submenu;
   const rectAlvo = alvo ? rects[alvo] : undefined;
 
   const medir = useCallback(() => {
@@ -110,6 +112,28 @@ export default function Header() {
       novo[chave] = { x: r.left - base, w: r.width };
     }
     setRects(novo);
+
+    // Largura da barra depois de rolar: os links no centro e, dos dois lados, o maior entre a logo
+    // e o botao Contato, mais o espaco entre colunas e o espaco interno. Assim os links continuam
+    // centralizados e a barra abraca o conteudo.
+    const header = headerRef.current;
+    const logo = logoRef.current;
+    const cta = ctaRef.current;
+    if (header && logo && cta) {
+      const inner = logo.parentElement as HTMLElement;
+      const estilo = getComputedStyle(inner);
+      const gap = parseFloat(estilo.columnGap) || 0;
+      const pad = parseFloat(estilo.getPropertyValue("--menu-pad-rolado")) || 0;
+      // A variavel do fim vem como calc(); o valor resolvido sai de uma medida no proprio elemento.
+      const sonda = document.createElement("div");
+      sonda.style.cssText = "position:absolute;visibility:hidden;width:var(--menu-pad-rolado-fim)";
+      inner.appendChild(sonda);
+      const padFim = sonda.getBoundingClientRect().width;
+      sonda.remove();
+      const lado = Math.max(logo.offsetWidth, cta.offsetWidth);
+      const largura = Math.ceil(track.offsetWidth + 2 * lado + 2 * gap + pad + padFim);
+      header.style.setProperty("--menu-largura", `${largura}px`);
+    }
   }, []);
 
   useLayoutEffect(() => {
@@ -119,6 +143,8 @@ export default function Header() {
     // Remede quando a fonte carrega ou a largura muda.
     const ro = new ResizeObserver(medir);
     ro.observe(track);
+    if (logoRef.current) ro.observe(logoRef.current);
+    if (ctaRef.current) ro.observe(ctaRef.current);
     document.fonts?.ready.then(medir);
     return () => ro.disconnect();
   }, [medir]);
@@ -220,18 +246,18 @@ export default function Header() {
   };
 
   return (
-    <header className="header" data-scrolled={rolado} data-menu-aberto={mobileAberto || undefined}>
+    <header ref={headerRef} className="header" data-scrolled={rolado} data-menu-aberto={mobileAberto || undefined}>
       <div className="container header-inner">
-        {/* Superficie flutuante que aparece ao rolar, sem deslocar os links */}
+        {/* Superficie flutuante que aparece ao rolar; a largura do menu se ajusta no CSS (data-scrolled) */}
         <m.div
           className="header-fundo"
           aria-hidden="true"
           initial={false}
-          animate={{ opacity: rolado ? 1 : 0, insetInline: rolado ? 0 : 24 }}
+          animate={{ opacity: rolado ? 1 : 0 }}
           transition={transicao}
         />
 
-        <Link href="/" className="header-logo" aria-label="Konelabs, página inicial">
+        <Link ref={logoRef} href="/" className="header-logo" aria-label="Konelabs, página inicial">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-konelabs-tema-claro.svg" alt="Konelabs" width={120} height={28} />
         </Link>
@@ -286,7 +312,6 @@ export default function Header() {
                       className="header-item"
                       aria-expanded={aberto}
                       aria-controls={id}
-                      data-current={isCurrent(href) || undefined}
                       onClick={() => setSubmenu(aberto ? null : href)}
                       onKeyDown={onBotaoKey(href)}
                       onPointerEnter={() => setHovered(href)}
@@ -310,10 +335,10 @@ export default function Header() {
                           exit="closed"
                         >
                           <ul>
-                            {painel.itens.map(({ href: link, titulo, texto, Icone }) => (
+                            {painel.itens.map(({ href: link, titulo, texto, Icone, tema }) => (
                               <m.li key={link} variants={itemVar}>
                                 <Link href={link} className="nav-panel-link" aria-current={pathname === link ? "page" : undefined} onClick={() => setSubmenu(null)}>
-                                  <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />
+                                  {tema ? <AppIcon Icone={Icone} tema={tema} tamanho="sm" className="nav-panel-icon" /> : <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />}
                                   <span>
                                     <span className="nav-panel-title">{titulo}</span>
                                     <span className="nav-panel-text">{texto}</span>
@@ -343,7 +368,7 @@ export default function Header() {
           </div>
         </nav>
 
-        <Link className="btn btn-primary header-contato" href={ctaProjeto.href} aria-current={isCurrent(ctaProjeto.href) ? "page" : undefined}>
+        <Link ref={ctaRef} className="btn btn-primary header-contato" href={ctaProjeto.href} aria-current={isCurrent(ctaProjeto.href) ? "page" : undefined}>
           Contato
           <ArrowRight className="btn-icon icon-right" size={18} aria-hidden="true" />
         </Link>
@@ -412,7 +437,7 @@ export default function Header() {
                       {label}
                     </m.p>
                     <ul className="mobile-nav-sub" aria-labelledby={idGrupo}>
-                      {painel.itens.map(({ href: link, titulo, Icone }) => (
+                      {painel.itens.map(({ href: link, titulo, Icone, tema }) => (
                         <m.li key={link} variants={itemVar}>
                           <Link
                             href={link}
@@ -420,7 +445,7 @@ export default function Header() {
                             aria-current={pathname === link ? "page" : undefined}
                             onClick={() => setMobileAberto(false)}
                           >
-                            <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />
+                            {tema ? <AppIcon Icone={Icone} tema={tema} tamanho="sm" className="nav-panel-icon" /> : <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />}
                             <span className="nav-panel-title">{titulo}</span>
                           </Link>
                         </m.li>
