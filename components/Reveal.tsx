@@ -1,7 +1,7 @@
 "use client";
 
-import { m, type Variants } from "motion/react";
-import type { ReactNode } from "react";
+import { m, useInView, type Variants } from "motion/react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { springReveal, staggerStep } from "@/lib/motion";
 
 // Entrada escalonada: deslocamento sutil no eixo Y com opacidade, em sequencia.
@@ -24,17 +24,43 @@ type Props = {
 const groupTags = { div: m.div, ul: m.ul, section: m.section };
 const itemTags = { div: m.div, li: m.li };
 
+// Anima uma unica vez, quando 15% do grupo entra na tela.
+const viewport = { once: true, amount: 0.15 } as const;
+
+// true so enquanto o React hidrata o HTML que veio do servidor; false em montagens depois disso
+// (navegacao entre paginas pelo site).
+const nada = () => () => {};
+function useVeioDoServidor() {
+  const hidratando = useSyncExternalStore(nada, () => false, () => true);
+  return useState(hidratando)[0];
+}
+
 export function RevealGroup({ children, className, as = "div" }: Props) {
   const Tag = groupTags[as];
+  const veioDoServidor = useVeioDoServidor();
+  const ref = useRef<HTMLElement>(null);
+  const naTela = useInView(ref, viewport);
+  const [abaixoDaDobra, setAbaixoDaDobra] = useState(false);
+
+  // Na primeira carga, o conteudo chega do servidor ja visivel: assim nada some e reaparece enquanto o
+  // JavaScript carrega (o site piscava ao abrir). Depois de hidratar, so os grupos que ainda estao
+  // abaixo da tela sao escondidos, fora da vista, e entram com a animacao quando o visitante rola.
+  useLayoutEffect(() => {
+    if (!veioDoServidor || !ref.current) return;
+    if (ref.current.getBoundingClientRect().top >= window.innerHeight) setAbaixoDaDobra(true);
+  }, [veioDoServidor]);
+
+  if (veioDoServidor) {
+    return (
+      <Tag ref={ref as never} className={className} variants={group} initial={false} animate={abaixoDaDobra && !naTela ? "hidden" : "show"}>
+        {children}
+      </Tag>
+    );
+  }
+
+  // Paginas abertas pela navegacao do site: entrada animada como antes.
   return (
-    <Tag
-      className={className}
-      variants={group}
-      initial="hidden"
-      whileInView="show"
-      // Anima uma unica vez, quando 15% do grupo entra na tela.
-      viewport={{ once: true, amount: 0.15 }}
-    >
+    <Tag className={className} variants={group} initial="hidden" whileInView="show" viewport={viewport}>
       {children}
     </Tag>
   );
