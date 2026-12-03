@@ -87,11 +87,7 @@ export function Hero() {
             </h1>
           </RevealItem>
           <RevealItem className="hero-bottom">
-            <p className="lead">
-              {hero.apoio.split(new RegExp(`(${hero.destaquesApoio.join("|")})`)).map((parte, i) =>
-                hero.destaquesApoio.includes(parte) ? <em key={i}>{parte}</em> : parte
-              )}
-            </p>
+            <p className="lead">{hero.apoio}</p>
             <div className="hero-actions">
               <Link className="btn btn-primary" href={ctaProjeto.href}>
                 {ctaProjeto.label}
