@@ -1,5 +1,6 @@
 import { areaAtendida, contato, faq, perfis, hero, projetos, servicos, sobre } from "@/content/site";
 import { siteUrl } from "@/lib/site";
+import { postsOrdenados } from "@/content/blog";
 
 // llms.txt (llmstxt.org): resumo em Markdown para assistentes de IA, gerado do mesmo conteudo do site.
 export const dynamic = "force-static";
@@ -35,6 +36,10 @@ export function GET() {
     "",
     ...projetos.map((p) => `- [${p.nome}](${siteUrl}/projetos/${p.slug}): ${descricaoProjeto(p)}`),
     "",
+    "## Blog",
+    "",
+    ...postsOrdenados.map((p) => `- [${p.titulo}](${siteUrl}/blog/${p.slug}): ${p.resumo}`),
+    "",
     "## Perguntas frequentes",
     "",
     ...faq.itens.flatMap((f) => [`### ${f.p}`, "", f.r, ""]),
@@ -43,6 +48,7 @@ export function GET() {
     `- [Início](${siteUrl}/)`,
     `- [Serviços](${siteUrl}/servicos)`,
     `- [Projetos](${siteUrl}/projetos)`,
+    `- [Blog](${siteUrl}/blog): artigos sobre sites, software sob medida, UX, SEO e GEO`,
     `- [Sobre](${siteUrl}/sobre)`,
     `- [Contato](${siteUrl}/contato): solicite uma proposta`,
     `- [Ferramentas](${siteUrl}/ferramentas): análise gratuita de SEO e GEO e analisador de SERP`,

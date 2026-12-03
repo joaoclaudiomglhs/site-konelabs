@@ -2134,3 +2134,317 @@ html.menu-aberto {
   color: var(--text-body);
   max-width: 56ch;
 }
+
+/* Blog: lista de artigos e pagina do artigo */
+.blog-lista-wrap {
+  padding-bottom: var(--section-y);
+}
+
+.blog-lista {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.blog-item {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-block: clamp(28px, 4vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-item h2 {
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.2;
+  max-width: 32ch;
+}
+
+/* O link do titulo cobre o item inteiro, para a area de clique ser grande. */
+.blog-item-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.blog-item-link {
+  transition: color 0.2s ease;
+}
+
+.blog-item:hover .blog-item-link,
+.blog-item-link:focus-visible {
+  color: var(--accent-ink);
+}
+
+.blog-item-resumo {
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.blog-item-acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.blog-item-acao svg {
+  color: var(--accent-ink);
+  transition: transform 0.25s var(--ease);
+}
+
+.blog-item:hover .blog-item-acao svg {
+  transform: translateX(3px);
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font: 400 12px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.blog-meta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-meta a:hover {
+  color: var(--text);
+}
+
+.post {
+  padding-bottom: var(--section-y);
+}
+
+.post-corpo {
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+  font-size: clamp(17px, 1.6vw, 18px);
+  color: var(--text-body);
+}
+
+.post-corpo h2 {
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.post-corpo h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+.post-corpo p a,
+.post-corpo li a,
+.post-indice a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.post-corpo p a:hover,
+.post-corpo li a:hover,
+.post-indice a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.post-resumo {
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.post-pontos,
+.post-indice {
+  display: grid;
+  gap: 14px;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.post-pontos h2 {
+  font-size: 20px;
+}
+
+.post-indice-titulo {
+  font: 400 12px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.post-indice ul {
+  display: grid;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.post-secao {
+  display: grid;
+  gap: 20px;
+  padding-top: clamp(32px, 5vw, 48px);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 96px;
+}
+
+.post-lista {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-lista li {
+  position: relative;
+  padding-left: 22px;
+}
+
+/* Marcador discreto, sem numero de ordem. */
+.post-lista li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.post-exemplo {
+  display: grid;
+  gap: 10px;
+  padding: clamp(18px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--noise) 0 0 / var(--noise-size), var(--surface-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-exemplo-titulo {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.post-exemplo ul {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+
+.post-tabela {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--noise) 0 0 / var(--noise-size), var(--surface);
+}
+
+.post-tabela table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-tabela caption {
+  padding: 14px 16px 0;
+  text-align: left;
+  font: 400 12px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.post-tabela th,
+.post-tabela td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-tabela tbody tr:last-child th,
+.post-tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.post-tabela thead th {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.post-tabela tbody th {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.post-fontes {
+  display: grid;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.post-fontes h2 {
+  font-size: 18px;
+}
+
+.post-fontes ul {
+  display: grid;
+  gap: 6px;
+}
+
+.post-servico {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.post-servico h2 {
+  font-size: clamp(24px, 2.8vw, 30px);
+}
+
+.post-servico .service-page-actions {
+  margin-top: 8px;
+}
+
+.post-corpo .faq-list {
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .post .project-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .post .project-nav a:last-child {
+    text-align: left;
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .post-servico .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-item-acao svg {
+    transition: none;
+  }
+}
