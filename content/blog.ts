@@ -109,7 +109,7 @@ export const posts: Post[] = [
           {
             tipo: "p",
             texto:
-              "Clientes também esperam que a opinião deles seja ouvida e gere mudança. A pesquisa CES dá um caminho prático para isso: pergunta sobre uma interação concreta e mostra exatamente em que ponto a experiência ficou difícil.",
+              "Clientes também esperam que a opinião deles seja ouvida e gere mudança. A pesquisa CES pergunta sobre uma interação concreta e mostra em que ponto a experiência ficou difícil.",
           },
         ],
       },
@@ -263,7 +263,7 @@ export const posts: Post[] = [
         id: "vantagens-e-limitacoes",
         titulo: "Vantagens e limitações do CES",
         blocos: [
-          { tipo: "p", texto: "A pesquisa CES traz benefícios claros, mas tem limitações que vale conhecer antes de começar." },
+          { tipo: "p", texto: "A pesquisa CES mostra em que ponto da jornada a experiência trava, mas há pouca referência de mercado para comparar a nota." },
           { tipo: "subtitulo", texto: "Vantagens da pesquisa CES" },
           {
             tipo: "lista",
@@ -295,12 +295,12 @@ export const posts: Post[] = [
           {
             tipo: "p",
             texto:
-              "O CES é a única pesquisa de satisfação dedicada a medir esforço, e esforço é um dos maiores obstáculos à satisfação. Mas a nota sozinha não resolve nada: ela aponta onde está o problema. Reduzir o esforço depende de mudar a experiência nesse ponto.",
+              "Para reduzir o esforço do cliente, comece pelo ponto da experiência que a nota do CES aponta e mude o que acontece ali. A pergunta aberta que acompanha a pesquisa costuma mostrar a causa.",
           },
           {
             tipo: "p",
             texto:
-              "Quando o esforço aparece em uma tela, como a busca, o cadastro, o formulário de contato ou o checkout, a solução costuma estar em usabilidade: menos etapas, textos mais claros, informações na ordem certa e uma interface que funcione bem no celular. Quem aplica o CES ganha um mapa do que corrigir primeiro.",
+              "Quando o esforço aparece em uma tela, como a busca, o cadastro, o formulário de contato ou o checkout, a solução costuma estar em usabilidade: menos etapas, textos mais claros, informações na ordem certa e uma interface que funcione bem no celular.",
           },
           {
             tipo: "p",

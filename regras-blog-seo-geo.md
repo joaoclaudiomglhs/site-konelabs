@@ -2,7 +2,7 @@
 
 Regras obrigatórias para planejar, escrever, revisar e publicar qualquer artigo do blog (`/blog`). O objetivo de cada post é ser encontrado no Google, ser citado por assistentes de IA (ChatGPT, Gemini, Claude, Perplexity, AI Overviews e Modo IA do Google) e levar o leitor a um dos serviços da Konelabs.
 
-Este documento complementa `regras-ux-ui.md`. As regras de texto de lá valem aqui: sem emojis, sem travessão longo, voz ativa, frases curtas e nada de linguagem de marketing genérica.
+Este documento complementa `regras-ux-ui.md` e `regras-texto-sem-cara-de-ia.md`. As regras de texto de lá valem aqui: sem emojis, sem travessão longo, voz ativa, frases curtas, nada de linguagem de marketing genérica e nenhum dos padrões de texto com cara de IA.
 
 ## 1. Premissas fixas
 
@@ -143,6 +143,7 @@ Quando o post nasce de um conteúdo de outro site:
 - Repetir a palavra-chave de forma artificial. Usar sinônimos e variações naturais.
 - Criar posts parecidos trocando só a cidade, o setor ou uma palavra do título.
 - Publicar texto gerado por IA sem revisão humana, sem fonte e sem nada próprio.
+- Usar os padrões de `regras-texto-sem-cara-de-ia.md`, como "não é X, é Y", frase de efeito no fim de seção, parágrafo final que só resume o post e "especialistas afirmam" sem fonte.
 - Usar título que promete algo que o artigo não entrega.
 - Esconder texto, marcar nos dados estruturados conteúdo que não está na página ou inventar avaliações.
 - Bloquear robôs de IA ou do Google no `robots.ts`. Hoje tudo está liberado, exceto `/api/`.
@@ -187,6 +188,7 @@ Confiança
 Texto
 
 - [ ] Sem emojis, sem travessão longo, sem exclamações desnecessárias.
+- [ ] Texto revisado com o checklist de `regras-texto-sem-cara-de-ia.md`.
 - [ ] Siglas por extenso na primeira menção.
 - [ ] Revisão de ortografia e de acentos.
 

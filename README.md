@@ -13,6 +13,7 @@ Build de produção: `npm run build` e `npm start`.
 ## Onde editar
 
 - Todo o texto: `content/site.ts`
+- Regras de texto: `regras-texto-sem-cara-de-ia.md` (vale para site, blog e propostas). No Claude Code, o skill `sem-cara-de-ia` aplica essas regras.
 - Cores, espaçamentos e estilos: `app/globals.css` (tokens no topo)
 - Logos de clientes: salve em `public/clientes/` com o nome indicado em `content/site.ts`. Enquanto o arquivo não existir, aparece o nome em texto.
 - Capas: `public/capas/`. Sem o arquivo, aparece um placeholder com o nome do projeto.
