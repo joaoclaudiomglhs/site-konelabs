@@ -181,7 +181,9 @@ button {
   border-radius: 6px;
 }
 
-/* Itens do menu sao pilulas: o contorno de foco segue o mesmo formato */
+/* Botoes e itens do menu sao pilulas: o contorno de foco segue o mesmo formato */
+.btn:focus-visible,
+.copy-btn:focus-visible,
 .header-item:focus-visible {
   border-radius: 999px;
 }
@@ -292,7 +294,7 @@ button {
   gap: 10px;
   min-height: 48px;
   padding: 0 20px;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--noise) 0 0 / var(--noise-size), var(--surface);
   color: var(--text);
@@ -1639,7 +1641,7 @@ html.menu-aberto {
   width: fit-content;
   min-height: 40px;
   padding: 0 14px;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--noise) 0 0 / var(--noise-size), var(--surface-2);
   font-size: 14px;
@@ -1664,12 +1666,9 @@ html.menu-aberto {
   }
 }
 
-/* Rodape */
+/* Rodape: tema claro, como o resto do site */
 .footer {
-  --text: #ffffff;
-  --text-muted: #e1dfe7;
-  --accent-ink: var(--accent-light);
-  background: var(--noise) 0 0 / var(--noise-size), #101011;
+  background: var(--noise) 0 0 / var(--noise-size), var(--bg);
   border-top: 1px solid var(--line);
   padding-block: 32px;
   font-size: 14px;
