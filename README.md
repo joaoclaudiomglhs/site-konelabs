@@ -17,6 +17,10 @@ Build de produção: `npm run build` e `npm start`.
 - Logos de clientes: salve em `public/clientes/` com o nome indicado em `content/site.ts`. Enquanto o arquivo não existir, aparece o nome em texto.
 - Capas: `public/capas/`. Sem o arquivo, aparece um placeholder com o nome do projeto.
 
+## Variáveis de ambiente
+
+- `PAGESPEED_API_KEY`: chave da API PageSpeed Insights do Google, usada para medir a velocidade na análise de SEO e GEO (`/ferramentas/seo-geo`). Sem ela, a API usa uma cota anônima compartilhada que costuma estar esgotada, e os cards de velocidade mostram "Limite de medições do Google atingido". Crie a chave no Google Cloud (APIs e serviços, ative "PageSpeed Insights API" e gere uma chave de API) e cadastre na Vercel em Settings, Environment Variables, para Production e Preview.
+
 ## Pendências de conteúdo
 
 Veja `inventario/inventario-site-atual.md`, seção 6.

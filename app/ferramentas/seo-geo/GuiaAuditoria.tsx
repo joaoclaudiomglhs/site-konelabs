@@ -29,7 +29,7 @@ const perguntas = [
   },
   {
     pergunta: "Qual a diferença entre a auditoria e o PageSpeed Insights?",
-    resposta: "O PageSpeed Insights é voltado a desempenho e experiência de carregamento. O analisador da Konelabs reúne verificações técnicas e de conteúdo e indica como usar o PageSpeed Insights para medir velocidade e Core Web Vitals em dispositivos diferentes.",
+    resposta: "O PageSpeed Insights é voltado a desempenho e experiência de carregamento. O analisador da Konelabs já mede a velocidade de carregamento no celular e no computador com o PageSpeed Insights e mostra as notas junto com as verificações técnicas e de conteúdo. Para ver os Core Web Vitals em detalhe, abra o relatório completo no PageSpeed Insights.",
   },
   {
     pergunta: "A ferramenta avalia o design e a usabilidade do site?",
@@ -48,7 +48,7 @@ export default function GuiaAuditoria() {
 
       <section aria-labelledby="auditoria-relatorio">
         <h2 id="auditoria-relatorio">O que você recebe no relatório</h2>
-        <p>O diagnóstico reúne acesso por buscadores e IA, SEO técnico e preparo do conteúdo para respostas geradas por assistentes. Cada item mostra a evidência, explica por que ela importa e orienta a correção ou a validação. Abra os detalhes para entender o que fazer no código, no CMS ou na hospedagem.</p>
+        <p>O diagnóstico reúne acesso por buscadores e IA, SEO técnico, velocidade de carregamento no celular e no computador e preparo do conteúdo para respostas geradas por assistentes. Cada item mostra a evidência, explica por que ela importa e orienta a correção ou a validação. Abra os detalhes para entender o que fazer no código, no CMS ou na hospedagem.</p>
         <div className={styles.exemplo}>
           <h3>Exemplo de diagnóstico</h3>
           <dl>
@@ -57,7 +57,7 @@ export default function GuiaAuditoria() {
             <dt>Dados estruturados · Verificado</dt>
             <dd>Foi encontrado JSON-LD com um tipo declarado. Confira se os dados representam a organização e correspondem ao conteúdo visível.</dd>
             <dt>Core Web Vitals · Revisão manual</dt>
-            <dd>Abra a URL no PageSpeed Insights e confira os resultados para celular e computador.</dd>
+            <dd>As notas de velocidade aparecem no topo do relatório. Para ver LCP, INP e CLS em detalhe, abra a URL no PageSpeed Insights.</dd>
           </dl>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default function GuiaAuditoria() {
       <section aria-labelledby="auditoria-criterios">
         <h2 id="auditoria-criterios">O que a auditoria de SEO e GEO verifica</h2>
         <h3>Rastreamento, indexação e organização da página</h3>
-        <p>A ferramenta verifica HTTPS, título, descrição, H1, URL canônica, idioma, viewport, texto alternativo e links internos. Também lê o robots.txt para identificar as regras aplicáveis à URL, procura referências ao sitemap e sinaliza diretivas que podem limitar a indexação ou a exibição de trechos.</p>
+        <p>A ferramenta verifica HTTPS, título, descrição, H1, URL canônica, idioma, viewport, texto alternativo e links internos. Também lê o robots.txt para identificar as regras aplicáveis à URL, procura referências ao sitemap e sinaliza diretivas que podem limitar a indexação ou a exibição de trechos. A velocidade de carregamento é medida no celular e no computador pelo PageSpeed Insights do Google.</p>
         <h3>Conteúdo e identidade da empresa nas buscas com IA</h3>
         <p>GEO, sigla para Generative Engine Optimization, envolve tornar o conteúdo fácil de encontrar, entender e consultar como fonte em respostas geradas por IA. A auditoria observa se as informações essenciais aparecem no HTML inicial, se a área principal tem uma hierarquia de títulos e se existem sinais de identidade, autoria, atualização, referências e dados estruturados.</p>
         <p>Na revisão editorial, use a página inicial, as páginas de serviço, os perfis profissionais e os estudos de caso para confirmar se a empresa explica o que faz, para quem e com quais evidências. Se o site oferecer um arquivo llms.txt, confira se ele aponta para conteúdo público e atual. A publicação desse arquivo é opcional.</p>

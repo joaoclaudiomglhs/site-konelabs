@@ -6,17 +6,16 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "motion/react";
 import {
   ArrowRight,
-  ChartLine,
   ChevronDown,
   Code,
   Compass,
   Layers,
   MonitorSmartphone,
-  SearchCheck,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import { springUi, staggerStep } from "@/lib/motion";
+import AppIcon, { iconeSeoGeo, iconeSerp, type TemaIcone } from "@/components/AppIcon";
 import { ctaProjeto, ferramentaSeoGeo, ferramentaSerp, nav, servicos, type Servico } from "@/content/site";
 
 // Icones dos servicos, pelos nomes usados em content/site.ts.
@@ -28,19 +27,20 @@ const iconesServicos: Record<Servico["icone"], LucideIcon> = {
   users: Users,
 };
 
-type ItemPainel = { href: string; titulo: string; texto: string; Icone: LucideIcon };
+// tema: as ferramentas usam o icone de app (degrade), igual ao da pagina de ferramentas.
+type ItemPainel = { href: string; titulo: string; texto: string; Icone: LucideIcon; tema?: TemaIcone };
 type Painel = { itens: ItemPainel[]; todos: { href: string; label: string }; estreito?: boolean };
 
 // Itens com painel: Servicos e Ferramentas. Cada painel termina com o link para a pagina da secao.
 const paineis: Record<string, Painel> = {
   "/servicos": {
-    itens: servicos.map((s) => ({ href: `/servicos#${s.id}`, titulo: s.titulo, texto: s.texto, Icone: iconesServicos[s.icone] })),
+    itens: servicos.map((s) => ({ href: `/servicos/${s.id}`, titulo: s.titulo, texto: s.texto, Icone: iconesServicos[s.icone] })),
     todos: { href: "/servicos", label: "Todos os serviços" },
   },
   "/ferramentas": {
     itens: [
-      { href: ferramentaSeoGeo.href, titulo: ferramentaSeoGeo.titulo, texto: ferramentaSeoGeo.descricao, Icone: SearchCheck },
-      { href: ferramentaSerp.href, titulo: ferramentaSerp.titulo, texto: ferramentaSerp.descricao, Icone: ChartLine },
+      { href: ferramentaSeoGeo.href, titulo: ferramentaSeoGeo.titulo, texto: ferramentaSeoGeo.descricao, ...iconeSeoGeo },
+      { href: ferramentaSerp.href, titulo: ferramentaSerp.titulo, texto: ferramentaSerp.descricao, ...iconeSerp },
     ],
     todos: { href: "/ferramentas", label: "Todas as ferramentas" },
     estreito: true,
@@ -156,7 +156,7 @@ export default function Header() {
     setHovered(null);
   }, [pathname]);
 
-  // Menu mobile aberto: trava a rolagem da pagina (inclusive a rolagem suave) e prende o foco no menu.
+  // Menu mobile aberto: trava a rolagem da pagina e prende o foco no menu.
   useEffect(() => {
     if (!mobileAberto) return;
     const html = document.documentElement;
@@ -335,10 +335,10 @@ export default function Header() {
                           exit="closed"
                         >
                           <ul>
-                            {painel.itens.map(({ href: link, titulo, texto, Icone }) => (
+                            {painel.itens.map(({ href: link, titulo, texto, Icone, tema }) => (
                               <m.li key={link} variants={itemVar}>
                                 <Link href={link} className="nav-panel-link" aria-current={pathname === link ? "page" : undefined} onClick={() => setSubmenu(null)}>
-                                  <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />
+                                  {tema ? <AppIcon Icone={Icone} tema={tema} tamanho="sm" className="nav-panel-icon" /> : <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />}
                                   <span>
                                     <span className="nav-panel-title">{titulo}</span>
                                     <span className="nav-panel-text">{texto}</span>
@@ -437,7 +437,7 @@ export default function Header() {
                       {label}
                     </m.p>
                     <ul className="mobile-nav-sub" aria-labelledby={idGrupo}>
-                      {painel.itens.map(({ href: link, titulo, Icone }) => (
+                      {painel.itens.map(({ href: link, titulo, Icone, tema }) => (
                         <m.li key={link} variants={itemVar}>
                           <Link
                             href={link}
@@ -445,7 +445,7 @@ export default function Header() {
                             aria-current={pathname === link ? "page" : undefined}
                             onClick={() => setMobileAberto(false)}
                           >
-                            <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />
+                            {tema ? <AppIcon Icone={Icone} tema={tema} tamanho="sm" className="nav-panel-icon" /> : <Icone className="nav-panel-icon" size={22} strokeWidth={1.6} aria-hidden="true" />}
                             <span className="nav-panel-title">{titulo}</span>
                           </Link>
                         </m.li>

@@ -200,7 +200,7 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
       verificar("Alternativas de imagem", semAlt === 0, `${semAlt} de ${imagens.length} imagens sem atributo alt.`, `${semAlt} de ${imagens.length} imagens sem alt. Descreva imagens informativas e use alt vazio em imagens decorativas.`),
       verificar("Viewport para celulares", /(?:^|,)\s*width\s*=\s*device-width(?:\s*,|\s*$)/i.test(meta("viewport")), meta("viewport").slice(0, 180), "Defina o viewport com largura igual à do dispositivo."),
       { titulo: "Versões internacionais", estado: "revisao", detalhe: `${head.querySelectorAll('link[hreflang]').length} referências hreflang no HTML. Aplique esta revisão se houver versões equivalentes em outros idiomas ou regiões.` },
-      { titulo: "Desempenho e Core Web Vitals", estado: "revisao", detalhe: "A medição exige dados de navegação ou um teste de desempenho." },
+      { titulo: "Desempenho e Core Web Vitals", estado: "revisao", detalhe: "As notas de velocidade no celular e no computador aparecem no topo do relatório. Para LCP, INP e CLS em detalhe, abra o PageSpeed Insights." },
       { titulo: "Indexação real e descoberta", estado: "revisao", detalhe: "Consulte a URL nas ferramentas de inspeção dos buscadores." },
     ]),
     geo: grupo([

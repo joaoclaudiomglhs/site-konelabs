@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import { Contato, Servicos, servicosTitulo } from "@/components/Sections";
-import { servicos } from "@/content/site";
+import { areaAtendida, servicos } from "@/content/site";
 import { metadadosPagina, siteUrl } from "@/lib/site";
 
 const descricao =
@@ -21,9 +21,10 @@ const dados = {
     item: {
       "@type": "Service",
       name: s.titulo,
-      description: s.texto,
+      description: s.pagina.resumo,
       serviceType: s.titulo,
-      areaServed: "BR",
+      url: `${siteUrl}/servicos/${s.id}`,
+      areaServed: areaAtendida.schema,
       provider: { "@id": `${siteUrl}/#organizacao` },
     },
   })),

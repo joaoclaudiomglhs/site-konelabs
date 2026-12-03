@@ -426,3 +426,12 @@
 .anelNota { width: min(94px, 100%); justify-self: end; }
 .anelNota circle { fill: none; stroke-width: 7; }
 .anelNota span { top: 50%; transform: translate(-50%, -50%); font-size: 1.35rem; }
+
+/* Botoes de copiar instrucoes: um por item e um por grupo de resultados */
+.copiarItem {
+  margin-top: 16px;
+}
+
+.copiarTodos {
+  margin-bottom: 8px;
+}
