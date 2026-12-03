@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import FaqList from "@/components/FaqList";
+import IndicePost from "@/components/IndicePost";
 import JsonLd from "@/components/JsonLd";
 import PostConteudo from "@/components/PostConteudo";
 import { Contato } from "@/components/Sections";
@@ -118,6 +119,7 @@ export default async function PostPage({ params }: Params) {
       />
 
       <div className="container post">
+        <IndicePost itens={[...p.secoes.map((s) => ({ id: s.id, titulo: s.titulo })), { id: "perguntas", titulo: "Perguntas frequentes" }]} />
         <div className="post-corpo">
           <p className="post-resumo">{p.resumo}</p>
 
@@ -129,20 +131,6 @@ export default async function PostPage({ params }: Params) {
               ))}
             </ul>
           </section>
-
-          <nav className="post-indice" aria-labelledby="indice-titulo">
-            <p id="indice-titulo" className="post-indice-titulo">Neste artigo</p>
-            <ul>
-              {p.secoes.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`}>{s.titulo}</a>
-                </li>
-              ))}
-              <li>
-                <a href="#perguntas">Perguntas frequentes</a>
-              </li>
-            </ul>
-          </nav>
 
           {p.secoes.map((s) => (
             <section key={s.id} className="post-secao" aria-labelledby={s.id}>
