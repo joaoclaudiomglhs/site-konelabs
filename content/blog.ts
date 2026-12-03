@@ -363,7 +363,7 @@ export const posts: Post[] = [
       "quanto custa uma landing page",
     ],
     pontosPrincipais: [
-      "Não existe preço único de site: o valor sai do escopo, e escopos diferentes geram propostas muito diferentes.",
+      "O valor de um site sai do escopo, e escopos diferentes geram propostas muito diferentes.",
       "Landing page, site institucional e loja virtual têm complexidades distintas e, por isso, faixas de investimento distintas.",
       "Design próprio, produção de conteúdo e integrações são os itens que mais mudam o valor final.",
       "Domínio, hospedagem, plataforma e manutenção são custos recorrentes, separados do desenvolvimento.",
@@ -377,7 +377,7 @@ export const posts: Post[] = [
           {
             tipo: "p",
             texto:
-              "Não existe um preço único porque \"site\" pode significar uma página de campanha com um formulário ou um portal com dezenas de páginas, área restrita e integração com outros sistemas. O que define o valor é o escopo: o que o site precisa fazer, quantas páginas tem, quem produz o conteúdo e o nível de personalização do design.",
+              "Não existe um preço único porque \"site\" pode significar uma página de campanha com um formulário ou um portal com dezenas de páginas, área restrita e integração com outros sistemas. O valor depende do que o site precisa fazer, de quantas páginas ele tem, de quem produz o conteúdo e do nível de personalização do design.",
           },
           {
             tipo: "p",
@@ -503,7 +503,7 @@ export const posts: Post[] = [
           {
             tipo: "p",
             texto:
-              "Para empresas do Distrito Federal, uma equipe local facilita reuniões presenciais, conhece o mercado da região e fala a mesma língua do cliente que a empresa quer atrair. Mas o desenvolvimento de um site funciona bem a distância: o que mais importa é um processo claro, com etapas, prazos e aprovações definidos.",
+              "Para empresas do Distrito Federal, uma equipe local facilita reuniões presenciais, conhece o mercado da região e fala a mesma língua do cliente que a empresa quer atrair. Mesmo assim, o desenvolvimento de um site funciona bem a distância quando o processo tem etapas, prazos e aprovações definidos.",
           },
           {
             tipo: "p",
@@ -591,7 +591,7 @@ export const posts: Post[] = [
           {
             tipo: "p",
             texto:
-              "SEO (Search Engine Optimization) busca posicionar uma página entre os resultados de um buscador. GEO busca fazer o conteúdo ser escolhido e citado dentro de uma resposta escrita por IA. Na prática, os dois andam juntos: o próprio Google afirma que as boas práticas de SEO continuam relevantes para os recursos de IA da busca, como os AI Overviews e o Modo IA.",
+              "SEO (Search Engine Optimization) busca posicionar uma página entre os resultados de um buscador. GEO busca fazer o conteúdo ser escolhido e citado dentro de uma resposta escrita por IA. Os dois andam juntos, e o próprio Google afirma que as boas práticas de SEO continuam relevantes para os recursos de IA da busca, como os AI Overviews e o Modo IA.",
           },
           {
             tipo: "tabela",
@@ -687,7 +687,7 @@ export const posts: Post[] = [
           {
             tipo: "p",
             texto:
-              "O jeito mais direto é perguntar. Faça aos assistentes de IA as perguntas que seus clientes fariam, como \"empresa de desenvolvimento de sites em Brasília\", e anote quem é citado. Repita com frequência, porque as respostas mudam. No Google Search Console, acompanhe as impressões e os cliques das páginas que respondem a essas perguntas.",
+              "Faça aos assistentes de IA as perguntas que seus clientes fariam, como \"empresa de desenvolvimento de sites em Brasília\", e anote quem é citado. Repita com frequência, porque as respostas mudam. No Google Search Console, acompanhe as impressões e os cliques das páginas que respondem a essas perguntas.",
           },
           {
             tipo: "p",
@@ -765,7 +765,7 @@ export const posts: Post[] = [
       "desenvolvimento de SaaS",
     ],
     pontosPrincipais: [
-      "O prazo de um sistema sob medida sai do escopo: quanto mais funções e integrações, maior o tempo.",
+      "O prazo de um sistema sob medida sai do escopo, e cada função ou integração a mais aumenta o tempo.",
       "Diagnóstico, escopo, UX e design, desenvolvimento, testes e lançamento são as etapas de quase todo projeto.",
       "Decisões e aprovações rápidas do cliente encurtam o prazo tanto quanto o tamanho da equipe.",
       "Um MVP coloca o sistema em uso mais cedo e reduz o risco de construir o que não será usado.",
