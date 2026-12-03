@@ -2227,7 +2227,19 @@ html.menu-aberto {
   grid-column: 1 / -1;
 }
 
+/* Com um link so (ainda sem outros artigos), ele fica alinhado a esquerda, sem divisoria. */
+.post > .project-nav a:only-child {
+  grid-column: 1 / -1;
+  text-align: left;
+  border-left: 0;
+  padding-left: 0;
+}
+
 /* Indice do artigo: lateral fixa no computador, botao flutuante no celular */
+.indice-coluna {
+  align-self: stretch;
+}
+
 .indice-lateral {
   position: sticky;
   top: 112px;
@@ -2282,7 +2294,7 @@ html.menu-aberto {
     padding-bottom: calc(var(--section-y) + 64px);
   }
 
-  .indice-lateral {
+  .indice-coluna {
     display: none;
   }
 

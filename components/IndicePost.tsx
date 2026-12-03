@@ -85,12 +85,15 @@ export default function IndicePost({ itens }: { itens: Item[] }) {
 
   return (
     <>
-      <nav className="indice-lateral" aria-labelledby={`${painelId}-titulo`}>
-        <p id={`${painelId}-titulo`} className="indice-titulo">
-          Neste artigo
-        </p>
-        {lista()}
-      </nav>
+      {/* A coluna tem a altura do artigo; o indice fixo fica preso a ela e para antes da navegacao final. */}
+      <div className="indice-coluna">
+        <nav className="indice-lateral" aria-labelledby={`${painelId}-titulo`}>
+          <p id={`${painelId}-titulo`} className="indice-titulo">
+            Neste artigo
+          </p>
+          {lista()}
+        </nav>
+      </div>
 
       <div className="indice-movel">
         <AnimatePresence>
