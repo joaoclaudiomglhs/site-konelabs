@@ -181,6 +181,15 @@ button {
   border-radius: 6px;
 }
 
+/* Itens do menu sao pilulas: o contorno de foco segue o mesmo formato */
+.header-item:focus-visible {
+  border-radius: 999px;
+}
+
+.menu-toggle:focus-visible {
+  border-radius: 50%;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--on-accent);
@@ -380,17 +389,38 @@ button {
   align-items: center;
   gap: 16px;
   min-height: 58px;
-  padding-inline: 14px;
+  /* Espaco interno da barra depois de rolar; o Header.tsx usa os mesmos valores para calcular a largura.
+     A direita, o espaco e igual ao de cima e de baixo do botao Contato (altura da barra menos a do botao, dividido por 2). */
+  --menu-pad-rolado: 20px;
+  --menu-pad-rolado-fim: calc((58px - 48px) / 2);
+  transition:
+    max-width var(--spring-duration) var(--spring),
+    padding-inline var(--spring-duration) var(--spring);
+}
+
+/* Ao rolar, a barra encolhe ate a largura dos itens (logo, links e Contato), calculada em
+   Header.tsx e passada em --menu-largura, e ganha a superficie flutuante */
+@media (min-width: 1001px) {
+  .header[data-scrolled="true"] .header-inner {
+    max-width: min(var(--menu-largura, 1120px), calc(100% - 2 * var(--gutter)));
+    padding-inline: var(--menu-pad-rolado) var(--menu-pad-rolado-fim);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .header-inner {
+    transition: none;
+  }
 }
 
 /* A superficie flutuante muda sem deslocar os links da navegacao. */
 .header-fundo {
   position: absolute;
-  inset-block: 0;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 999px;
   background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   backdrop-filter: blur(24px) saturate(140%);
@@ -402,13 +432,6 @@ button {
     isolation: isolate;
   }
 
-  /* Com a superficie flutuante visivel, a pilula dos links perde o proprio fundo */
-  .header[data-scrolled="true"] .header-nav-track {
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: none;
-  }
 }
 
 .header-logo {
@@ -420,15 +443,12 @@ button {
   height: 26px;
 }
 
+/* Sem fundo nem sombra: no topo da pagina o menu fica direto sobre a pagina;
+   ao rolar, a superficie flutuante (.header-fundo) aparece por tras de tudo. */
 .header-nav-track {
   position: relative;
   padding: 5px;
-  border-radius: 16px;
-  background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-float);
-  transition: box-shadow 0.25s var(--ease);
+  border-radius: 999px;
 }
 
 .header-links {
@@ -443,7 +463,7 @@ button {
   top: 5px;
   bottom: 5px;
   left: 0;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   background: var(--noise) 0 0 / var(--noise-size), var(--surface-2);
   pointer-events: none;
 }
@@ -455,7 +475,7 @@ button {
   min-height: 44px;
   padding: 8px 12px;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
@@ -469,13 +489,6 @@ button {
 .header-item:hover,
 .header-item[aria-expanded="true"] {
   color: var(--text);
-}
-
-/* Pagina atual: verde e sublinhado, sem depender so da cor */
-.header-item[aria-current="page"],
-.header-item[data-current="true"] {
-  color: var(--accent-ink);
-  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 .header-item-chevron {
@@ -535,8 +548,7 @@ button {
 }
 
 .nav-panel-link:hover,
-.nav-panel-link:focus-visible,
-.nav-panel-link[aria-current="page"] {
+.nav-panel-link:focus-visible {
   background: var(--noise) 0 0 / var(--noise-size), var(--surface-raised);
 }
 
@@ -583,6 +595,13 @@ button {
 .nav-panel-all:hover svg,
 .nav-panel-all:focus-visible svg {
   transform: translateX(3px);
+}
+
+.header-contato,
+.header-contato:focus-visible,
+.mobile-nav-cta,
+.mobile-nav-cta:focus-visible {
+  border-radius: 999px;
 }
 
 .header-contato {
@@ -639,18 +658,8 @@ html.menu-aberto {
   transition: background-color 0.2s var(--ease);
 }
 
-.mobile-nav-link:hover,
-.mobile-nav-link[aria-current="page"] {
+.mobile-nav-link:hover {
   background: var(--noise) 0 0 / var(--noise-size), var(--surface-raised);
-}
-
-/* Item atual: ponto verde, sem depender so da cor */
-.mobile-nav-link[aria-current="page"]::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .mobile-nav-group {
@@ -700,9 +709,19 @@ html.menu-aberto {
   .header-inner {
     grid-template-columns: 1fr auto;
     width: calc(100% - 2 * var(--gutter));
-    padding: 4px 8px 4px 16px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
+    padding: 4px clamp(10px, 2.6vw, 16px);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition:
+      border-color 0.25s var(--ease),
+      background-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  /* No topo, a barra fica sem fundo nem sombra; ao rolar ou com o menu aberto, ganha a superficie */
+  .header[data-scrolled="true"] .header-inner,
+  .header[data-menu-aberto] .header-inner {
+    border-color: var(--line);
     background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
@@ -722,7 +741,7 @@ html.menu-aberto {
     height: 44px;
     padding: 0;
     border: 0;
-    border-radius: var(--radius-control);
+    border-radius: 50%;
     background: transparent;
     color: var(--text);
     cursor: pointer;
