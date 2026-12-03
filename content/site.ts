@@ -35,6 +35,7 @@ export const nav = [
   { href: "/projetos", label: "Projetos" },
   { href: "/sobre", label: "Sobre" },
   { href: "/ferramentas", label: "Ferramentas" },
+  { href: "/blog", label: "Blog" },
 ];
 
 // Rodape: todas as paginas proprias, para navegacao e rastreamento.
