@@ -1,53 +1,163 @@
-.lista {
+/* Pagina de ferramentas no formato de loja de apps: destaque no topo e lista com icone, nome e acao. */
+.loja {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 440px));
-  gap: 16px;
-  list-style: none;
-  margin-top: 0;
-  margin-bottom: 0;
+  gap: clamp(48px, 6vw, 72px);
   padding-bottom: var(--section-y);
 }
 
-.card {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  height: 100%;
-  padding: clamp(20px, 3vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--noise) var(--surface);
-  transition: background-color .2s ease, border-color .2s ease;
+.secaoTitulo {
+  margin-bottom: 20px;
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
 }
 
-.card:hover,
-.card:focus-visible {
-  border-color: var(--line-strong);
-  background-color: var(--surface-raised);
-}
-
-.card h2,
-.card p {
+.loja h3 {
   margin: 0;
 }
 
-.card h2 {
-  font-size: 1.35rem;
+/* Botao "Abrir" em pilula, como o "Obter" das lojas. */
+.abrir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
-.card p {
+/* Destaque */
+.destaque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(24px, 5vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 8px);
+  background:
+    var(--noise) 0 0 / var(--noise-size),
+    radial-gradient(120% 140% at 100% 0%, rgba(2, 255, 85, 0.16) 0%, rgba(2, 255, 85, 0) 55%),
+    var(--surface-2);
+  color: var(--text);
+  transition: border-color 0.25s var(--ease);
+}
+
+.destaqueTexto {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 52ch;
+}
+
+.destaqueTexto h3 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  letter-spacing: -0.02em;
+}
+
+.destaqueTexto p {
   color: var(--text-muted);
 }
 
-.icone,
-.acao svg {
-  color: var(--accent-ink);
+.destaqueTexto .abrir {
+  margin-top: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.acao {
-  display: inline-flex;
+.destaque:hover {
+  border-color: var(--accent-ink);
+}
+
+.destaque:hover .abrir {
+  background: var(--accent-hover);
+}
+
+/* Lista de apps: duas colunas no desktop, divisores finos entre as linhas */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  column-gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  border-bottom: 1px solid var(--line);
+}
+
+.app {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-  font-weight: 600;
+  gap: 16px;
+  padding: 16px 12px;
+  margin-inline: -12px;
+  border-radius: var(--radius);
+  color: var(--text);
+  transition: background-color 0.25s var(--ease);
+}
+
+.appTexto {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.appTexto h3 {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.categoria {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.appDescricao {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-body);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.app:hover {
+  background-color: var(--surface-2);
+}
+
+.app:hover .abrir {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 640px) {
+  .destaque {
+    grid-template-columns: 1fr;
+  }
+
+  .destaque .destaqueIcone {
+    grid-row: 1;
+    width: 96px;
+  }
+
+  .app .appIconeLista {
+    width: 60px;
+  }
+
+  .app {
+    align-items: flex-start;
+  }
+
+  .app .abrir {
+    align-self: center;
+  }
 }
