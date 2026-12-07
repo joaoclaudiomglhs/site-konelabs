@@ -6,6 +6,7 @@ type ElementoHtml = {
   tagName: string;
   text: string;
   rawText: string;
+  outerHTML: string;
   querySelector(selector: string): ElementoHtml | null;
   querySelectorAll(selector: string): ElementoHtml[];
   getAttribute(nome: string): string | undefined;
@@ -17,8 +18,42 @@ const { parse } = require("next/dist/compiled/node-html-parser") as {
 };
 
 type Estado = "ok" | "ajuste" | "revisao" | "inconclusivo";
-type Resultado = { titulo: Criterio; estado: Estado; detalhe: string; acao?: string };
-type Verificacao = Omit<Resultado, "titulo"> & { titulo: string; guia: typeof guiaCrawler };
+
+// Onde o problema aparece na pagina: os elementos encontrados no HTML, com trecho do codigo.
+// escopo e seletor reproduzem a mesma busca no navegador, para gerar capturas destacando cada elemento.
+// indices aponta a posicao de cada item em escopo.querySelectorAll(seletor).
+export type Evidencia = {
+  escopo: string;
+  seletor: string;
+  visual: boolean;
+  total: number;
+  itens: { indice: number; texto: string; trecho: string; imagem?: string }[];
+};
+
+type Resultado = { titulo: Criterio; estado: Estado; detalhe: string; acao?: string; evidencia?: Evidencia };
+export type Verificacao = Omit<Resultado, "titulo"> & { titulo: string; guia: typeof guiaCrawler };
+
+// Limite de elementos listados por item, para o relatorio continuar legivel.
+const maxEvidencias = 12;
+
+function trechoHtml(el: ElementoHtml) {
+  const html = el.outerHTML.replace(/\s+/g, " ").trim();
+  // Elementos grandes: mostra so a tag de abertura e o comeco do conteudo.
+  return html.length > 220 ? `${html.slice(0, 217)}...` : html;
+}
+
+function evidencia(escopo: string, seletor: string, elementos: ElementoHtml[], indices: number[], visual = true, imagem?: (el: ElementoHtml) => string | undefined): Evidencia | undefined {
+  if (!indices.length) return undefined;
+  return {
+    escopo, seletor, visual, total: indices.length,
+    itens: indices.slice(0, maxEvidencias).map((indice) => {
+      const el = elementos[indice];
+      return { indice, texto: el.text.replace(/\s+/g, " ").trim().slice(0, 160), trecho: trechoHtml(el), imagem: imagem?.(el) };
+    }),
+  };
+}
+
+const todos = (lista: unknown[]) => lista.map((_, i) => i);
 type Grupo = { pontuacao: number; verificacoes: Verificacao[] };
 
 export type Diagnostico = {
@@ -40,8 +75,11 @@ export type Diagnostico = {
   acesso: Verificacao[];
 };
 
-function verificar(titulo: Criterio, passou: boolean, evidencia: string, acao: string): Resultado {
-  return { titulo, estado: passou ? "ok" : "ajuste", detalhe: evidencia || "Nenhum valor correspondente encontrado.", acao: passou ? undefined : acao };
+function verificar(titulo: Criterio, passou: boolean, detalhe: string, acao: string, onde?: Evidencia): Resultado {
+  return {
+    titulo, estado: passou ? "ok" : "ajuste", detalhe: detalhe || "Nenhum valor correspondente encontrado.",
+    acao: passou ? undefined : acao, evidencia: passou ? undefined : onde,
+  };
 }
 
 function comGuias(resultados: Resultado[]): Verificacao[] {
@@ -120,8 +158,11 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
     textoImagem: (metadado("og:image:alt") || metadado("twitter:image:alt")).slice(0, 200),
     favicon: resolverImagem(icone?.getAttribute("href")?.trim() ?? "") ?? new URL("/favicon.ico", url).href,
   };
-  const principal = corpo.querySelector("main, [role=main]") ?? corpo.querySelector("article");
+  const principalMain = corpo.querySelector("main, [role=main]");
+  const principal = principalMain ?? corpo.querySelector("article");
   const conteudo = principal ?? corpo;
+  // Seletor da mesma regiao no navegador, para as capturas.
+  const regiao = principalMain ? "main, [role=main]" : principal ? "article" : "body";
   const h1 = conteudo.querySelectorAll("h1");
   const idioma = pagina.querySelector("html")?.getAttribute("lang")?.trim().slice(0, 32) ?? "";
   const canonicos = head.querySelectorAll("link").filter((el) => el.getAttribute("rel")?.toLowerCase().split(/\s+/).includes("canonical"));
@@ -147,7 +188,8 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
     .some((d) => /(?:^|[\s,])(?:nosnippet|none|max-snippet:\s*0)(?:$|[\s,])/i.test(d));
   const acesso = analisarRobots(arquivoRobots, url);
   const imagens = corpo.querySelectorAll("img");
-  const semAlt = imagens.filter((img) => img.getAttribute("alt") === undefined).length;
+  const imagensSemAlt = corpo.querySelectorAll("img:not([alt])");
+  const semAlt = imagensSemAlt.length;
 
   const schema = inspecionarJsonLd(pagina.querySelectorAll('script[type="application/ld+json"]'));
   const autorVisivel = conteudo.querySelector('[rel~="author"], [itemprop="author"]');
@@ -158,7 +200,8 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
     metas.some((el) => /^article:(published|modified)_time$/i.test(el.getAttribute("property") ?? "") && el.getAttribute("content")));
   const titulos = conteudo.querySelectorAll("h1, h2, h3, h4, h5, h6");
   const niveis = titulos.map((el) => Number(el.tagName.slice(1)));
-  const saltos = niveis.filter((nivel, i) => i > 0 && nivel > niveis[i - 1] + 1).length;
+  const indicesSaltos = niveis.flatMap((nivel, i) => (i > 0 && nivel > niveis[i - 1] + 1 ? [i] : []));
+  const saltos = indicesSaltos.length;
   const tituloOuSecao = titulos.some((el) => el.text.trim());
   const linksInternos = new Set<string>();
   const subtitulos = conteudo.querySelectorAll("h2, h3").filter((el) => el.text.trim()).length;
@@ -193,11 +236,15 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
       verificar("HTTPS", url.protocol === "https:", `Protocolo da URL final: ${url.protocol.slice(0, -1).toUpperCase()}.`, "Sirva a página em HTTPS e redirecione o endereço HTTP."),
       verificar("Título da página", Boolean(titulo), titulo, "Inclua um título único e descritivo no elemento title."),
       verificar("Meta description", Boolean(descricao), descricao.slice(0, 240), "Escreva uma descrição específica para esta página."),
-      verificar("Título principal", h1.length === 1 && Boolean(h1[0].text.trim()), `${h1.length} elementos H1. ${h1[0]?.text.trim().slice(0, 180) ?? ""}`.trim(), "Use um H1 com texto que identifique o assunto."),
-      verificar("URL canônica", canonicos.length === 1 && Boolean(canonico), `${canonicos.length} declarações. ${canonico?.href.slice(0, 240) ?? ""}`.trim(), "Defina um único link canonical com a URL absoluta preferida."),
+      verificar("Título principal", h1.length === 1 && Boolean(h1[0].text.trim()), `${h1.length} elementos H1. ${h1[0]?.text.trim().slice(0, 180) ?? ""}`.trim(), "Use um H1 com texto que identifique o assunto.",
+        evidencia(regiao, "h1", h1, todos(h1))),
+      verificar("URL canônica", canonicos.length === 1 && Boolean(canonico), `${canonicos.length} declarações. ${canonico?.href.slice(0, 240) ?? ""}`.trim(), "Defina um único link canonical com a URL absoluta preferida.",
+        evidencia("head", 'link[rel~="canonical" i]', canonicos, todos(canonicos), false)),
       verificar("Diretivas de indexação", !bloqueiaIndexacao, bloqueiaIndexacao ? "Diretiva noindex ou none detectada para Googlebot ou Bingbot." : "Nenhuma diretiva noindex encontrada para Googlebot ou Bingbot.", "Foi encontrada uma diretiva de exclusão. Se a página deve aparecer na busca, revise as meta tags de robots e o cabeçalho X-Robots-Tag."),
       verificar("Idioma do documento", Boolean(idioma), idioma, "Declare o idioma principal no atributo lang do elemento html."),
-      verificar("Alternativas de imagem", semAlt === 0, `${semAlt} de ${imagens.length} imagens sem atributo alt.`, `${semAlt} de ${imagens.length} imagens sem alt. Descreva imagens informativas e use alt vazio em imagens decorativas.`),
+      verificar("Alternativas de imagem", semAlt === 0, `${semAlt} de ${imagens.length} imagens sem atributo alt.`, `${semAlt} de ${imagens.length} imagens sem alt. Descreva imagens informativas e use alt vazio em imagens decorativas.`,
+        evidencia("body", "img:not([alt])", imagensSemAlt, todos(imagensSemAlt), true,
+          (img) => resolverImagem((img.getAttribute("src") ?? "").trim()) ?? undefined)),
       verificar("Viewport para celulares", /(?:^|,)\s*width\s*=\s*device-width(?:\s*,|\s*$)/i.test(meta("viewport")), meta("viewport").slice(0, 180), "Defina o viewport com largura igual à do dispositivo."),
       { titulo: "Versões internacionais", estado: "revisao", detalhe: `${head.querySelectorAll('link[hreflang]').length} referências hreflang no HTML. Aplique esta revisão se houver versões equivalentes em outros idiomas ou regiões.` },
       { titulo: "Desempenho e Core Web Vitals", estado: "revisao", detalhe: "As notas de velocidade no celular e no computador aparecem no topo do relatório. Para LCP, INP e CLS em detalhe, abra o PageSpeed Insights." },
@@ -206,7 +253,8 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
     geo: grupo([
       verificar("Texto no HTML inicial", paragrafos > 0, `${paragrafos} blocos de texto substantivo detectados no HTML recebido.`, "Entregue a informação central como texto no HTML inicial."),
       verificar("Conteúdo principal identificável", Boolean(principal), principal ? `Região identificada em <${principal.tagName.toLowerCase()}>.` : "Nenhuma região main ou article foi encontrada.", "Delimite semanticamente o conteúdo central da página."),
-      verificar("Hierarquia dos títulos", tituloOuSecao && saltos === 0, `${subtitulos} subtítulos H2 ou H3 e ${saltos} saltos de nível detectados.`, "Use títulos descritivos e organize subtítulos em ordem hierárquica."),
+      verificar("Hierarquia dos títulos", tituloOuSecao && saltos === 0, `${subtitulos} subtítulos H2 ou H3 e ${saltos} saltos de nível detectados.`, "Use títulos descritivos e organize subtítulos em ordem hierárquica.",
+        evidencia(regiao, "h1, h2, h3, h4, h5, h6", titulos, indicesSaltos)),
       verificar("Links internos de contexto", linksInternos.size > 0, `${linksInternos.size} caminhos internos distintos no conteúdo analisado.`, "Onde fizer sentido, conecte a página a guias, serviços, casos ou tópicos relacionados por links HTML."),
       { titulo: "Dados estruturados", estado: schema.invalidos ? "ajuste" : schema.tipos.length ? "ok" : "revisao",
         detalhe: schema.invalidos ? `${schema.invalidos} blocos com erro de sintaxe JSON. Corrija o código e confira a correspondência com o conteúdo visível.` : schema.tipos.length ? `Tipos declarados: ${schema.tipos.join(", ")}. A auditoria verifica sintaxe e tipos detectados.` : "Se houver um tipo aplicável, descreva a entidade principal com marcação coerente com o conteúdo visível." },
