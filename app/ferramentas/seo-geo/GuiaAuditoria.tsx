@@ -48,7 +48,7 @@ export default function GuiaAuditoria() {
 
       <section aria-labelledby="auditoria-relatorio">
         <h2 id="auditoria-relatorio">O que você recebe no relatório</h2>
-        <p>O diagnóstico reúne acesso por buscadores e IA, SEO técnico, velocidade de carregamento no celular e no computador e preparo do conteúdo para respostas geradas por assistentes. Cada item mostra a evidência, explica por que ela importa e orienta a correção ou a validação. Abra os detalhes para entender o que fazer no código, no CMS ou na hospedagem.</p>
+        <p>O diagnóstico reúne acesso por buscadores e IA, SEO técnico, velocidade de carregamento no celular e no computador e preparo do conteúdo para respostas geradas por assistentes. Cada item mostra a evidência, explica por que ela importa e orienta a correção ou a validação. Quando o problema está em elementos da página, como títulos ou imagens, o relatório mostra uma captura com cada elemento destacado e o trecho do código correspondente. Abra os detalhes para entender o que fazer no código, no CMS ou na hospedagem.</p>
         <div className={styles.exemplo}>
           <h3>Exemplo de diagnóstico</h3>
           <dl>

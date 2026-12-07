@@ -177,3 +177,12 @@ export async function carregarImagem(href: string | null) {
     return null;
   }
 }
+
+// Confere se a URL aponta para um endereco publico, com as mesmas regras do carregamento do HTML.
+// Usada pelo navegador das capturas para recusar recursos em redes internas.
+export async function enderecoPublico(url: URL) {
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.port) {
+    throw new ErroAnalise("Use uma URL pública HTTP ou HTTPS, com a porta padrão e sem credenciais.", 400);
+  }
+  return resolverEndereco(url, AbortSignal.timeout(2500));
+}
