@@ -50,6 +50,7 @@ Contrastes medidos sobre #FFFFFF.
 - Não usar o travessão longo (caractere U+2014) em textos de interface, cópia gerada ou documentação.
 - Textos concisos, claros e objetivos, em linguagem simples e profissional, adequada ao contexto do projeto.
 - Copy direta e específica, em voz ativa, sem frases vagas, sem exclamações desnecessárias e sem linguagem de marketing genérica.
+- Todo texto segue `regras-texto-sem-cara-de-ia.md`: sem contraste do tipo "não é X, é Y", sem frases de efeito, sem gerúndio de análise superficial, sem palavras como potencializar, alavancar e robusto, e sem afirmação genérica que serviria para qualquer empresa.
 - Mensagens de erro explicam o que aconteceu e o que a pessoa pode fazer.
 - Nunca usar Lorem Ipsum em interface final. Usar dados sintéticos realistas quando não houver dados reais. Marcadores explícitos, como "[Nome do cliente]", são aceitos quando o dado real ainda não existe.
 - Não inventar regras de negócio, requisitos, APIs, permissões, exigências legais, modelos de dados ou integrações.

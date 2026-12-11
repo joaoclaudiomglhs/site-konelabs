@@ -58,8 +58,8 @@ export const ferramentaSerp = {
 
 export const hero = {
   titulo: "Criamos sites, sistemas SaaS e produtos digitais com IA integrada para sua empresa",
-  apoio: "Estratégia, design e desenvolvimento do planejamento ao lançamento, com foco em resultado para o seu negócio.",
-  destaquesApoio: ["Estratégia", "resultado"],
+  apoio: "Estratégia, design e desenvolvimento, do planejamento ao lançamento.",
+  destaquesApoio: ["Estratégia"],
   // Resumo para buscadores e assistentes de IA (meta description da home e dados estruturados).
   descricao:
     "A Konelabs cria sites, sistemas SaaS e produtos digitais com IA integrada para empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
@@ -110,7 +110,7 @@ export const servicos: Servico[] = [
         "Criação de sites institucionais, landing pages e lojas virtuais em Brasília, com design próprio e base de SEO. Atendemos todo o Brasil, EUA e Canadá.",
       sinonimos: ["Criação de sites", "Web design", "Desenvolvimento web", "Site institucional", "Landing page"],
       oQueE: [
-        "Quando o site não comunica bem ou não gera resultado, criamos uma experiência que ajuda o visitante a entender a empresa, confiar e avançar na decisão. Conectamos estrutura, conteúdo e tecnologia ao objetivo do negócio, do planejamento das páginas ao site publicado.",
+        "Quando o site não comunica bem ou não gera resultado, criamos um site que ajuda o visitante a entender a empresa, confiar nela e avançar na decisão. Cuidamos do planejamento das páginas, do conteúdo, do design e da publicação.",
         "Desenvolvemos em Framer ou em código, conforme o que o projeto pede. Também implementamos sites a partir de um design pronto, com fidelidade ao layout, boa performance e consistência em diferentes telas.",
       ],
       entregas: [
@@ -175,8 +175,8 @@ export const servicos: Servico[] = [
         "Software sob medida, sistemas SaaS, aplicativos e plataformas com UX, design e IA integrada. Konelabs, em Brasília, atende todo o Brasil, EUA e Canadá.",
       sinonimos: ["Desenvolvimento de software", "Desenvolvimento de SaaS", "Desenvolvimento de aplicativos", "Produto digital", "UX e UI design"],
       oQueE: [
-        "Quando falta clareza sobre o que construir ou por onde começar, estruturamos o produto, organizamos a arquitetura e definimos prioridades para evitar retrabalho e direcionar o investimento com mais segurança.",
-        "Quando o produto já existe mas não performa como poderia, evoluímos a experiência com foco em usabilidade, clareza e resultado, alinhando o que o usuário precisa com o que o negócio exige. Quando faz sentido para o produto, integramos recursos de inteligência artificial, sempre a partir de um problema real do usuário.",
+        "Quando falta clareza sobre o que construir ou por onde começar, estruturamos o produto, organizamos a arquitetura e definimos as prioridades de cada fase, para evitar retrabalho e investir primeiro no que o produto mais precisa.",
+        "Quando o produto já existe mas não performa como poderia, encontramos onde o usuário trava e evoluímos a interface em etapas, sem começar do zero. Quando faz sentido para o produto, integramos recursos de inteligência artificial, sempre a partir de um problema real do usuário.",
       ],
       entregas: [
         "Sistemas SaaS",
@@ -394,7 +394,7 @@ export const projetos: Projeto[] = [
     categoria: "Site em Framer",
     setor: "Health tech",
     descricao:
-      "Health tech focada em gestão de saúde, que leva inovação e eficiência para redes hospitalares privadas no Brasil.",
+      "Health tech de gestão de saúde para redes hospitalares privadas no Brasil.",
     url: "https://www.invisual.com.br/",
     capa: "/capas/invisual.png",
     entregas: ["Design do site", "Desenvolvimento em Framer"],
@@ -436,7 +436,7 @@ export const clientes: { nome: string; logo: string; url?: string }[] = [
 export const sobre = {
   titulo: "Sua visão, nosso design, seu resultado",
   texto:
-    "Criamos soluções para marcas que lideram o seu mercado, unindo design, tecnologia e inovação. Atuamos com transformação digital potencializada com IA, com foco em Brasília e clientes em todo o Brasil, nos EUA e no Canadá.",
+    "Criamos sites, sistemas SaaS e produtos digitais para marcas que lideram o seu mercado, como Grupo Santa, Aranet Play e Abramar. Integramos IA quando ela resolve um problema real do produto. Foco em Brasília, com clientes em todo o Brasil, nos EUA e no Canadá.",
   numeros: [
     // icone: nome do icone Lucide mostrado acima do numero (mapeado em components/Sections.tsx).
     { valor: "+8 anos", rotulo: "de história, desde 2018", icone: "calendar-clock" },
@@ -478,7 +478,7 @@ export const faq = {
     {
       // Confirmar com o Joca: promessa comercial.
       p: "O projeto fica comigo depois da entrega?",
-      r: "Fica. Após o pagamento, os arquivos finais são seus, junto com a documentação de design e de implementação que o seu time precisa para dar continuidade. Continuar com a Konelabs depois disso é uma opção, não um compromisso.",
+      r: "Fica. Após o pagamento, os arquivos finais são seus, junto com a documentação de design e de implementação que o seu time precisa para dar continuidade. Continuar com a Konelabs depois disso é opcional.",
     },
     {
       // Confirmar com o Joca: promessa comercial.
