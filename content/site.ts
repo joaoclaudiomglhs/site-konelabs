@@ -57,6 +57,8 @@ export const ferramentaSerp = {
 };
 
 export const hero = {
+  // Aviso da troca de marca, acima do titulo, com os logos das duas marcas.
+  aviso: "Em breve, a Konelabs será Mova Digital",
   titulo: "Criamos sites, sistemas SaaS e produtos digitais com IA integrada para sua empresa",
   apoio: "Estratégia, design e desenvolvimento do planejamento ao lançamento, com foco em resultado para o seu negócio.",
   destaquesApoio: ["Estratégia", "resultado"],

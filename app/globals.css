@@ -842,6 +842,59 @@ html.menu-aberto {
   margin-inline: auto;
 }
 
+/* Aviso da troca de marca: logos da Konelabs e da Mova Digital, separados do texto por uma linha */
+.hero-marca {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  margin: 0 0 28px;
+  padding: 8px 18px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--noise) 0 0 / var(--noise-size), color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--text-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.hero-marca-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 14px;
+  border-right: 1px solid var(--line);
+  color: var(--text-muted);
+}
+
+.hero-marca-logos img {
+  display: block;
+  width: auto;
+}
+
+.hero-marca-logos img:first-child {
+  height: 20px;
+}
+
+.hero-marca-logos img:last-child {
+  height: 28px;
+}
+
+@media (max-width: 480px) {
+  .hero-marca {
+    border-radius: var(--radius);
+    padding: 10px 16px;
+  }
+
+  .hero-marca-logos {
+    padding-right: 0;
+    border-right: 0;
+  }
+}
+
 .secao-ilustracao {
   padding-block: clamp(24px, 5vw, 56px);
 }
