@@ -69,7 +69,7 @@
 
 .grade {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   align-items: start;
   gap: 14px;
   margin-top: 20px;
@@ -373,7 +373,17 @@
 }
 
 .notas { margin-top: 16px; }
-.gradeNotas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Linha de cima: SEO, GEO e AEO. Linha de baixo: velocidade no celular e no computador. */
+.gradeNotas { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gradeNotas > * { grid-column: span 2; }
+.gradeNotas > :nth-child(n + 4) { grid-column: span 3; }
+
+@media (max-width: 650px) {
+  .gradeNotas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gradeNotas > *,
+  .gradeNotas > :nth-child(n + 4) { grid-column: span 1; }
+  .gradeNotas > :nth-child(3) { grid-column: span 2; }
+}
 
 .notaDestaque {
   display: grid;
@@ -488,4 +498,150 @@
   font: 400 13px/1.5 var(--font-mono);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+/* Documentacao oficial citada em cada orientacao */
+.fontesOficiais {
+  margin: 4px 0 12px;
+  padding-left: 20px;
+}
+
+.fontesOficiais a { text-decoration: underline; }
+
+/* Distribuicao dos itens de cada area: verificados, a ajustar e revisao manual */
+.distribuicao { margin: 12px 0; }
+.distribuicao p { margin: 6px 0 0; color: var(--text-muted); font-size: .84rem; }
+
+.barra {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.barra span { flex-basis: 0; min-width: 6px; }
+.barraOk { background: var(--success); }
+.barraAjuste { background: var(--warning); }
+.barraNeutra { background: var(--line-strong); }
+
+/* Teste real nas IAs */
+.consultaIas { margin-top: 20px; }
+.consultaIas > h3 { font-size: clamp(1.15rem, 2.4vw, 1.5rem); }
+
+.formIas {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px 14px;
+  margin-top: 16px;
+}
+
+.formIas label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.formIas textarea,
+.formIas input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--noise) var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  resize: vertical;
+}
+
+.formIas p { grid-column: 1 / -1; margin: 0; }
+.formIas button { justify-self: start; }
+
+.placarIas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 14px;
+}
+
+.placarIas p { margin: 0; }
+.placarIas strong { font-family: var(--font-mono); font-size: 1.3rem; }
+
+.gradeIas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartaoIa {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.cabecalhoIa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cabecalhoIa span { display: grid; }
+.cabecalhoIa small { color: var(--text-muted); font: .75rem var(--font-mono); overflow-wrap: anywhere; }
+.cabecalhoIa img[src$="/openai.svg"] { filter: brightness(0); }
+
+.situacaoIa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.situacaoIa svg { flex: 0 0 auto; }
+.rotuloFontes { font-size: .84rem; }
+
+.fontesIa {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+
+.fontesIa small { display: block; color: var(--text-muted); }
+.fontesIa a { text-decoration: underline; }
+.fonteDoSite { font-weight: 600; color: var(--success); }
+
+.respostaIa summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.respostaIa[open] .seta { transform: rotate(180deg); }
+
+.respostaIa p {
+  margin: 8px 0 0;
+  font-size: .9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .formIas { grid-template-columns: minmax(0, 1fr); }
 }

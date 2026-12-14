@@ -8,7 +8,7 @@ import styles from "./seo-geo.module.css";
 
 const { href: caminho, titulo, descricao } = ferramentaSeoGeo;
 
-const descricaoSeo = "Analise uma página gratuitamente. Confira rastreamento, indexação, velocidade de carregamento e preparo para buscas com IA, com evidências e instruções para corrigir cada item.";
+const descricaoSeo = "Analise uma página gratuitamente. Confira rastreamento, indexação, velocidade, preparo para buscas com IA e respostas diretas (AEO), e teste se ChatGPT, Gemini, Perplexity e Claude citam o site.";
 
 export const metadata = metadadosPagina({ titulo, descricao: descricaoSeo, caminho });
 
@@ -16,6 +16,7 @@ const marcas = [
   { nome: "Google", icone: "google-color" },
   { nome: "ChatGPT", icone: "openai" },
   { nome: "Gemini", icone: "gemini-color" },
+  { nome: "Perplexity", icone: "perplexity-color" },
   { nome: "Claude", icone: "claude-color" },
 ];
 const enderecoIcones = "https://unpkg.com/@lobehub/icons-static-svg@latest/icons";
