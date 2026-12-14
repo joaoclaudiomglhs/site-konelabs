@@ -7,6 +7,9 @@ type ElementoHtml = {
   text: string;
   rawText: string;
   outerHTML: string;
+  nextElementSibling: ElementoHtml | null;
+  parentNode: ElementoHtml | null;
+  closest(selector: string): ElementoHtml | null;
   querySelector(selector: string): ElementoHtml | null;
   querySelectorAll(selector: string): ElementoHtml[];
   getAttribute(nome: string): string | undefined;
@@ -72,6 +75,7 @@ export type Diagnostico = {
   };
   seo: Grupo;
   geo: Grupo;
+  aeo: Grupo;
   acesso: Verificacao[];
 };
 
@@ -133,6 +137,28 @@ function httpUrl(valor: string, base?: URL) {
   } catch {
     return null;
   }
+}
+
+const palavras = (texto: string) => texto.trim().split(/\s+/).filter(Boolean).length;
+const semAcento = (texto: string) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const inicioPergunta = /^(o que|oque|como|por que|porque|para que|quando|onde|quem|qual|quais|quanto|quantos|quantas|vale a pena|e possivel|existe|posso|preciso|devo|what|how|why|when|where|who|which|can|does|do|is|are|should)\b/;
+const ehPergunta = (texto: string) => {
+  const limpo = texto.replace(/\s+/g, " ").trim();
+  return limpo.endsWith("?") || inicioPergunta.test(semAcento(limpo));
+};
+
+// Primeiro bloco de texto depois de um titulo, subindo ate tres niveis quando o titulo esta dentro de um wrapper.
+function textoSeguinte(titulo: ElementoHtml) {
+  let atual: ElementoHtml | null = titulo;
+  for (let nivel = 0; atual && nivel < 3; nivel++, atual = atual.parentNode) {
+    for (let irmao = atual.nextElementSibling; irmao; irmao = irmao.nextElementSibling) {
+      if (/^H[1-6]$/.test(irmao.tagName)) return "";
+      const bloco = /^(P|LI|DD)$/.test(irmao.tagName) ? irmao : irmao.querySelector("p, li, dd") ?? irmao;
+      const texto = bloco.text.replace(/\s+/g, " ").trim();
+      if (texto) return texto;
+    }
+  }
+  return "";
 }
 
 export function analisarPagina({ html, url, status, robots, cabecalhos }: { html: string; url: URL; status: number; robots: string; cabecalhos?: CabecalhosTecnologia }, arquivoRobots: ArquivoRobots): Diagnostico {
@@ -204,6 +230,21 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
   const saltos = indicesSaltos.length;
   const tituloOuSecao = titulos.some((el) => el.text.trim());
   const linksInternos = new Set<string>();
+  // AEO: perguntas, respostas diretas e blocos faceis de extrair.
+  const subtitulosAeo = conteudo.querySelectorAll("h2, h3, h4");
+  const indicesPerguntas = subtitulosAeo.flatMap((el, i) => (ehPergunta(el.text) ? [i] : []));
+  const indicesSemResposta = indicesPerguntas.filter((i) => {
+    const total = palavras(textoSeguinte(subtitulosAeo[i]));
+    return total < 8 || total > 90;
+  });
+  const blocosTexto = conteudo.querySelectorAll("p");
+  const primeiroParagrafo = blocosTexto.findIndex((el) => palavras(el.text) >= 8);
+  const palavrasResumo = primeiroParagrafo >= 0 ? palavras(blocosTexto[primeiroParagrafo].text) : 0;
+  const indicesLongos = blocosTexto.flatMap((el, i) => (palavras(el.text) > 150 ? [i] : []));
+  const listas = conteudo.querySelectorAll("ol, ul").filter((el) => !el.closest("nav") && el.querySelectorAll("li").length >= 3).length;
+  const tabelas = conteudo.querySelectorAll("table").length;
+  const faqMarcado = schema.tipos.some((tipo) => /(?:^|\/)(FAQPage|QAPage)$/i.test(tipo));
+  const restringeCopilot = diretivasPara("Bingbot").some((d) => /(?:^|[\s,])(?:noarchive|nocache)(?:$|[\s,])/i.test(d));
   const subtitulos = conteudo.querySelectorAll("h2, h3").filter((el) => el.text.trim()).length;
   const paragrafos = conteudo.querySelectorAll("p, li, dd").filter((el) => el.text.trim().split(/\s+/).length >= 8).length;
   const linksExternos = new Set(conteudo.querySelectorAll("a[href], blockquote[cite]").flatMap((el) => {
@@ -228,6 +269,8 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
       })),
       ...comGuias([
       verificar("Permissão para gerar trechos", !restringeTrechos, restringeTrechos ? "Foi detectada uma restrição total de trechos para Googlebot ou Bingbot." : "Nenhuma restrição total de trechos foi detectada para Googlebot ou Bingbot.", "Revise nosnippet, max-snippet:0 ou none nas diretivas aplicáveis à busca."),
+      verificar("Uso em respostas do Bing e do Copilot", !restringeCopilot, restringeCopilot ? "Diretiva noarchive ou nocache detectada para Bingbot." : "Nenhuma diretiva noarchive ou nocache foi detectada para Bingbot.", "Revise noarchive e nocache se quiser que a página seja usada em respostas do Copilot."),
+      { titulo: "Controle de IA generativa no Google", estado: "revisao", detalhe: "Esta configuração fica no Search Console e não aparece no HTML. Confirme que o site está incluído nos recursos de IA generativa da Pesquisa." },
       { titulo: "Sitemap no robots.txt", estado: acesso.sitemaps ? "ok" : arquivoRobots ? "revisao" : "inconclusivo",
         detalhe: acesso.sitemaps ? `${acesso.sitemaps} referências declaradas. Verifique se o sitemap inclui a URL canônica.` : "Se houver um sitemap, indique sua URL ou confirme o envio no painel do buscador." },
       ]),
@@ -266,9 +309,25 @@ export function analisarPagina({ html, url, status, robots, cabecalhos }: { html
         detalhe: `${linksExternos.size} domínios externos encontrados no conteúdo analisado. Confira se afirmações importantes se apoiam em fontes primárias, dados próprios ou evidências verificáveis.` },
       { titulo: "Respostas úteis para o público", estado: "revisao", detalhe: "Compare o texto com as perguntas e necessidades reais do público." },
       { titulo: "Originalidade e experiência", estado: "revisao", detalhe: "Revise contribuições próprias, exemplos e evidências práticas." },
-      { titulo: "Menções e citações em respostas de IA", estado: "revisao", detalhe: "Confirme a presença da URL diretamente nas plataformas de busca com IA." },
+      { titulo: "Menções e citações em respostas de IA", estado: "revisao", detalhe: "Use a consulta às IAs no fim do relatório para ver se ChatGPT, Gemini, Perplexity e Claude citam esta página." },
+    ]),
+    aeo: grupo([
+      verificar("Perguntas como subtítulos", indicesPerguntas.length > 0, `${indicesPerguntas.length} de ${subtitulosAeo.length} subtítulos H2 a H4 escritos como pergunta.`, "Reescreva as seções principais como perguntas reais do público, quando o tema permitir."),
+      indicesPerguntas.length
+        ? verificar("Resposta direta após cada pergunta", indicesSemResposta.length === 0, `${indicesPerguntas.length - indicesSemResposta.length} de ${indicesPerguntas.length} perguntas têm logo abaixo uma resposta de 8 a 90 palavras.`, "Coloque um parágrafo curto e completo logo abaixo de cada pergunta destacada.",
+          evidencia(regiao, "h2, h3, h4", subtitulosAeo, indicesSemResposta))
+        : { titulo: "Resposta direta após cada pergunta", estado: "inconclusivo", detalhe: "Nenhum subtítulo em forma de pergunta foi encontrado para avaliar as respostas." },
+      verificar("Resumo direto no início", palavrasResumo >= 15 && palavrasResumo <= 80, primeiroParagrafo < 0 ? "Nenhum parágrafo de texto foi encontrado no conteúdo principal." : `O primeiro parágrafo tem ${palavrasResumo} palavras.`, palavrasResumo > 80 ? "Encurte o primeiro parágrafo para até 80 palavras, com a resposta principal logo no começo." : "Abra a página com um parágrafo que resuma o assunto em 15 a 80 palavras.",
+        primeiroParagrafo >= 0 ? evidencia(regiao, "p", blocosTexto, [primeiroParagrafo]) : undefined),
+      verificar("Parágrafos fáceis de extrair", indicesLongos.length === 0, `${indicesLongos.length} de ${blocosTexto.length} parágrafos com mais de 150 palavras.`, "Divida os parágrafos longos em blocos com uma ideia cada.",
+        evidencia(regiao, "p", blocosTexto, indicesLongos)),
+      { titulo: "Listas e tabelas", estado: listas || tabelas ? "ok" : "revisao",
+        detalhe: listas || tabelas ? `Listas com 3 ou mais itens: ${listas}. Tabelas: ${tabelas}.` : "Nenhuma lista com 3 ou mais itens nem tabela foi encontrada. Avalie se há etapas ou comparações que ficariam mais claras nesse formato." },
+      { titulo: "Perguntas frequentes marcadas", estado: faqMarcado ? "ok" : "revisao",
+        detalhe: faqMarcado ? "Marcação FAQPage ou QAPage encontrada. Confira se ela corresponde ao texto visível." : indicesPerguntas.length >= 3 ? `A página tem ${indicesPerguntas.length} perguntas nos subtítulos, mas nenhuma marcação FAQPage. Avalie se elas formam uma seção de perguntas frequentes.` : "Nenhuma marcação FAQPage ou QAPage encontrada. Avalie se uma seção de perguntas frequentes ajudaria o público." },
+      { titulo: "Nomes e fatos consistentes", estado: "revisao", detalhe: "Compare nome da empresa, serviços, preços e dados com as outras páginas e perfis externos." },
     ]),
   };
-  const nota = calcularNota([...resultado.acesso, ...resultado.seo.verificacoes, ...resultado.geo.verificacoes]);
+  const nota = calcularNota([...resultado.acesso, ...resultado.seo.verificacoes, ...resultado.geo.verificacoes, ...resultado.aeo.verificacoes]);
   return { ...resultado, ...nota };
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Monitor, Search, Smartphone, Sparkles } from "lucide-react";
+import { MessageCircleQuestion, Monitor, Search, Smartphone, Sparkles } from "lucide-react";
 import type { Diagnostico } from "@/lib/diagnostico-seo";
 import styles from "./seo-geo.module.css";
 
@@ -23,7 +23,7 @@ function faixa(nota: number) {
 
 export default function NotasDiagnostico({ diagnostico }: { diagnostico: Diagnostico }) {
   const [velocidade, setVelocidade] = useState<Velocidade | null>(null);
-  const { url, notaGeral, seo, geo, totalAvaliados } = diagnostico;
+  const { url, notaGeral, seo, geo, aeo, totalAvaliados } = diagnostico;
   const geral = faixa(notaGeral);
   const paginaPsi = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(url)}`;
 
@@ -46,6 +46,7 @@ export default function NotasDiagnostico({ diagnostico }: { diagnostico: Diagnos
   const notas = [
     { titulo: "SEO técnico", Icone: Search, valor: seo.pontuacao, medindo: false, falha: null as Falha },
     { titulo: "Preparo para IA · GEO", Icone: Sparkles, valor: geo.pontuacao, medindo: false, falha: null as Falha },
+    { titulo: "Respostas diretas · AEO", Icone: MessageCircleQuestion, valor: aeo.pontuacao, medindo: false, falha: null as Falha },
     { titulo: "Velocidade no celular", Icone: Smartphone, valor: velocidade?.celular ?? null, medindo: !velocidade, falha: velocidade?.falhas?.celular ?? null },
     { titulo: "Velocidade no computador", Icone: Monitor, valor: velocidade?.computador ?? null, medindo: !velocidade, falha: velocidade?.falhas?.computador ?? null },
   ];

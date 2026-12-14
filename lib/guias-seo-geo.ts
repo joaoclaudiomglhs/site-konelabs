@@ -1,4 +1,16 @@
-type Guia = { motivo: string; passos: [string, string]; recurso?: { nome: string; href: string } };
+type Link = { nome: string; href: string };
+// fontes: documentacao oficial das plataformas que sustenta a orientacao.
+type Guia = { motivo: string; passos: [string, string]; recurso?: Link; fontes?: Link[] };
+
+const docs = {
+  googleIa: { nome: "Google: recursos de IA na Pesquisa", href: "https://developers.google.com/search/docs/appearance/ai-features" },
+  googleControle: { nome: "Google: controle de IA generativa no Search Console", href: "https://support.google.com/webmasters/answer/16908024?hl=pt-BR" },
+  openai: { nome: "OpenAI: crawlers e OAI-SearchBot", href: "https://developers.openai.com/api/docs/bots" },
+  perplexity: { nome: "Perplexity: PerplexityBot", href: "https://docs.perplexity.ai/docs/resources/perplexity-crawlers" },
+  anthropic: { nome: "Anthropic: ClaudeBot, Claude-User e Claude-SearchBot", href: "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" },
+  bing: { nome: "Bing: diretrizes para webmasters", href: "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" },
+  snippet: { nome: "Google: trechos em destaque", href: "https://developers.google.com/search/docs/appearance/featured-snippets" },
+} satisfies Record<string, Link>;
 
 export const guiaCrawler: Guia = {
   motivo: "O arquivo robots.txt declara se o agente pode rastrear a URL. A decisão pode variar por crawler e por caminho.",
@@ -6,6 +18,7 @@ export const guiaCrawler: Guia = {
     "Abra /robots.txt no domínio final. Encontre o grupo User-agent indicado e confira a regra Allow ou Disallow para o caminho auditado.",
     "Se quiser permitir a descoberta, ajuste a regra específica sem liberar áreas privadas. Confirme que o CDN ou firewall também permite o acesso e rode a análise novamente.",
   ],
+  fontes: [docs.openai, docs.perplexity, docs.anthropic, docs.googleIa],
 };
 
 export const guias = {
@@ -36,6 +49,7 @@ export const guias = {
   "Permissão para gerar trechos": {
     motivo: "Restrições de trechos influenciam o conteúdo que pode aparecer nos resultados de busca.",
     passos: ["Procure nosnippet e max-snippet:0 nas meta tags e no cabeçalho X-Robots-Tag.", "Se quiser liberar trechos, mude a diretiva na origem e confira os cabeçalhos da URL final."],
+    fontes: [docs.snippet, docs.bing],
   },
   "Sitemap no robots.txt": {
     motivo: "Um sitemap indica URLs que o site quer disponibilizar para descoberta.",
@@ -52,6 +66,7 @@ export const guias = {
   "Texto no HTML inicial": {
     motivo: "Texto entregue na resposta HTML pode ser extraído antes da execução de JavaScript.",
     passos: ["Abra o código-fonte da página e procure uma frase importante do conteúdo principal.", "Se o texto aparece apenas depois de scripts, entregue a informação na renderização do servidor ou na geração estática e valide novamente."],
+    fontes: [docs.googleIa],
   },
   "Conteúdo principal identificável": {
     motivo: "A marcação semântica ajuda a distinguir o conteúdo principal de menus, rodapé e barras laterais.",
@@ -66,9 +81,10 @@ export const guias = {
     passos: ["Adicione links HTML para páginas complementares onde eles ajudarem o leitor.", "Use texto de link descritivo e confira se cada destino resolve para a URL esperada."],
   },
   "Dados estruturados": {
-    motivo: "Dados estruturados descrevem entidades e atributos em formato legível por máquinas.",
+    motivo: "Dados estruturados descrevem entidades e atributos em formato legível por máquinas. O Google informa que eles não são exigidos para aparecer nos recursos de IA da Pesquisa, mas continuam valendo para resultados avançados.",
     passos: ["Escolha um tipo pertinente. Corrija o JSON-LD e confirme que seus atributos representam informações visíveis na página.", "Valide a sintaxe e as propriedades no Schema Markup Validator. Verifique a elegibilidade separadamente se pretender usar resultados avançados do Google."],
     recurso: { nome: "Schema Markup Validator", href: "https://validator.schema.org/" },
+    fontes: [docs.googleIa],
   },
   "Autoria e organização responsável": {
     motivo: "Identificar o responsável ajuda o leitor a avaliar a procedência das informações.",
@@ -110,8 +126,53 @@ export const guias = {
     passos: ["Compare a página com referências sobre o tema e identifique o que ela acrescenta.", "Inclua dados próprios, casos, demonstrações ou resultados com contexto suficiente para avaliação."],
   },
   "Menções e citações em respostas de IA": {
-    motivo: "A resposta de cada plataforma pode variar por pergunta, momento e contexto.",
+    motivo: "A resposta de cada plataforma pode variar por pergunta, momento e contexto. Use a consulta às IAs no fim do relatório para testar perguntas reais.",
     passos: ["Teste perguntas reais do público em mais de uma plataforma e registre data, pergunta e fontes citadas.", "Anote quais páginas e evidências cada resposta usou. Repita os mesmos testes após as mudanças."],
+    fontes: [docs.googleIa, docs.openai, docs.perplexity, docs.anthropic],
+  },
+  "Uso em respostas do Bing e do Copilot": {
+    motivo: "Segundo o Bing, NOARCHIVE impede o uso do conteúdo em respostas do Copilot, e NOCACHE limita o uso a URL, título e trecho.",
+    passos: ["Procure noarchive e nocache nas meta tags robots, nas meta tags bingbot e no cabeçalho X-Robots-Tag.", "Se quiser que a página seja usada nas respostas, retire a diretiva e confira a URL no Bing Webmaster Tools."],
+    fontes: [docs.bing],
+  },
+  "Controle de IA generativa no Google": {
+    motivo: "O Search Console tem um controle para incluir ou excluir o site dos recursos de IA generativa da Pesquisa, como AI Overviews e AI Mode. Google-Extended afeta apenas o treinamento de modelos.",
+    passos: ["No Search Console, abra a configuração de IA generativa da Pesquisa e confirme que o site está incluído.", "Acompanhe o relatório de desempenho em IA generativa para ver impressões e cliques vindos desses recursos."],
+    fontes: [docs.googleControle, docs.googleIa],
+  },
+  "Perguntas como subtítulos": {
+    motivo: "Mecanismos de resposta e assistentes de IA procuram trechos que respondam a uma pergunta específica. Subtítulos em forma de pergunta deixam claro onde está cada resposta.",
+    passos: ["Liste as perguntas reais do público sobre o tema da página, por exemplo vindas do atendimento ou do Search Console.", "Transforme as seções principais em subtítulos <h2> ou <h3> com essas perguntas, sem forçar quando o tema não for uma dúvida."],
+    fontes: [docs.snippet, docs.bing],
+  },
+  "Resposta direta após cada pergunta": {
+    motivo: "Uma resposta curta logo abaixo da pergunta facilita a extração do trecho exato. O Bing recomenda declarar os fatos de forma direta e colocar a informação essencial perto do início.",
+    passos: ["Logo abaixo de cada pergunta, escreva um parágrafo de 1 a 3 frases que responda de forma completa e autossuficiente.", "Depois da resposta curta, aprofunde com contexto, exemplos, listas ou tabelas."],
+    fontes: [docs.bing, docs.snippet],
+  },
+  "Resumo direto no início": {
+    motivo: "O primeiro parágrafo costuma ser o trecho mais usado para entender do que a página trata e para gerar respostas.",
+    passos: ["Abra a página com um parágrafo de até 80 palavras que diga o que é, para quem é e o principal resultado.", "Evite introduções genéricas. Use os mesmos nomes de produto, serviço e empresa usados no resto do site."],
+    fontes: [docs.bing],
+  },
+  "Parágrafos fáceis de extrair": {
+    motivo: "Blocos de texto muito longos misturam ideias e dificultam a citação de um trecho preciso.",
+    passos: ["Divida parágrafos com mais de 150 palavras em blocos com uma ideia cada.", "Use listas para etapas e itens, e tabelas para comparações."],
+  },
+  "Listas e tabelas": {
+    motivo: "Listas numeradas e tabelas organizam etapas, requisitos e comparações em um formato que buscadores e assistentes conseguem reproduzir.",
+    passos: ["Identifique etapas, critérios, preços ou comparações escritas em texto corrido.", "Reescreva esses trechos como <ol>, <ul> ou <table> com cabeçalhos, mantendo o texto visível no HTML."],
+    fontes: [docs.snippet],
+  },
+  "Perguntas frequentes marcadas": {
+    motivo: "Uma seção de perguntas frequentes reúne respostas objetivas. A marcação FAQPage descreve essas perguntas para máquinas, mas o Google mostra resultados avançados de FAQ apenas para alguns sites de governo e saúde.",
+    passos: ["Reúna as dúvidas frequentes em uma seção visível, com a pergunta como título e a resposta logo abaixo.", "Se fizer sentido, descreva a seção com JSON-LD FAQPage idêntico ao texto visível e valide a sintaxe."],
+    recurso: { nome: "Schema Markup Validator", href: "https://validator.schema.org/" },
+  },
+  "Nomes e fatos consistentes": {
+    motivo: "Assistentes de IA combinam informações de várias páginas. Nomes, preços e dados divergentes reduzem a confiança na resposta.",
+    passos: ["Confira se nome da empresa, serviços, endereço e números aparecem iguais na página, no rodapé, nos perfis externos e no JSON-LD.", "Mantenha um único tema principal por URL e atualize todas as páginas quando um dado mudar."],
+    fontes: [docs.bing],
   },
 } satisfies Record<string, Guia>;
 

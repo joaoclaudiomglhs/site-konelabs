@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ChevronDown, CircleAlert, CircleCheck, CircleHelp, Globe, LoaderCircle, Search } from "lucide-react";
 import type { Diagnostico, Evidencia } from "@/lib/diagnostico-seo";
 import CopyButton from "@/components/CopyButton";
+import ConsultaIas from "./ConsultaIas";
 import NotasDiagnostico from "./NotasDiagnostico";
 import styles from "./seo-geo.module.css";
 
@@ -77,12 +78,32 @@ function instrucoes(v: Verificacao, url: string) {
     ...(v.acao ? [v.acao] : []),
     ...v.guia.passos.map((passo, i) => `${i + 1}. ${passo}`),
     ...(v.guia.recurso ? ["", `Referência: ${v.guia.recurso.nome} (${v.guia.recurso.href})`] : []),
+    ...(v.guia.fontes?.length ? ["", "Documentação oficial:", ...v.guia.fontes.map((f) => `- ${f.nome}: ${f.href}`)] : []),
   ].join("\n");
 }
 
-function Resultados({ titulo, verificacoes, pontuacao, url, capturas }: {
+// Barra com a proporcao de itens verificados, a ajustar e de revisao manual, com legenda em texto.
+function Distribuicao({ verificacoes }: { verificacoes: Verificacao[] }) {
+  const partes = [
+    { rotulo: "verificados", total: verificacoes.filter((v) => v.estado === "ok").length, classe: styles.barraOk },
+    { rotulo: "a ajustar", total: verificacoes.filter((v) => v.estado === "ajuste").length, classe: styles.barraAjuste },
+    { rotulo: "revisão manual", total: verificacoes.filter((v) => v.estado === "revisao" || v.estado === "inconclusivo").length, classe: styles.barraNeutra },
+  ];
+  return (
+    <div className={styles.distribuicao}>
+      <div className={styles.barra} aria-hidden="true">
+        {partes.map(({ rotulo, total, classe }) => total > 0 && <span key={rotulo} className={classe} style={{ flexGrow: total }} />)}
+      </div>
+      <p>{partes.map(({ rotulo, total }) => `${total} ${rotulo}`).join(" · ")}</p>
+    </div>
+  );
+}
+
+function Resultados({ titulo, verificacoes, pontuacao, url, capturas, grupo }: {
   titulo: string;
   verificacoes: Verificacao[];
+  // Todas as verificacoes da area, inclusive as listadas nas prioridades, para a barra de distribuicao.
+  grupo?: Verificacao[];
   pontuacao?: number;
   url: string;
   capturas?: EstadoCapturas;
@@ -93,6 +114,7 @@ function Resultados({ titulo, verificacoes, pontuacao, url, capturas }: {
         <h3>{titulo}</h3>
         {pontuacao !== undefined && <span className={styles.nota}>{pontuacao}<small>/100</small></span>}
       </div>
+      {grupo && <Distribuicao verificacoes={grupo} />}
       {verificacoes.length > 1 && (
         <div className={styles.copiarTodos}>
           <CopyButton
@@ -130,6 +152,16 @@ function Resultados({ titulo, verificacoes, pontuacao, url, capturas }: {
                     {guia.passos.map((passo) => <li key={passo}>{passo}</li>)}
                   </ol>
                   {guia.recurso && <a href={guia.recurso.href} target="_blank" rel="noopener noreferrer">{guia.recurso.nome}</a>}
+                  {guia.fontes && (
+                    <>
+                      <strong>Documentação oficial</strong>
+                      <ul className={styles.fontesOficiais}>
+                        {guia.fontes.map((fonte) => (
+                          <li key={fonte.href}><a href={fonte.href} target="_blank" rel="noopener noreferrer">{fonte.nome}</a></li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                   <div className={styles.copiarItem}>
                     <CopyButton texto={instrucoes(verificacao, url)} rotulo="Copiar instruções" rotuloCopiado="Instruções copiadas" />
                   </div>
@@ -219,7 +251,7 @@ export default function Analisador() {
   // Depois do diagnostico, pede as capturas dos itens a corrigir que apontam elementos visiveis.
   useEffect(() => {
     if (!diagnostico) return;
-    const alvos = [...diagnostico.seo.verificacoes, ...diagnostico.geo.verificacoes]
+    const alvos = [...diagnostico.seo.verificacoes, ...diagnostico.geo.verificacoes, ...diagnostico.aeo.verificacoes]
       .filter((v) => v.estado === "ajuste" && v.evidencia?.visual)
       .slice(0, 4)
       .map((v) => ({
@@ -279,6 +311,7 @@ export default function Analisador() {
     ...diagnostico.acesso,
     ...diagnostico.seo.verificacoes,
     ...diagnostico.geo.verificacoes,
+    ...diagnostico.aeo.verificacoes,
   ].filter(({ estado }) => estado === "ajuste") : [];
   const demais = (itens: Diagnostico["acesso"]) => itens.filter(({ estado }) => estado !== "ajuste");
 
@@ -293,7 +326,7 @@ export default function Analisador() {
             {carregando ? "Analisando" : "Analisar página"}
           </button>
         </div>
-        <p id="escopo-auditoria">A auditoria consulta o HTML inicial e o robots.txt da URL final. As notas resumem os testes automáticos de SEO e GEO. Visibilidade e citações em respostas de IA exigem verificação direta nas plataformas.</p>
+        <p id="escopo-auditoria">A auditoria consulta o HTML inicial e o robots.txt da URL final. As notas resumem os testes automáticos de SEO, GEO e AEO. Depois da análise, você pode consultar ChatGPT, Gemini, Perplexity e Claude para ver se eles citam o site.</p>
       </form>
       <div role="status" className={styles.status}>
         {carregando ? "Consultando a página…" : diagnostico ? "Análise concluída." : ""}
@@ -314,9 +347,11 @@ export default function Analisador() {
             <Resultados titulo="Acesso por buscadores e IA" verificacoes={demais(diagnostico.acesso)} url={diagnostico.url} capturas={capturas} />
           </div>
           <div className={styles.grade}>
-            <Resultados titulo="SEO técnico" pontuacao={diagnostico.seo.pontuacao} verificacoes={demais(diagnostico.seo.verificacoes)} url={diagnostico.url} capturas={capturas} />
-            <Resultados titulo="GEO e qualidade do conteúdo" pontuacao={diagnostico.geo.pontuacao} verificacoes={demais(diagnostico.geo.verificacoes)} url={diagnostico.url} capturas={capturas} />
+            <Resultados titulo="SEO técnico" pontuacao={diagnostico.seo.pontuacao} grupo={diagnostico.seo.verificacoes} verificacoes={demais(diagnostico.seo.verificacoes)} url={diagnostico.url} capturas={capturas} />
+            <Resultados titulo="GEO e qualidade do conteúdo" pontuacao={diagnostico.geo.pontuacao} grupo={diagnostico.geo.verificacoes} verificacoes={demais(diagnostico.geo.verificacoes)} url={diagnostico.url} capturas={capturas} />
+            <Resultados titulo="AEO e respostas diretas" pontuacao={diagnostico.aeo.pontuacao} grupo={diagnostico.aeo.verificacoes} verificacoes={demais(diagnostico.aeo.verificacoes)} url={diagnostico.url} capturas={capturas} />
           </div>
+          <ConsultaIas url={diagnostico.url} marca={diagnostico.previa.nome} />
           <TecnologiasDetectadas tecnologias={diagnostico.tecnologias} />
         </section>
       )}

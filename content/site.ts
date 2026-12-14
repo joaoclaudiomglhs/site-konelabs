@@ -47,7 +47,7 @@ export const navRodape = [
 export const ferramentaSeoGeo = {
   href: "/ferramentas/seo-geo",
   titulo: "Análise de SEO e GEO gratuita para seu site",
-  descricao: "Analise o SEO, a velocidade de carregamento e o preparo de uma página para mecanismos de busca com IA.",
+  descricao: "Analise o SEO, o GEO, o AEO e a velocidade de uma página, e teste se ChatGPT, Gemini, Perplexity e Claude citam o seu site.",
 };
 
 export const ferramentaSerp = {
