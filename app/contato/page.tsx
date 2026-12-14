@@ -6,14 +6,14 @@ import { Contato, Faq } from "@/components/Sections";
 import { areaAtendida, chamadaContato, contato } from "@/content/site";
 import { metadadosPagina, siteNome, siteUrl } from "@/lib/site";
 
-const descricao = "Solicite uma proposta da Konelabs para desenvolvimento de sites, software sob medida ou consultoria SEO e GEO.";
+const descricao = "Solicite uma proposta da Mova Digital para desenvolvimento de sites, software sob medida ou consultoria SEO e GEO.";
 
 export const metadata: Metadata = metadadosPagina({ titulo: "Contato", descricao, caminho: "/contato" });
 
 const dados = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  name: "Contato da Konelabs",
+  name: "Contato da Mova Digital",
   url: `${siteUrl}/contato`,
   description: descricao,
   mainEntity: {

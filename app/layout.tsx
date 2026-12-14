@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitulo,
-    template: "%s | Konelabs",
+    template: "%s | Mova Digital",
   },
   description: hero.descricao,
   applicationName: siteNome,

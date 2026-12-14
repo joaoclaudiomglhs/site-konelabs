@@ -1,8 +1,8 @@
 // Cena 3D do hero, em three.js puro. Carregada sob demanda pelo componente HeroArt, so no navegador.
 //
-// O simbolo da Konelabs e uma superficie de revolucao gerada a partir do contorno exato do icone
-// (Logo Konelabs/Konelabs icon 200.svg): visto de frente, a silhueta e a mesma da logo.
-// Ao redor, os elementos do que a Konelabs faz orbitam em tres alturas, com linhas pontilhadas
+// O simbolo da Mova Digital e o logo (public/logo-mova-digital.svg) extrudado: as molduras e as letras MOVA
+// ganham espessura sobre os paineis brancos; visto de frente, e o mesmo desenho do logo.
+// Ao redor, os elementos do que a Mova Digital faz orbitam em tres alturas, com linhas pontilhadas
 // e pontos de luz que percorrem as orbitas.
 //
 // Boas praticas aplicadas: pixel ratio limitado a 2, loop pausado fora da tela e com a aba oculta,
@@ -23,35 +23,44 @@ const COR = {
   detalheCartao: 0xe6e6ea,
   g4: 0x6b6b6b,
   papel: 0xededed,
-  verde: 0x02ff55,
-  // Cores do icone da logo
-  corpo: 0x0fdf5c,
-  base: 0x00ff5f,
+  // Detalhes de destaque nos cards e pontos de luz
+  marca: 0xe2313f,
+  // Cores do logo: vermelho da marca na frente, tom mais escuro nas laterais da extrusao
+  logo: 0xbe202e,
+  logoLateral: 0x7e1520,
 };
 
-// ---------- Contorno do icone ----------
-// Metade direita do contorno, em unidades do SVG do icone (x a partir do eixo, y para baixo).
-function contornoDoIcone(): THREE.Vector2[] {
-  const pts: THREE.Vector2[] = [];
-  const bezier = (p0: number[], p1: number[], p2: number[], p3: number[], n: number, pular = true) => {
-    for (let i = pular ? 1 : 0; i <= n; i++) {
-      const t = i / n;
-      const u = 1 - t;
-      const x = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
-      const y = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
-      pts.push(new THREE.Vector2(x, y));
-    }
-  };
-  // Ponta arredondada: (100.067, 47.839) ate (103.174, 49.878)
-  pts.push(new THREE.Vector2(0, 47.839));
-  bezier([0, 47.839], [1.362, 47.839], [2.582, 48.666], [3.107, 49.878], 8);
-  // Lateral reta ate o inicio da base
-  pts.push(new THREE.Vector2(36.197, 126.348));
-  // Base arredondada: dois trechos de curva do contorno original
-  bezier([36.197, 126.348], [36.866, 127.887], [37.242, 129.565], [37.242, 131.287], 10);
-  bezier([37.242, 131.287], [37.242, 145.843], [14.597, 151.585], [0, 151.585], 28);
-  // Converte para y para cima, com a origem no centro da base arredondada (y 131.2 no icone).
-  return pts.map((p) => new THREE.Vector2(Math.max(p.x, 0.0001), 131.2 - p.y));
+// ---------- Formas do logo ----------
+// Mesmas coordenadas de public/logo-mova-digital.svg (viewBox 179 162 642 675, y para baixo).
+// Aqui a origem vai para o centro do logo e o y passa a apontar para cima.
+const LOGO = { cx: 500, cy: 499.5, altura: 675 };
+const ponto = (x: number, y: number) => new THREE.Vector2(x - LOGO.cx, LOGO.cy - y);
+
+function poligono(pts: number[][], Classe: typeof THREE.Shape | typeof THREE.Path = THREE.Shape) {
+  const forma = new Classe();
+  pts.forEach(([x, y], i) => (i === 0 ? forma.moveTo(ponto(x, y).x, ponto(x, y).y) : forma.lineTo(ponto(x, y).x, ponto(x, y).y)));
+  forma.closePath();
+  return forma;
+}
+
+function elipse(cx: number, cy: number, rx: number, ry: number, horario: boolean, Classe: typeof THREE.Shape | typeof THREE.Path = THREE.Shape) {
+  const forma = new Classe();
+  const c = ponto(cx, cy);
+  forma.absellipse(c.x, c.y, rx, ry, 0, Math.PI * 2, horario, 0);
+  return forma;
+}
+
+function formasDoLogo() {
+  // Duas molduras abertas no meio, desenhadas como uma unica forma com um furo.
+  const molduras = poligono([[179, 189], [500, 189], [500, 162], [821, 162], [821, 811], [500, 811], [500, 837], [179, 837]]) as THREE.Shape;
+  molduras.holes.push(poligono([[227, 237], [227, 789], [500, 789], [500, 763], [773, 763], [773, 211], [500, 211], [500, 237]], THREE.Path));
+  const m = poligono([[264, 288.5], [318.2, 288.5], [363.5, 360.8], [408.8, 288.5], [463, 288.5], [463, 475.5], [412, 475.5], [412, 369], [363.5, 441.8], [315.2, 369], [315.2, 475.5], [264, 475.5]]) as THREE.Shape;
+  const o = elipse(636.4, 356.75, 101.4, 97.75, false) as THREE.Shape;
+  o.holes.push(elipse(636.4, 356.7, 48.6, 51.1, true, THREE.Path));
+  const v = poligono([[263.5, 548.2], [321.5, 548.2], [364.2, 666.2], [406.8, 548.2], [463.8, 548.2], [387.5, 737], [339, 737]]) as THREE.Shape;
+  const a = poligono([[611.5, 522.5], [661.5, 522.5], [740.5, 711.5], [686.2, 711.5], [671.2, 677.8], [600, 677.8], [585.5, 711.5], [531.8, 711.5]]) as THREE.Shape;
+  a.holes.push(poligono([[635.5, 585.3], [656.2, 637.7], [614.8, 637.7]], THREE.Path));
+  return [molduras, m, o, v, a];
 }
 
 // ---------- Texturas desenhadas em canvas ----------
@@ -138,8 +147,8 @@ function faceIcone(icone: NoIcone[], fundo: number, traco: number) {
 
 const FACES = {
   pessoas: faceIcone(ICONES.pessoas, COR.papel, COR.g1),
-  robos: faceIcone(ICONES.robos, COR.faceCartao, COR.verde),
-  metricas: faceIcone(ICONES.metricas, COR.faceCartao, COR.verde),
+  robos: faceIcone(ICONES.robos, COR.faceCartao, COR.marca),
+  metricas: faceIcone(ICONES.metricas, COR.faceCartao, COR.marca),
   web: faceIcone(ICONES.web, COR.papel, COR.g1),
   janela: (c: CanvasRenderingContext2D, w: number, h: number) => {
     retangulo(c, 0, 0, w, h, 36, COR.faceCartao);
@@ -150,7 +159,7 @@ const FACES = {
     retangulo(c, 48, 172, w * 0.44, 34, 17, 0xa3a3a3);
     retangulo(c, 48, 236, w * 0.7, 16, 8, 0x4a4a4a);
     retangulo(c, 48, 266, w * 0.56, 16, 8, 0x4a4a4a);
-    retangulo(c, 48, 318, 170, 52, 26, COR.verde);
+    retangulo(c, 48, 318, 170, 52, 26, COR.marca);
     c.strokeStyle = hex(COR.g4);
     c.lineWidth = 4;
     c.beginPath();
@@ -162,7 +171,7 @@ const FACES = {
     c.lineCap = "round";
     c.lineJoin = "round";
     c.lineWidth = 16;
-    c.strokeStyle = "#029a36";
+    c.strokeStyle = "#be202e";
     c.beginPath();
     c.moveTo(110, 70); c.lineTo(66, 114); c.lineTo(110, 158);
     c.moveTo(200, 70); c.lineTo(244, 114); c.lineTo(200, 158);
@@ -171,7 +180,7 @@ const FACES = {
     c.beginPath(); c.moveTo(170, 60); c.lineTo(140, 168); c.stroke();
     retangulo(c, 66, 206, w * 0.58, 18, 9, COR.g4);
     retangulo(c, 66, 242, w * 0.36, 18, 9, 0xa3a3a3);
-    retangulo(c, 66 + w * 0.36 + 16, 236, 8, 30, 4, "#029a36");
+    retangulo(c, 66 + w * 0.36 + 16, 236, 8, 30, 4, "#be202e");
   },
   celular: (c: CanvasRenderingContext2D, w: number, h: number) => {
     retangulo(c, 0, 0, w, h, 44, COR.papel);
@@ -179,7 +188,7 @@ const FACES = {
     retangulo(c, 28, 70, w - 56, 150, 18, 0xc9c9c9);
     retangulo(c, 28, 246, w - 90, 18, 9, COR.g4);
     retangulo(c, 28, 280, w - 130, 18, 9, 0xa3a3a3);
-    retangulo(c, 28, h - 92, w - 56, 48, 24, COR.verde);
+    retangulo(c, 28, h - 92, w - 56, 48, 24, COR.marca);
   },
   grafico: (c: CanvasRenderingContext2D, w: number, h: number) => {
     retangulo(c, 0, 0, w, h, 36, COR.faceCartao);
@@ -188,7 +197,7 @@ const FACES = {
       const bw = 52;
       const x = 52 + i * (bw + 30);
       const bh = (h - 110) * a;
-      retangulo(c, x, h - 56 - bh, bw, bh, 10, i === alturas.length - 1 ? COR.verde : i === 2 ? 0xa3a3a3 : COR.g4);
+      retangulo(c, x, h - 56 - bh, bw, bh, 10, i === alturas.length - 1 ? COR.marca : i === 2 ? 0xa3a3a3 : COR.g4);
     });
     retangulo(c, 40, h - 46, w - 80, 4, 2, COR.detalheCartao);
   },
@@ -197,14 +206,14 @@ const FACES = {
     retangulo(c, 40, 40, 120, 120, 16, 0xc9c9c9);
     retangulo(c, 180, 40, 120, 120, 16, 0xc9c9c9);
     retangulo(c, 40, 190, w - 80, 22, 11, 0xa3a3a3);
-    c.fillStyle = hex(COR.verde);
+    c.fillStyle = hex(COR.marca);
     c.beginPath(); c.arc(w - 70, h - 70, 22, 0, Math.PI * 2); c.fill();
   },
   ia: (c: CanvasRenderingContext2D, w: number, h: number) => {
     retangulo(c, 0, 0, w, h, 40, COR.faceCartao);
     // Faisca de quatro pontas
     const cx = w / 2, cy = h / 2, R = w * 0.3, r = w * 0.08;
-    c.fillStyle = hex(COR.verde);
+    c.fillStyle = hex(COR.marca);
     c.beginPath();
     for (let i = 0; i < 8; i++) {
       const a = (i * Math.PI) / 4 - Math.PI / 2;
@@ -224,48 +233,6 @@ const gradienteRadial = (cor: string, opacidade: number) =>
     c.fillStyle = g;
     c.fillRect(0, 0, w, h);
   });
-
-// ---------- Material de cristal ----------
-// A logo usa quatro cores chapadas: corpo #0FDF5C (lado da luz) e #21AF56 (lado da sombra),
-// base #00FF5F (luz) e #0DD357 (sombra). Aqui cada faceta recebe uma dessas cores, sem gradiente:
-// se a faceta aponta para a esquerda da camera, fica com a cor clara; para a direita, com a escura.
-// Cada faceta ainda ganha um leve degrau de tom conforme o angulo, chapado na face inteira: assim as
-// arestas entre facetas ficam visiveis, sem virar luz suave.
-const FACETAS = 12;
-const CRISTAL = {
-  corpo: { luz: 0x0fdf5c, sombra: 0x21af56 },
-  base: { luz: 0x00ff5f, sombra: 0x0dd357 },
-};
-
-function materialCristal(cores: { luz: number; sombra: number }) {
-  const luz = new THREE.Color(cores.luz);
-  const sombra = new THREE.Color(cores.sombra);
-  return new THREE.ShaderMaterial({
-    uniforms: { luz: { value: luz }, sombra: { value: sombra } },
-    vertexShader: /* glsl */ `
-      varying vec3 vPos;
-      void main() {
-        vec4 p = modelViewMatrix * vec4(position, 1.0);
-        vPos = p.xyz;
-        gl_Position = projectionMatrix * p;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform vec3 luz;
-      uniform vec3 sombra;
-      varying vec3 vPos;
-      void main() {
-        // Normal da faceta, constante em cada face (sombreamento chapado).
-        vec3 n = normalize(cross(dFdx(vPos), dFdy(vPos)));
-        vec3 cor = n.x < 0.0 ? luz : sombra;
-        // Degrau de tom por faceta: mais claro de frente para a camera, mais escuro perto do contorno.
-        cor *= 0.8 + 0.2 * abs(n.z);
-        gl_FragColor = vec4(cor, 1.0);
-        #include <colorspace_fragment>
-      }
-    `,
-  });
-}
 
 // ---------- Cena ----------
 export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena {
@@ -292,7 +259,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   const principal = new THREE.DirectionalLight(0xffffff, 2.8);
   principal.position.set(-5, 6, 6);
   cena.add(principal);
-  const preenchimento = new THREE.DirectionalLight(0xbfffd6, 0.35);
+  const preenchimento = new THREE.DirectionalLight(0xffd6da, 0.35);
   preenchimento.position.set(6, -1, 4);
   cena.add(preenchimento);
   const contraluz = new THREE.DirectionalLight(0xffffff, 1.4);
@@ -303,34 +270,46 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   cena.add(raiz);
 
   // ---------- Simbolo ----------
-  const contorno = contornoDoIcone();
-  const escala = 3.6 / 104; // o icone tem 104 unidades de altura; aqui o simbolo mede 3.6
+  // Paineis brancos atras e molduras e letras extrudadas na frente, em cores chapadas da marca.
+  const escala = 3.3 / LOGO.altura; // aqui o logo mede 3.3 de altura
   const simbolo = new THREE.Group();
-  // Corpo e base sao duas pecas do mesmo contorno, com as duas cores principais do icone.
-  const corte = contorno.findIndex((p) => p.y <= 131.2 - 126.348 + 0.001);
-  // A LatheGeometry espera o perfil de baixo para cima; na ordem inversa as normais apontam para dentro.
-  // Poucas faces ao redor: cada face e um plano chapado, como as facetas de um cristal.
-  const corpoGeo = new THREE.LatheGeometry(contorno.slice(0, corte + 1).reverse(), FACETAS);
-  const baseGeo = new THREE.LatheGeometry(contorno.slice(corte).reverse(), FACETAS);
-  const matCorpo = materialCristal(CRISTAL.corpo);
-  const matBase = materialCristal(CRISTAL.base);
-  const corpo = new THREE.Mesh(corpoGeo, matCorpo);
-  const base = new THREE.Mesh(baseGeo, matBase);
-  simbolo.add(corpo, base);
+  const espessura = 46;
+  const logoGeo = new THREE.ExtrudeGeometry(formasDoLogo(), { depth: espessura, bevelEnabled: false, curveSegments: 48 });
+  // Grupo 0 da ExtrudeGeometry: frente e verso; grupo 1: laterais.
+  const matLogoFrente = new THREE.MeshBasicMaterial({ color: COR.logo, fog: false });
+  const matLogoLateral = new THREE.MeshBasicMaterial({ color: COR.logoLateral, fog: false });
+  const logo = new THREE.Mesh(logoGeo, [matLogoFrente, matLogoLateral]);
+  // Painel da esquerda branco; o da direita com a sombra da dobra junto da emenda, como no logo.
+  const texDobra = textura(256, 4, (c, w, h) => {
+    const g = c.createLinearGradient(0, 0, w, 0);
+    [[0, "#d9d9d9"], [0.13, "#e8e8e8"], [0.24, "#f3f3f3"], [0.36, "#fbfbfb"], [0.5, "#ffffff"]].forEach(([o, cor]) => g.addColorStop(o as number, cor as string));
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+  });
+  const painelGeo = new THREE.PlaneGeometry(273, 552);
+  const matPainelEsq = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
+  const matPainelDir = new THREE.MeshBasicMaterial({ map: texDobra, fog: false });
+  const painelEsq = new THREE.Mesh(painelGeo, matPainelEsq);
+  painelEsq.position.set(ponto(363.5, 0).x, ponto(0, 513).y, 0.5);
+  const painelDir = new THREE.Mesh(painelGeo, matPainelDir);
+  painelDir.position.set(ponto(636.5, 0).x, ponto(0, 487).y, 0.5);
+  simbolo.add(painelEsq, painelDir, logo);
   simbolo.scale.setScalar(escala);
-  simbolo.position.y = -0.55;
+  simbolo.position.y = 0.35;
+  // Leve giro para mostrar a espessura das letras.
+  simbolo.rotation.set(0.05, -0.32, 0);
   // O simbolo fica parado, fora da raiz: nao gira, nao flutua e nao inclina com o ponteiro.
   // So os elementos em volta se movem.
   cena.add(simbolo);
 
-  // Brilho verde atras do simbolo e sombra de contato abaixo dele
-  const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: gradienteRadial("rgba(2,255,85,A)", 0.22), depthWrite: false, transparent: true }));
+  // Brilho vermelho atras do simbolo e sombra de contato abaixo dele
+  const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: gradienteRadial("rgba(226,49,63,A)", 0.16), depthWrite: false, transparent: true }));
   brilho.scale.set(7.5, 7.5, 1);
   brilho.position.set(0, 0.2, -2.5);
   raiz.add(brilho);
   const sombra = new THREE.Mesh(
     new THREE.PlaneGeometry(4, 4),
-    new THREE.MeshBasicMaterial({ map: gradienteRadial("rgba(24,44,29,A)", 0.23), transparent: true, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ map: gradienteRadial("rgba(44,24,26,A)", 0.23), transparent: true, depthWrite: false }),
   );
   sombra.rotation.x = -Math.PI / 2;
   sombra.position.y = -1.55;
@@ -351,13 +330,13 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
     return { ...o, grupo };
   });
 
-  const descartaveis: { dispose: () => void }[] = [corpoGeo, baseGeo, matCorpo, matBase, ambiente, pmrem];
+  const descartaveis: { dispose: () => void }[] = [logoGeo, matLogoFrente, matLogoLateral, texDobra, painelGeo, matPainelEsq, matPainelDir, ambiente, pmrem];
 
   // Linhas pontilhadas das orbitas: o anel gira devagar, entao os tracos parecem correr pela linha.
   const aneis = orbitas.map((o, i) => {
     const pts = new THREE.EllipseCurve(0, 0, o.raio, o.raio, 0, Math.PI * 2).getPoints(220).map((p) => new THREE.Vector3(p.x, 0, p.y));
     const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    // Linhas cinza #6B6B6B (guidelines, secao 15.1), opacas para nao tingirem de verde sobre o simbolo.
+    // Linhas cinza #6B6B6B (guidelines, secao 15.1), opacas para nao tingirem de vermelho sobre o simbolo.
     const mat = new THREE.LineDashedMaterial({ color: COR.g4, dashSize: 0.07, gapSize: 0.09, transparent: true, opacity: 1 });
     const linha = new THREE.Line(geo, mat);
     linha.computeLineDistances();
@@ -367,11 +346,11 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   });
 
   // Pontos de luz que percorrem as orbitas
-  const texPonto = gradienteRadial("rgba(2,255,85,A)", 1);
+  const texPonto = gradienteRadial("rgba(226,49,63,A)", 1);
   descartaveis.push(texPonto);
   const pontos = orbitas.flatMap((o, i) =>
     [0, Math.PI].slice(0, i === 1 ? 2 : 1).map((fase) => {
-      const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 16), new THREE.MeshBasicMaterial({ color: COR.verde }));
+      const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 16), new THREE.MeshBasicMaterial({ color: COR.marca }));
       const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: texPonto, transparent: true, depthWrite: false, opacity: 0.55 }));
       halo.scale.set(0.42, 0.42, 1);
       nucleo.add(halo);

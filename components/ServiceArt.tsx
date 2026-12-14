@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 import type { Servico } from "@/content/site";
 
 // Ilustracoes isometricas (3D) dos servicos, desenhadas em SVG puro, sem dependencia.
-// Paleta fechada do sistema (cinzas da marca) e verde #02FF55 so em um ou dois detalhes por cena.
+// Paleta fechada do sistema (cinzas da marca) e vermelho #E2313F so em um ou dois detalhes por cena.
 // Movimento so com transform e opacity (classes .art-*), desligado com prefers-reduced-motion.
 
 const K = 0.866;
@@ -21,7 +21,7 @@ export const TONS = {
   medio: { top: "#3a3a3a", left: "#2b2b2b", right: "#212121" },
   claro: { top: "#6b6b6b", left: "#4a4a4a", right: "#3a3a3a" },
   papel: { top: "#ededed", left: "#c9c9c9", right: "#a3a3a3" },
-  verde: { top: "#02ff55", left: "#02c444", right: "#029a36" },
+  marca: { top: "#e2313f", left: "#be202e", right: "#8e1822" },
 } satisfies Record<string, Tom>;
 
 // Caixa com as tres faces visiveis: topo, face frontal esquerda (y maximo) e face frontal direita (x maximo).
@@ -68,7 +68,7 @@ function Web() {
         <rect x={11} y={30} width={26} height={3} rx={1.5} fill="#6b6b6b" />
         <rect x={11} y={24} width={34} height={2} rx={1} fill="#4a4a4a" />
         <rect x={11} y={20} width={30} height={2} rx={1} fill="#4a4a4a" />
-        <rect className="art-pulse" x={11} y={11} width={14} height={5} rx={2.5} fill="#02ff55" />
+        <rect className="art-pulse" x={11} y={11} width={14} height={5} rx={2.5} fill="#e2313f" />
       </FaceEsquerda>
       <g className="art-bob art-delay-1">
         <Caixa x={44} y={44} z={10} w={14} d={3} h={26} tom={TONS.papel} />
@@ -82,7 +82,7 @@ function Web() {
   );
 }
 
-// Estrategia e estrutura de produto: blocos organizados em degraus e um marcador verde no ponto mais alto.
+// Estrategia e estrutura de produto: blocos organizados em degraus e um marcador vermelho no ponto mais alto.
 function Estrategia() {
   return (
     <>
@@ -100,7 +100,7 @@ function Estrategia() {
       <g className="art-bob">
         <Caixa x={42} y={6} z={5} w={16} d={16} h={32} tom={TONS.papel} />
         <g className="art-pulse">
-          <Caixa x={48} y={12} z={37} w={4} d={4} h={10} tom={TONS.verde} />
+          <Caixa x={48} y={12} z={37} w={4} d={4} h={10} tom={TONS.marca} />
         </g>
       </g>
     </>
@@ -125,23 +125,23 @@ function Produtos() {
           <rect x={33} y={20} width={11} height={11} rx={1.5} fill="#c9c9c9" />
           <rect x={20} y={33} width={24} height={3} rx={1.5} fill="#a3a3a3" />
           <rect x={20} y={39} width={16} height={3} rx={1.5} fill="#a3a3a3" />
-          <circle className="art-pulse" cx={40} cy={40.5} r={2.6} fill="#02ff55" />
+          <circle className="art-pulse" cx={40} cy={40.5} r={2.6} fill="#e2313f" />
         </Topo>
       </g>
     </>
   );
 }
 
-// Desenvolvimento front-end: bloco de codigo com linhas que se ajustam e cursor verde piscando.
+// Desenvolvimento front-end: bloco de codigo com linhas que se ajustam e cursor vermelho piscando.
 function FrontEnd() {
   return (
     <>
       <Caixa x={0} y={0} z={0} w={64} d={64} h={5} tom={TONS.base} />
       <Caixa x={8} y={26} z={5} w={50} d={10} h={36} tom={TONS.medio} />
       <FaceEsquerda y0={36}>
-        <path d="M16 31 L12 27 L16 23" fill="none" stroke="#02ff55" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M16 31 L12 27 L16 23" fill="none" stroke="#e2313f" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
         <path d="M22 33 L19 21" fill="none" stroke="#6b6b6b" strokeWidth={1.8} strokeLinecap="round" />
-        <path d="M25 31 L29 27 L25 23" fill="none" stroke="#02ff55" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M25 31 L29 27 L25 23" fill="none" stroke="#e2313f" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
         <g className="art-slide">
           <rect x={33} y={30} width={18} height={2} rx={1} fill="#6b6b6b" />
         </g>
@@ -150,7 +150,7 @@ function FrontEnd() {
         </g>
         <rect x={12} y={15} width={30} height={2} rx={1} fill="#4a4a4a" />
         <rect x={12} y={10} width={20} height={2} rx={1} fill="#4a4a4a" />
-        <rect className="art-blink" x={34} y={9} width={1.6} height={5} fill="#02ff55" />
+        <rect className="art-blink" x={34} y={9} width={1.6} height={5} fill="#e2313f" />
       </FaceEsquerda>
       <g className="art-bob art-delay-1">
         <Caixa x={46} y={46} z={9} w={10} d={10} h={10} tom={TONS.papel} />
@@ -170,7 +170,7 @@ function Pessoa({ x, y, tom, cabeca }: { x: number; y: number; tom: Tom; cabeca:
   );
 }
 
-// Consultoria e evolucao de times: tres pessoas em volta de uma mesa, com uma ideia verde no centro.
+// Consultoria e evolucao de times: tres pessoas em volta de uma mesa, com uma ideia vermelha no centro.
 function Times() {
   return (
     <>
@@ -183,7 +183,7 @@ function Times() {
       </g>
       <Caixa x={22} y={24} z={5} w={20} d={20} h={9} tom={TONS.medio} />
       <g className="art-pulse">
-        <Caixa x={30} y={32} z={20} w={4} d={4} h={4} tom={TONS.verde} />
+        <Caixa x={30} y={32} z={20} w={4} d={4} h={4} tom={TONS.marca} />
       </g>
       <g className="art-bob art-delay-1">
         <Pessoa x={14} y={48} tom={TONS.papel} cabeca="#ededed" />

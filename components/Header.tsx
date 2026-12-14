@@ -257,9 +257,9 @@ export default function Header() {
           transition={transicao}
         />
 
-        <Link ref={logoRef} href="/" className="header-logo" aria-label="Konelabs, página inicial">
+        <Link ref={logoRef} href="/" className="header-logo" aria-label="Mova Digital, página inicial">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-konelabs-tema-claro.svg" alt="Konelabs" width={120} height={28} />
+          <img src="/logo-mova-digital.svg" alt="Mova Digital" width={40} height={42} />
         </Link>
 
         <nav ref={navRef} className="header-nav" aria-label="Principal">

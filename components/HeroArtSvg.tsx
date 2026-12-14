@@ -7,74 +7,38 @@ import { Caixa, FaceEsquerda, P, TONS, Topo } from "@/components/ServiceArt";
 const cartaoClaro = { top: "#f8f8fa", left: "#eeeef1", right: "#dedee2" };
 const cartaoSombreado = { top: "#efeff2", left: "#e4e4e8", right: "#d8d8dd" };
 
-// Ilustracao 3D do hero: o simbolo da Konelabs (o cone) em 3D, girando devagar,
-// com os elementos do que a Konelabs faz flutuando em orbita ao redor dele.
-// Linhas pontilhadas animadas marcam as orbitas, com pontos verdes que as percorrem, como na proposta comercial.
+// Versao em SVG da ilustracao (sem WebGL): o simbolo da Mova Digital no centro,
+// com os elementos do que a Mova Digital faz flutuando em orbita ao redor dele.
+// Linhas pontilhadas animadas marcam as orbitas, com pontos vermelhos que as percorrem, como na proposta comercial.
 // Interacao: a cena inclina levemente seguindo o ponteiro (paralaxe por profundidade).
 // Fora da tela a animacao pausa; com prefers-reduced-motion a cena fica parada e continua legivel.
 
-const VOLTA_CONE = 24; // segundos por volta do simbolo
 const VOLTA_ORBITA = 60; // segundos por volta dos elementos
 
-// Simbolo: mesma geometria do icone da marca (Logo Konelabs/Konelabs icon 200.svg), em 3D.
-// No icone: apice em y 47.8, laterais retas ate y 126.3 (raio 36.2) e base arredondada,
-// uma elipse de raio 37.2 por 20.4 centrada em y 131.2. Aqui tudo em escala 2.2, origem no centro da base.
-const ESCALA = 2.2;
-const APICE = (47.8 - 131.2) * ESCALA;
-const Y_ANEL = (126.35 - 131.2) * ESCALA;
-const R_ANEL = 36.2 * ESCALA;
-const BASE_RX = 37.2 * ESCALA;
-const BASE_RY = 20.4 * ESCALA;
-const INCLINACAO = 0.08; // camera quase no nivel, como no desenho da logo
-const FATIAS = 40;
-const FAIXAS = 8;
-
-// Cores exatas da logo: o corpo vai de #0FDF5C (lado iluminado) a #21AF56 (lado na sombra)
-// e a base vai de #00FF5F a #0DD357, como as duas metades do icone.
-const CORPO = { luz: [0x0f, 0xdf, 0x5c], sombra: [0x21, 0xaf, 0x56] };
-const BASE = { luz: [0x00, 0xff, 0x5f], sombra: [0x0d, 0xd3, 0x57] };
-const mistura = (c: { luz: number[]; sombra: number[] }, t: number) => {
-  const k = Math.min(1, Math.max(0, t));
-  const v = c.sombra.map((s, i) => Math.round(s + (c.luz[i] - s) * k));
-  return `rgb(${v[0]},${v[1]},${v[2]})`;
-};
-// Luz vindo da esquerda, como a divisao clara e escura do icone.
-const luzDe = (a: number) => 0.5 - 0.62 * Math.sin(a);
-
-function Cone({ giro }: { giro: number }) {
-  const faces: ReactNode[] = [];
-  const passo = (Math.PI * 2) / FATIAS;
-  const pAnel = (a: number) => `${(R_ANEL * Math.sin(a)).toFixed(2)},${(Y_ANEL + INCLINACAO * R_ANEL * Math.cos(a)).toFixed(2)}`;
-  // Ponto da base arredondada (elipsoide achatado) na latitude b e longitude a.
-  const pBase = (a: number, b: number) =>
-    `${(BASE_RX * Math.cos(b) * Math.sin(a)).toFixed(2)},${(-BASE_RY * Math.sin(b) + INCLINACAO * BASE_RX * Math.cos(b) * Math.cos(a)).toFixed(2)}`;
-
-  // Corpo do cone primeiro; a base arredondada fica por cima, como no icone.
-  for (let i = 0; i < FATIAS; i++) {
-    const a0 = giro + i * passo;
-    const a1 = a0 + passo;
-    const meio = a0 + passo / 2;
-    if (Math.cos(meio) < -0.05) continue;
-    const cor = mistura(CORPO, luzDe(meio));
-    faces.push(<polygon key={`c${i}`} points={`0,${APICE.toFixed(2)} ${pAnel(a0)} ${pAnel(a1)}`} fill={cor} stroke={cor} strokeWidth={0.7} />);
-  }
-  for (let i = 0; i < FATIAS; i++) {
-    const a0 = giro + i * passo;
-    const a1 = a0 + passo;
-    const meio = a0 + passo / 2;
-    if (Math.cos(meio) < -0.05) continue;
-    for (let k = 0; k < FAIXAS; k++) {
-      const b0 = Math.PI / 2 - (k * Math.PI) / FAIXAS;
-      const b1 = b0 - Math.PI / FAIXAS;
-      // A parte de baixo da base escurece um pouco, para dar volume sem sair da paleta da logo.
-      const t = luzDe(meio) - Math.max(0, -(b0 + b1) / 2) * 0.35;
-      const cor = mistura(BASE, t);
-      faces.push(
-        <polygon key={`b${i}-${k}`} points={`${pBase(a0, b0)} ${pBase(a1, b0)} ${pBase(a1, b1)} ${pBase(a0, b1)}`} fill={cor} stroke={cor} strokeWidth={0.7} />,
-      );
-    }
-  }
-  return <g>{faces}</g>;
+// Simbolo: o logo da Mova Digital (public/logo-mova-digital.svg), centrado na cena com 230 de altura.
+function Simbolo() {
+  return (
+    <g transform="translate(0 -70) scale(0.34) translate(-500 -499.5)">
+      <defs>
+        <linearGradient id="hero-dobra" x1="500" y1="0" x2="773" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#d9d9d9" />
+          <stop offset="0.13" stopColor="#e8e8e8" />
+          <stop offset="0.24" stopColor="#f3f3f3" />
+          <stop offset="0.36" stopColor="#fbfbfb" />
+          <stop offset="0.5" stopColor="#ffffff" />
+        </linearGradient>
+      </defs>
+      <path fill="#ffffff" d="M227 237H500V789H227Z" />
+      <path fill="url(#hero-dobra)" d="M500 211H773V763H500Z" />
+      <g fill="#be202e">
+        <path fillRule="evenodd" d="M179 189H500V162H821V811H500V837H179ZM227 237V789H500V763H773V211H500V237Z" />
+        <path d="M264 288.5H318.2L363.5 360.8L408.8 288.5H463V475.5H412V369L363.5 441.8L315.2 369V475.5H264Z" />
+        <path fillRule="evenodd" d="M636.4 259A101.4 97.75 0 1 1 636.4 454.5A101.4 97.75 0 1 1 636.4 259ZM636.4 305.6A48.6 51.1 0 1 0 636.4 407.8A48.6 51.1 0 1 0 636.4 305.6Z" />
+        <path d="M263.5 548.2H321.5L364.2 666.2L406.8 548.2H463.8L387.5 737H339Z" />
+        <path fillRule="evenodd" d="M611.5 522.5H661.5L740.5 711.5H686.2L671.2 677.8H600L585.5 711.5H531.8ZM635.5 585.3L614.8 637.7H656.2Z" />
+      </g>
+    </g>
+  );
 }
 
 // Elementos em orbita, desenhados em isometrico. "centro" e o ponto 3D que fica sobre a orbita.
@@ -93,7 +57,7 @@ const ELEMENTOS: Elemento[] = [
           <circle cx={8} cy={31} r={1.2} fill="#6b6b6b" />
           <rect x={5} y={20} width={28} height={3.4} rx={1.7} fill="#6b6b6b" />
           <rect x={5} y={14} width={34} height={2} rx={1} fill="#4a4a4a" />
-          <rect x={5} y={5} width={14} height={5} rx={2.5} fill="#02ff55" />
+          <rect x={5} y={5} width={14} height={5} rx={2.5} fill="#e2313f" />
         </FaceEsquerda>
       </>
     ),
@@ -124,7 +88,7 @@ const ELEMENTOS: Elemento[] = [
         <Caixa x={4} y={4} z={24} w={14} d={14} h={2.5} tom={TONS.papel} />
         <Topo z0={26.5}>
           <rect x={6} y={6} width={5} height={5} rx={1} fill="#c9c9c9" />
-          <circle cx={14} cy={14} r={1.6} fill="#02ff55" />
+          <circle cx={14} cy={14} r={1.6} fill="#e2313f" />
         </Topo>
       </>
     ),
@@ -150,7 +114,7 @@ const ELEMENTOS: Elemento[] = [
         <FaceEsquerda y0={3}>
           <rect x={2} y={18} width={10} height={2} rx={1} fill="#6b6b6b" />
           <rect x={2} y={8} width={10} height={7} rx={1.5} fill="#c9c9c9" />
-          <rect x={2} y={4} width={6} height={2} rx={1} fill="#02ff55" />
+          <rect x={2} y={4} width={6} height={2} rx={1} fill="#e2313f" />
         </FaceEsquerda>
       </>
     ),
@@ -201,7 +165,7 @@ function Orbitas({ frente, pontos }: { frente: boolean; pontos: { x: number; y: 
       {pontos
         .filter((p) => p.frente === frente)
         .map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r={2.6} fill="#02ff55" />
+          <circle key={i} cx={p.x} cy={p.y} r={2.6} fill="#e2313f" />
         ))}
     </g>
   );
@@ -231,7 +195,6 @@ export default function HeroArtSvg() {
     alvo.current = { x: 0, y: 0 };
   };
 
-  const giro = (t / VOLTA_CONE) * Math.PI * 2;
   const orbita = (t / VOLTA_ORBITA) * Math.PI * 2;
 
   // Posicao de cada elemento na orbita; os da frente ficam maiores e sobre o simbolo.
@@ -248,7 +211,7 @@ export default function HeroArtSvg() {
     return { el, profundidade, escala, x, y, cx, cy, opacidade: 0.55 + 0.45 * ((profundidade + 1) / 2) };
   });
 
-  // Pontos verdes percorrendo as orbitas, no sentido contrario aos elementos.
+  // Pontos vermelhos percorrendo as orbitas, no sentido contrario aos elementos.
   const pontos = [
     { o: ORBITAS[0], a: orbita * 3 + 1 },
     { o: ORBITAS[1], a: -orbita * 2.2 },
@@ -274,22 +237,22 @@ export default function HeroArtSvg() {
       <svg
         viewBox="-270 -250 540 400"
         role="img"
-        aria-label="Símbolo da Konelabs em 3D girando devagar, com janela de site, bloco de código, camadas de produto, gráfico, celular e chip de IA em órbita ao redor"
+        aria-label="Símbolo da Mova Digital, com janela de site, bloco de código, camadas de produto, gráfico, celular e chip de IA em órbita ao redor"
       >
         <defs>
           <radialGradient id="hero-brilho">
-            <stop offset="0%" stopColor="#02ff55" stopOpacity={0.14} />
-            <stop offset="100%" stopColor="#02ff55" stopOpacity={0} />
+            <stop offset="0%" stopColor="#e2313f" stopOpacity={0.14} />
+            <stop offset="100%" stopColor="#e2313f" stopOpacity={0} />
           </radialGradient>
         </defs>
         <ellipse cx={0} cy={-60} rx={170} ry={170} fill="url(#hero-brilho)" />
-        <ellipse cx={coneX} cy={64} rx={80} ry={10} fill="#557761" opacity={0.2} />
+        <ellipse cx={coneX} cy={64} rx={80} ry={10} fill="#6b5557" opacity={0.2} />
 
         <Orbitas frente={false} pontos={pontos} />
         {desenhar(false)}
 
         <g transform={`translate(${coneX.toFixed(2)} ${(coneY + Math.sin(t * 0.8) * 3).toFixed(2)})`}>
-          <Cone giro={giro} />
+          <Simbolo />
         </g>
 
         <Orbitas frente pontos={pontos} />

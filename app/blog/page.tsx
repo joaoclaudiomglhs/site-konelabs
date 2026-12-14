@@ -42,7 +42,7 @@ export default function BlogPage() {
           <div className="pending">
             <p className="pending-title">Nenhum artigo publicado ainda</p>
             <p>
-              Enquanto isso, conheça os <Link href="/servicos">serviços da Konelabs</Link>.
+              Enquanto isso, conheça os <Link href="/servicos">serviços da Mova Digital</Link>.
             </p>
           </div>
         ) : (

@@ -1,4 +1,4 @@
-/* Tokens do tema claro do site Konelabs */
+/* Tokens do tema claro do site Mova Digital */
 :root {
   /* Noise de baixa opacidade: obrigatorio em todo fundo (pagina, header, cards, controles) */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -13,11 +13,12 @@
   --text: #101011;
   --text-body: #2b2b2c;
   --text-muted: #606266;
-  --accent: #007a33;
+  /* Vermelho da marca Mova Digital (#BE202E): contraste de 6,1:1 sobre branco, serve a texto e botoes */
+  --accent: #be202e;
   --accent-ink: var(--accent);
-  --accent-light: #4dff82;
+  --accent-light: #ff5a66;
   --success: #007a33;
-  --accent-hover: #006b2d;
+  --accent-hover: #9e1a26;
   --on-accent: #ffffff;
   --warning: #8b480b;
   --danger: #c62828;
@@ -36,7 +37,7 @@
   --spring: linear(0, 0.033, 0.118, 0.236, 0.372, 0.513, 0.648, 0.77, 0.875, 0.961, 1.028, 1.075, 1.106, 1.122, 1.126, 1.122, 1.111, 1.095, 1.078, 1.06, 1.043, 1.028, 1.015, 1.004, 0.996, 0.99, 0.986, 0.985, 0.984, 0.985, 0.986, 0.988, 0.99, 0.993, 0.995, 0.997, 0.998, 1, 1.001, 1.001, 1);
   --spring-duration: 0.6s;
 
-  /* Blur do menu: parte da estetica Konelabs */
+  /* Blur do menu: parte da estetica Mova Digital */
   --header-bg: rgba(255, 255, 255, 0.72);
   /* Painel do menu mobile e sombra de elementos que flutuam (guidelines, secao 14) */
   --panel-bg: #ffffff;
@@ -95,7 +96,8 @@ body {
   left: 50%;
   z-index: -1;
   transform: translate(-50%, -50%);
-  opacity: 0.19;
+  /* O vermelho da marca tinge mais que o verde antigo: opacidade menor para o fundo continuar claro */
+  opacity: 0.12;
   pointer-events: none;
 }
 
@@ -103,7 +105,7 @@ body {
   bottom: 0;
   left: -20%;
   transform: translateY(46%);
-  opacity: 0.14;
+  opacity: 0.09;
 }
 
 @media print {
@@ -318,7 +320,7 @@ button {
   transform: translateY(-2px);
 }
 
-/* Botao principal: verde preenchido, so na acao mais importante da tela */
+/* Botao principal: vermelho preenchido, so na acao mais importante da tela */
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent-ink);
@@ -441,8 +443,10 @@ button {
 }
 
 .header-logo img {
+  display: block;
   width: auto;
-  height: 26px;
+  /* Simbolo quadrado da Mova Digital: mais alto que a antiga logo horizontal para as letras ficarem legiveis */
+  height: 40px;
 }
 
 /* Sem fundo nem sombra: no topo da pagina o menu fica direto sobre a pagina;
@@ -1309,7 +1313,7 @@ html.menu-aberto {
   color: var(--text-muted);
 }
 
-/* Hover do projeto: borda verde na moldura da capa, junto com o zoom da imagem */
+/* Hover do projeto: borda vermelha na moldura da capa, junto com o zoom da imagem */
 .work-cover {
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
@@ -2013,7 +2017,7 @@ html.menu-aberto {
 .senha-campo input:focus-visible {
   outline: none;
   border-color: var(--accent-ink);
-  box-shadow: 0 0 0 3px rgba(0, 122, 51, 0.2);
+  box-shadow: 0 0 0 3px rgba(190, 32, 46, 0.2);
 }
 
 .senha-campo input[aria-invalid="true"] {
@@ -2265,7 +2269,7 @@ html.menu-aberto {
   color: var(--text-muted);
 }
 
-/* Barra vertical a esquerda; o item em foco ganha a borda verde de 2px sobre ela. */
+/* Barra vertical a esquerda; o item em foco ganha a borda vermelha de 2px sobre ela. */
 .indice-lista {
   display: grid;
   border-left: 2px solid var(--line);
