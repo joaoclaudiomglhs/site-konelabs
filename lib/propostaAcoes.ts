@@ -26,7 +26,7 @@ export async function entrarNaProposta(
   const token = tokenAcesso(slug);
 
   if (!token) {
-    return { erro: "O acesso a esta proposta está indisponível no momento. Fale com a Konelabs pelo e-mail abaixo." };
+    return { erro: "O acesso a esta proposta está indisponível no momento. Fale com a Mova Digital pelo e-mail abaixo." };
   }
 
   if (!senha || !senhaConfere(slug, senha)) {

@@ -82,6 +82,18 @@ export function Hero() {
       <RevealGroup className="container">
         <div className="hero-text">
           <RevealItem>
+            <p className="hero-marca">
+              <span className="hero-marca-logos" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo-konelabs.svg" alt="" width={86} height={20} />
+                <ArrowRight size={16} strokeWidth={2} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo-mova-digital.svg" alt="" width={27} height={28} />
+              </span>
+              <span>{hero.aviso}</span>
+            </p>
+          </RevealItem>
+          <RevealItem>
             <h1 className="hero-title" id="hero-title">
               {hero.titulo}
             </h1>

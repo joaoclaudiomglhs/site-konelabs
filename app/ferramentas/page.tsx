@@ -7,7 +7,7 @@ import styles from "./ferramentas.module.css";
 
 const caminho = "/ferramentas";
 const titulo = "Ferramentas";
-const descricao = "Ferramentas da Konelabs para analisar e melhorar seu site.";
+const descricao = "Ferramentas da Mova Digital para analisar e melhorar seu site.";
 
 export const metadata = metadadosPagina({ titulo, descricao, caminho });
 

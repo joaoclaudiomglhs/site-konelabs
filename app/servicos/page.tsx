@@ -6,7 +6,7 @@ import { areaAtendida, servicos } from "@/content/site";
 import { metadadosPagina, siteUrl } from "@/lib/site";
 
 const descricao =
-  "Conheça os serviços da Konelabs para criar e evoluir sua presença digital: desenvolvimento de sites, software sob medida e consultoria SEO e GEO.";
+  "Conheça os serviços da Mova Digital para criar e evoluir sua presença digital: desenvolvimento de sites, software sob medida e consultoria SEO e GEO.";
 
 export const metadata: Metadata = metadadosPagina({ titulo: "Serviços", descricao, caminho: "/servicos" });
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = metadadosPagina({ titulo: "Serviços", descric
 const dados = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Serviços da Konelabs",
+  name: "Serviços da Mova Digital",
   itemListElement: servicos.map((s, i) => ({
     "@type": "ListItem",
     position: i + 1,

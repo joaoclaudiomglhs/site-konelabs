@@ -29,7 +29,7 @@ const perguntas = [
   },
   {
     pergunta: "Qual a diferença entre a auditoria e o PageSpeed Insights?",
-    resposta: "O PageSpeed Insights é voltado a desempenho e experiência de carregamento. O analisador da Konelabs já mede a velocidade de carregamento no celular e no computador com o PageSpeed Insights e mostra as notas junto com as verificações técnicas e de conteúdo. Para ver os Core Web Vitals em detalhe, abra o relatório completo no PageSpeed Insights.",
+    resposta: "O PageSpeed Insights é voltado a desempenho e experiência de carregamento. O analisador da Mova Digital já mede a velocidade de carregamento no celular e no computador com o PageSpeed Insights e mostra as notas junto com as verificações técnicas e de conteúdo. Para ver os Core Web Vitals em detalhe, abra o relatório completo no PageSpeed Insights.",
   },
   {
     pergunta: "A ferramenta avalia o design e a usabilidade do site?",
@@ -110,7 +110,7 @@ export default function GuiaAuditoria() {
 
       <section aria-labelledby="auditoria-contato">
         <h2 id="auditoria-contato">Quer ajuda para melhorar seu site?</h2>
-        <p>A Konelabs pode ajudar a priorizar os ajustes da auditoria e implementar melhorias de estrutura, conteúdo e experiência.</p>
+        <p>A Mova Digital pode ajudar a priorizar os ajustes da auditoria e implementar melhorias de estrutura, conteúdo e experiência.</p>
         <Link href="/contato" className="btn">Conversar sobre meu site <ArrowRight size={18} aria-hidden="true" /></Link>
       </section>
     </div>

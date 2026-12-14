@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="179 162 642 675" width="642" height="675" role="img" aria-label="Mova Digital">
+  <defs>
+    <linearGradient id="mova-dobra" x1="500" y1="0" x2="773" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9d9d9"/>
+      <stop offset="0.13" stop-color="#e8e8e8"/>
+      <stop offset="0.24" stop-color="#f3f3f3"/>
+      <stop offset="0.36" stop-color="#fbfbfb"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <path fill="#ffffff" d="M227 237H500V789H227Z"/>
+  <path fill="url(#mova-dobra)" d="M500 211H773V763H500Z"/>
+  <g fill="#be202e">
+    <path fill-rule="evenodd" d="M179 189H500V162H821V811H500V837H179ZM227 237V789H500V763H773V211H500V237Z"/>
+    <path d="M264 288.5H318.2L363.5 360.8L408.8 288.5H463V475.5H412V369L363.5 441.8L315.2 369V475.5H264Z"/>
+    <path fill-rule="evenodd" d="M636.4 259A101.4 97.75 0 1 1 636.4 454.5A101.4 97.75 0 1 1 636.4 259ZM636.4 305.6A48.6 51.1 0 1 0 636.4 407.8A48.6 51.1 0 1 0 636.4 305.6Z"/>
+    <path d="M263.5 548.2H321.5L364.2 666.2L406.8 548.2H463.8L387.5 737H339Z"/>
+    <path fill-rule="evenodd" d="M611.5 522.5H661.5L740.5 711.5H686.2L671.2 677.8H600L585.5 711.5H531.8ZM635.5 585.3L614.8 637.7H656.2Z"/>
+  </g>
+</svg>

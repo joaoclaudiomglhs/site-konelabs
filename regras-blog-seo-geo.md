@@ -1,6 +1,6 @@
-# Regras do blog Konelabs: SEO e GEO
+# Regras do blog Mova Digital: SEO e GEO
 
-Regras obrigatórias para planejar, escrever, revisar e publicar qualquer artigo do blog (`/blog`). O objetivo de cada post é ser encontrado no Google, ser citado por assistentes de IA (ChatGPT, Gemini, Claude, Perplexity, AI Overviews e Modo IA do Google) e levar o leitor a um dos serviços da Konelabs.
+Regras obrigatórias para planejar, escrever, revisar e publicar qualquer artigo do blog (`/blog`). O objetivo de cada post é ser encontrado no Google, ser citado por assistentes de IA (ChatGPT, Gemini, Claude, Perplexity, AI Overviews e Modo IA do Google) e levar o leitor a um dos serviços da Mova Digital.
 
 Este documento complementa `regras-ux-ui.md`. As regras de texto de lá valem aqui: sem emojis, sem travessão longo, voz ativa, frases curtas e nada de linguagem de marketing genérica.
 
@@ -27,13 +27,13 @@ Regras:
 
 ### 1.2 A localização: Brasília (DF)
 
-A Konelabs fica em Brasília e atende todo o Brasil, os EUA e o Canadá (`areaAtendida` em `content/site.ts`). O post reforça essa entidade sem parecer forçado:
+A Mova Digital fica em Brasília e atende todo o Brasil, os EUA e o Canadá (`areaAtendida` em `content/site.ts`). O post reforça essa entidade sem parecer forçado:
 
-- Citar Brasília no texto pelo menos uma vez, de preferência na seção final ligada ao serviço ("A Konelabs, em Brasília, ...").
+- Citar Brasília no texto pelo menos uma vez, de preferência na seção final ligada ao serviço ("A Mova Digital, em Brasília, ...").
 - Quando o tema tiver recorte local, usar a forma como as pessoas buscam: "em Brasília", "no DF", "Distrito Federal". Exemplo de título: "Quanto custa um site institucional em Brasília".
 - Usar exemplos e contextos locais só quando forem reais e verificáveis (setores fortes no DF, órgãos públicos, eventos). Nunca inventar clientes, casos ou números locais.
 - Não repetir "Brasília" em todo parágrafo nem criar posts quase iguais trocando só a cidade ou a região administrativa. O Google trata isso como conteúdo em escala para manipular ranking.
-- Mencionar a área atendida completa (todo o Brasil, EUA e Canadá) quando citar a Konelabs, para não limitar o alcance do post.
+- Mencionar a área atendida completa (todo o Brasil, EUA e Canadá) quando citar a Mova Digital, para não limitar o alcance do post.
 
 ## 2. Escolha do tema
 
@@ -50,7 +50,7 @@ A página `/blog/[slug]` já monta a estrutura. O conteúdo precisa preencher ca
 | Campo em `content/blog.ts` | Onde aparece | Regra |
 | --- | --- | --- |
 | `slug` | URL | Curto, em minúsculas, com hifens, sem acentos, sem data e sem palavras vazias. Contém o termo principal. Não muda depois de publicado. |
-| `tituloSeo` | Aba e resultado do Google | Até cerca de 60 caracteres (o site acrescenta "\| Konelabs"). Termo principal no começo. |
+| `tituloSeo` | Aba e resultado do Google | Até cerca de 60 caracteres (o site acrescenta "\| Mova Digital"). Termo principal no começo. |
 | `titulo` | H1 | Termo principal e a promessa do artigo. Pode ser mais longo que o `tituloSeo`. Um só H1 por página. |
 | `descricaoSeo` | Meta description, Open Graph e lista do blog | Entre 140 e 160 caracteres. Diz o que a pessoa vai aprender. Sem aspas e sem reticências. |
 | `resumo` | Primeiro parágrafo | Resposta direta à pergunta principal, de 40 a 60 palavras, que faz sentido sozinha. É o trecho com mais chance de ser citado por IA. |
@@ -89,9 +89,9 @@ GEO (Generative Engine Optimization) é a otimização para mecanismos de busca 
 - Frases autocontidas: evitar "como dito acima", "isso", "ele" no começo de parágrafo. Repetir o sujeito ("O Customer Effort Score mede...") para que o trecho faça sentido fora da página.
 - Definições claras: "X é Y que faz Z". Assistentes de IA usam muito esse formato.
 - Dados com fonte: todo número traz a origem no próprio texto ("Segundo a Gartner, ...") e na lista de fontes. Número sem fonte não entra.
-- Entidades consistentes: escrever sempre "Konelabs" (sem variações), os nomes dos serviços exatamente como em `content/site.ts` e "Brasília" com acento.
+- Entidades consistentes: escrever sempre "Mova Digital" (sem variações), os nomes dos serviços exatamente como em `content/site.ts` e "Brasília" com acento.
 - Comparações e tabelas: respostas do tipo "diferença entre" e "qual escolher" são muito buscadas em IA. Quando o tema permitir, incluir uma tabela comparativa.
-- Ponto de vista próprio: incluir o que a Konelabs observa na prática, sempre que for verdadeiro e confirmado pelo Joca. Experiência de primeira mão é o que diferencia o post de uma resposta genérica.
+- Ponto de vista próprio: incluir o que a Mova Digital observa na prática, sempre que for verdadeiro e confirmado pelo Joca. Experiência de primeira mão é o que diferencia o post de uma resposta genérica.
 - Atualização: conteúdo desatualizado deixa de ser citado. Ver seção 7.
 - O `llms.txt` do site já lista os posts automaticamente. Ele ajuda outros assistentes, mas o Google informa que não usa esse arquivo.
 
@@ -101,7 +101,7 @@ A página do post já gera, a partir de `content/blog.ts`:
 
 - Título, meta description e URL canônica.
 - Open Graph do tipo `article`, com data de publicação, data de atualização, autor e tags, e cartão do Twitter.
-- Dados estruturados `BlogPosting` (título, descrição, resumo, imagem, datas, autor, editora com a organização Konelabs, contagem de palavras, palavras-chave e o serviço relacionado em `about`), `FAQPage` e `BreadcrumbList`.
+- Dados estruturados `BlogPosting` (título, descrição, resumo, imagem, datas, autor, editora com a organização Mova Digital, contagem de palavras, palavras-chave e o serviço relacionado em `about`), `FAQPage` e `BreadcrumbList`.
 - Entrada no `sitemap.xml` com a data de atualização, no `llms.txt` e na página `/blog` (com dados estruturados `Blog`).
 - Tempo de leitura e datas visíveis.
 
@@ -114,7 +114,7 @@ O que conferir antes de publicar:
 
 ## 6. Confiança (E-E-A-T) e fatos
 
-- Não inventar fatos sobre a Konelabs: clientes, resultados, números, prazos, preços, prêmios ou parcerias. Só o que está em `content/site.ts` ou foi confirmado pelo Joca.
+- Não inventar fatos sobre a Mova Digital: clientes, resultados, números, prazos, preços, prêmios ou parcerias. Só o que está em `content/site.ts` ou foi confirmado pelo Joca.
 - Não inventar estatísticas, estudos ou citações de terceiros. Cada número precisa de fonte identificável. Na dúvida, tirar o número.
 - Corrigir erros do material de origem em vez de reproduzi-los (contas, escalas, nomes).
 - Escrever "segundo [fonte]" em vez de afirmar como verdade absoluta o que é resultado de uma pesquisa.
@@ -132,11 +132,11 @@ O que conferir antes de publicar:
 
 Quando o post nasce de um conteúdo de outro site:
 
-- Confirmar que a Konelabs pode usar o material. Tradução de texto de terceiros pode depender de autorização do autor.
-- Adaptar, não só traduzir: reescrever com as palavras da Konelabs, reorganizar no padrão deste documento, corrigir erros, trocar exemplos estrangeiros por exemplos do Brasil quando fizer sentido e acrescentar a visão da Konelabs.
+- Confirmar que a Mova Digital pode usar o material. Tradução de texto de terceiros pode depender de autorização do autor.
+- Adaptar, não só traduzir: reescrever com as palavras da Mova Digital, reorganizar no padrão deste documento, corrigir erros, trocar exemplos estrangeiros por exemplos do Brasil quando fizer sentido e acrescentar a visão da Mova Digital.
 - Tirar links de citação do texto quando pedido, mas manter o nome da fonte junto do dado ("Segundo a Gartner, ...") e na lista de fontes.
 - Dar crédito ao conteúdo original na lista de fontes, a menos que o Joca decida o contrário.
-- Remover chamadas comerciais do material original (por exemplo a recomendação de uma plataforma) e substituir pela ligação com o serviço da Konelabs.
+- Remover chamadas comerciais do material original (por exemplo a recomendação de uma plataforma) e substituir pela ligação com o serviço da Mova Digital.
 
 ## 9. O que não fazer
 
@@ -164,7 +164,7 @@ Tema e serviço
 
 - [ ] O tema responde a uma pergunta real do público.
 - [ ] O post tem um serviço principal e um link no texto para a página dele.
-- [ ] Brasília aparece no texto de forma natural, com a área atendida completa ao citar a Konelabs.
+- [ ] Brasília aparece no texto de forma natural, com a área atendida completa ao citar a Mova Digital.
 - [ ] O post traz algo próprio: exemplo, cálculo, comparação ou experiência prática.
 
 Estrutura
@@ -179,7 +179,7 @@ Estrutura
 
 Confiança
 
-- [ ] Nenhum fato inventado sobre a Konelabs.
+- [ ] Nenhum fato inventado sobre a Mova Digital.
 - [ ] Todo número tem fonte no texto e na lista de fontes.
 - [ ] Autor real e datas corretas.
 - [ ] Pendências confirmadas pelo Joca.

@@ -1,6 +1,6 @@
-# Site Konelabs
+# Site Mova Digital
 
-Next.js 16 (App Router) + React 19, CSS próprio com os tokens do Guia Konelabs, ícones Lucide, Motion para entradas escalonadas com mola e Lenis para rolagem suave.
+Next.js 16 (App Router) + React 19, CSS próprio com os tokens do Guia Mova Digital, ícones Lucide, Motion para entradas escalonadas com mola e Lenis para rolagem suave.
 
 ## Rodar
 

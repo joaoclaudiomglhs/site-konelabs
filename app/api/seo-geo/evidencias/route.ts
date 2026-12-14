@@ -127,7 +127,7 @@ export async function POST(request: Request) {
     });
     const pagina = await navegador.newPage();
     await bloquearRedesInternas(pagina);
-    await pagina.setUserAgent({ userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36 KonelabsSeoGeo/1.0" });
+    await pagina.setUserAgent({ userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36 MovaDigitalSeoGeo/1.0" });
     await pagina.goto(url.href, { waitUntil: "networkidle2", timeout: 25000 }).catch(async (erro) => {
       // Paginas com conexoes abertas nunca ficam ociosas: segue com o que ja carregou.
       if (!(erro instanceof Error && erro.name === "TimeoutError")) throw erro;
