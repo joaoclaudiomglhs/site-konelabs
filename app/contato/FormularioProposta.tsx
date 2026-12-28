@@ -30,7 +30,7 @@ export default function FormularioProposta() {
       ["Previsão de início", valor("prazo")],
       ["Sobre o projeto", valor("descricao")],
     ];
-    const mensagem = ["Olá! Gostaria de solicitar uma proposta da Konelabs.", "",
+    const mensagem = ["Olá! Gostaria de solicitar uma proposta da Mova Digital.", "",
       ...detalhes.filter(([, dado]) => dado).map(([campo, dado]) => `${campo}: ${dado}`),
     ].join("\n");
     const destino = new URL(contato.whatsapp);
@@ -42,7 +42,7 @@ export default function FormularioProposta() {
     <section className={`container ${styles.secao}`} aria-labelledby="proposta-titulo">
       <div className={styles.introducao}>
         <h2 id="proposta-titulo">Solicitar proposta</h2>
-        <p>Conte o que você quer criar ou melhorar para a Konelabs entender o escopo do projeto.</p>
+        <p>Conte o que você quer criar ou melhorar para a Mova Digital entender o escopo do projeto.</p>
       </div>
       <form onSubmit={abrirSolicitacao} className={styles.formulario} data-clarity-mask="true">
         <fieldset>

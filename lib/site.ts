@@ -7,19 +7,19 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? (vercelProducao ? `https://${vercelProducao}` : "https://konelabs.com.br")
 ).replace(/\/$/, "");
 
-export const siteNome = "Konelabs";
-export const siteTitulo = "Konelabs | Sites, sistemas SaaS e produtos digitais com IA";
+export const siteNome = "Mova Digital";
+export const siteTitulo = "Mova Digital | Sites, sistemas SaaS e produtos digitais com IA";
 export const ogImagem = {
-  url: "/og-konelabs.png",
+  url: "/og-mova-digital.png",
   width: 1200,
   height: 630,
-  alt: "Konelabs: estratégia, design e tecnologia que geram confiança e crescimento",
+  alt: "Mova Digital: estratégia, design e tecnologia que geram confiança e crescimento",
 };
 
 // Metadados padrao de uma pagina interna: titulo, descricao, canonical, Open Graph e Twitter.
 // O Open Graph da pagina substitui o do layout por inteiro, por isso todos os campos sao repetidos.
 export function metadadosPagina({ titulo, descricao, caminho }: { titulo: string; descricao: string; caminho: string }) {
-  const tituloCompleto = `${titulo} | Konelabs`;
+  const tituloCompleto = `${titulo} | Mova Digital`;
   return {
     title: titulo,
     description: descricao,

@@ -79,7 +79,7 @@ function requisitar(url: URL, endereco: string, signal: AbortSignal, modo: Modo)
       headers: {
         Accept: modo === "imagem" ? "image/*" : modo === "robots" ? "text/plain" : "text/html, application/xhtml+xml",
         "Accept-Encoding": "identity",
-        "User-Agent": "KonelabsSeoGeo/1.0",
+        "User-Agent": "MovaDigitalSeoGeo/1.0",
       },
     }, (resposta) => {
       resposta.on("error", reject);

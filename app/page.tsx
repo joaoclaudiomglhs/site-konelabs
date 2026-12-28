@@ -1,5 +1,4 @@
 import { Clientes, Contato, Faq, Hero, Projetos, Servicos, Sobre } from "@/components/Sections";
-import HeroArt from "@/components/HeroArt";
 import JsonLd from "@/components/JsonLd";
 import PageLoader from "@/components/PageLoader";
 import { areaAtendida, contato, faq, hero, perfis, rodape, servicos } from "@/content/site";
@@ -28,7 +27,7 @@ const dados = {
       // Mesmos servicos da pagina /servicos, para buscadores e assistentes de IA ligarem a empresa ao que ela oferece.
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Serviços da Konelabs",
+        name: "Serviços da Mova Digital",
         itemListElement: servicos.map((s) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: s.titulo, description: s.pagina.resumo, url: `${siteUrl}/servicos/${s.id}` },
@@ -67,11 +66,6 @@ export default function Home() {
       <Sobre />
       <Faq />
       <Contato />
-      <section className="container secao-ilustracao" aria-label="Ilustração da Konelabs">
-        <div className="ilustracao-encerramento">
-          <HeroArt />
-        </div>
-      </section>
     </>
   );
 }

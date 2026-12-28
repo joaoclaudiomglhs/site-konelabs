@@ -8,14 +8,14 @@ import { entrarNaProposta } from "@/lib/propostaAcoes";
 
 const email = "joao.magalhaes@konelabs.com.br";
 
-// Imagem de compartilhamento propria da proposta: logo da Konelabs com o nome do cliente abaixo.
+// Imagem de compartilhamento propria da proposta: logo da Mova Digital com o nome do cliente abaixo.
 // Quem abre o link da proposta sem acesso chega na tela de senha, entao e nela que os apps leem a previa.
 // Para gerar a imagem de outra proposta: scripts/gerar-og-proposta.mjs (as versoes do mesmo cliente podem reaproveitar a imagem).
 export function metadadosAcesso(slug: SlugProposta, imagemOg: string): Metadata {
   const { cliente } = propostas[slug];
-  const titulo = `Proposta Konelabs para ${cliente}`;
-  const descricao = `Proposta comercial da Konelabs para ${cliente}.`;
-  const imagem = { url: imagemOg, width: 1200, height: 630, alt: `Konelabs, proposta para ${cliente}` };
+  const titulo = `Proposta Mova Digital para ${cliente}`;
+  const descricao = `Proposta comercial da Mova Digital para ${cliente}.`;
+  const imagem = { url: imagemOg, width: 1200, height: 630, alt: `Mova Digital, proposta para ${cliente}` };
   return {
     title: "Página protegida por senha",
     robots: { index: false, follow: false, nocache: true },
@@ -23,7 +23,7 @@ export function metadadosAcesso(slug: SlugProposta, imagemOg: string): Metadata 
       type: "website",
       locale: "pt_BR",
       url: caminhoProposta(slug),
-      siteName: "Konelabs",
+      siteName: "Mova Digital",
       title: titulo,
       description: descricao,
       images: [imagem],

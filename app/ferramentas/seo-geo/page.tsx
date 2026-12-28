@@ -31,7 +31,7 @@ export default function SeoGeoPage() {
         url: `${siteUrl}${caminho}`,
         inLanguage: "pt-BR",
         isAccessibleForFree: true,
-        publisher: { "@type": "Organization", name: "Konelabs", url: siteUrl },
+        publisher: { "@type": "Organization", name: "Mova Digital", url: siteUrl },
       }} />
       <PageHero
         pagina={titulo} caminho={caminho} pai={{ nome: "Ferramentas", caminho: "/ferramentas" }}
