@@ -70,7 +70,8 @@ body {
   isolation: isolate;
 }
 
-/* Manchas de cor decorativas, atrás do conteúdo e da textura do site. */
+/* Pattern de pontos nos cantos da tela, atras do conteudo e da textura do site.
+   Substitui as manchas de cor desfocadas. O mask some com o pattern em direcao ao centro. */
 .fundo-difuso {
   position: fixed;
   inset: 0;
@@ -79,36 +80,34 @@ body {
   pointer-events: none;
 }
 
-.hero::before,
+.fundo-difuso::before,
 .fundo-difuso::after {
   content: "";
   position: absolute;
-  width: clamp(460px, 82vw, 1150px);
+  width: clamp(200px, 30vw, 420px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent) 0%, #ffffff 70%);
-  filter: blur(clamp(60px, 9vw, 140px));
+  background-image: radial-gradient(circle, #cbc9d3 1.3px, transparent 1.8px);
+  background-size: 20px 20px;
 }
 
-.hero::before {
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  transform: translate(-50%, -50%);
-  opacity: 0.19;
-  pointer-events: none;
+.fundo-difuso::before {
+  top: 0;
+  left: 0;
+  background-position: 0 0;
+  -webkit-mask-image: radial-gradient(circle at 0 0, #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 0 0, #000 0%, transparent 70%);
 }
 
 .fundo-difuso::after {
+  right: 0;
   bottom: 0;
-  left: -20%;
-  transform: translateY(46%);
-  opacity: 0.14;
+  background-position: 100% 100%;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 70%);
 }
 
 @media print {
-  .fundo-difuso,
-  .hero::before {
+  .fundo-difuso {
     display: none;
   }
 }
