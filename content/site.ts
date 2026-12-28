@@ -10,7 +10,7 @@ export const contato = {
   site: "https://joaoclaudiomagalhaes.com/",
 };
 
-// Perfis oficiais da Konelabs, usados nos dados estruturados (sameAs) e no llms.txt.
+// Perfis oficiais da Mova Digital, usados nos dados estruturados (sameAs) e no llms.txt.
 export const perfis = [
   { nome: "Instagram", url: "https://www.instagram.com/kone.labs/" },
   { nome: "LinkedIn", url: "https://www.linkedin.com/company/konelabs/" },
@@ -62,7 +62,7 @@ export const hero = {
   destaquesApoio: ["Estratégia", "resultado"],
   // Resumo para buscadores e assistentes de IA (meta description da home e dados estruturados).
   descricao:
-    "A Konelabs cria sites, sistemas SaaS e produtos digitais com IA integrada para empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
+    "A Mova Digital cria sites, sistemas SaaS e produtos digitais com IA integrada para empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
 };
 
 export type PerguntaFaq = { p: string; r: string };
@@ -75,7 +75,7 @@ export type Servico = {
   // Pagina propria do servico (/servicos/[id]). Textos escritos para busca e para citacao por IA:
   // a primeira frase de cada bloco responde a pergunta sozinha, sem depender do resto da pagina.
   pagina: {
-    // Titulo da aba e do resultado de busca (o layout acrescenta "| Konelabs").
+    // Titulo da aba e do resultado de busca (o layout acrescenta "| Mova Digital").
     tituloSeo: string;
     // H1 da pagina, com o termo principal e a regiao.
     h1: string;
@@ -105,7 +105,7 @@ export const servicos: Servico[] = [
       tituloSeo: "Desenvolvimento de sites em Brasília",
       h1: "Desenvolvimento de sites para empresas em Brasília e em todo o Brasil",
       resumo:
-        "A Konelabs cria sites institucionais, landing pages e lojas virtuais com design próprio, conteúdo organizado e base técnica de SEO. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
+        "A Mova Digital cria sites institucionais, landing pages e lojas virtuais com design próprio, conteúdo organizado e base técnica de SEO. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
       descricaoSeo:
         "Criação de sites institucionais, landing pages e lojas virtuais em Brasília, com design próprio e base de SEO. Atendemos todo o Brasil, EUA e Canadá.",
       sinonimos: ["Criação de sites", "Web design", "Desenvolvimento web", "Site institucional", "Landing page"],
@@ -134,7 +134,7 @@ export const servicos: Servico[] = [
       projetos: ["grupo-santa", "aranet-play", "abramar", "pedro-nomu"],
       faq: [
         {
-          p: "Quanto custa criar um site com a Konelabs?",
+          p: "Quanto custa criar um site com a Mova Digital?",
           r: "O investimento depende do tipo de site, da quantidade de páginas e das funcionalidades. Depois da primeira conversa enviamos uma proposta com escopo, prazo e valor.",
         },
         {
@@ -155,8 +155,8 @@ export const servicos: Servico[] = [
           r: "Sim. Começamos pelo que o site atual entrega e pelo que precisa mudar, e redesenhamos estrutura, conteúdo e interface com foco no objetivo do negócio.",
         },
         {
-          p: "A Konelabs atende empresas fora de Brasília?",
-          r: "Sim. A Konelabs fica em Brasília e atende clientes em todo o Brasil, nos EUA e no Canadá.",
+          p: "A Mova Digital atende empresas fora de Brasília?",
+          r: "Sim. A Mova Digital fica em Brasília e atende clientes em todo o Brasil, nos EUA e no Canadá.",
         },
       ],
     },
@@ -170,9 +170,9 @@ export const servicos: Servico[] = [
       tituloSeo: "Software sob medida, SaaS e aplicativos",
       h1: "Desenvolvimento de software sob medida: sistemas SaaS, aplicativos e plataformas com IA",
       resumo:
-        "A Konelabs cria e evolui software sob medida, como sistemas SaaS, aplicativos, plataformas e sistemas internos, unindo estratégia de produto, UX, design de interface e desenvolvimento. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
+        "A Mova Digital cria e evolui software sob medida, como sistemas SaaS, aplicativos, plataformas e sistemas internos, unindo estratégia de produto, UX, design de interface e desenvolvimento. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
       descricaoSeo:
-        "Software sob medida, sistemas SaaS, aplicativos e plataformas com UX, design e IA integrada. Konelabs, em Brasília, atende todo o Brasil, EUA e Canadá.",
+        "Software sob medida, sistemas SaaS, aplicativos e plataformas com UX, design e IA integrada. Mova Digital, em Brasília, atende todo o Brasil, EUA e Canadá.",
       sinonimos: ["Desenvolvimento de software", "Desenvolvimento de SaaS", "Desenvolvimento de aplicativos", "Produto digital", "UX e UI design"],
       oQueE: [
         "Quando falta clareza sobre o que construir ou por onde começar, estruturamos o produto, organizamos a arquitetura e definimos prioridades para evitar retrabalho e direcionar o investimento com mais segurança.",
@@ -202,7 +202,7 @@ export const servicos: Servico[] = [
           r: "Software sob medida é um sistema criado para os processos e objetivos de uma empresa específica, em vez de um produto pronto adaptado. Faz sentido quando as ferramentas de mercado não atendem o fluxo do negócio ou quando o próprio software é o produto, como em um SaaS.",
         },
         {
-          p: "A Konelabs desenvolve sistemas SaaS?",
+          p: "A Mova Digital desenvolve sistemas SaaS?",
           r: "Sim. Trabalhamos da estratégia e estrutura do produto ao design de interface e ao desenvolvimento, tanto em produtos novos quanto na evolução de um SaaS que já está no ar.",
         },
         {
@@ -233,7 +233,7 @@ export const servicos: Servico[] = [
       tituloSeo: "Consultoria SEO e GEO em Brasília",
       h1: "Consultoria SEO e GEO para sua empresa ser encontrada no Google e nas buscas com IA",
       resumo:
-        "A consultoria SEO e GEO da Konelabs prepara o site da sua empresa para aparecer no Google e ser citado por assistentes de IA, como ChatGPT, Gemini e Claude. Unimos SEO técnico, conteúdo com respostas diretas e dados estruturados. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
+        "A consultoria SEO e GEO da Mova Digital prepara o site da sua empresa para aparecer no Google e ser citado por assistentes de IA, como ChatGPT, Gemini e Claude. Unimos SEO técnico, conteúdo com respostas diretas e dados estruturados. Atendemos empresas em Brasília, em todo o Brasil, nos EUA e no Canadá.",
       descricaoSeo:
         "Consultoria SEO e GEO em Brasília: SEO técnico, dados estruturados e conteúdo para seu site aparecer no Google e ser citado por ChatGPT, Gemini e Claude.",
       sinonimos: ["Consultoria de SEO", "SEO técnico", "GEO", "Generative Engine Optimization", "Otimização para buscas com IA"],
@@ -285,7 +285,7 @@ export const servicos: Servico[] = [
         },
         {
           p: "Posso fazer uma análise antes de contratar?",
-          r: "Pode. A ferramenta gratuita de SEO e GEO da Konelabs analisa uma página, mede a velocidade de carregamento no celular e no computador e mostra o que ajustar, com evidências e instruções. A consultoria aprofunda essa análise para o site inteiro.",
+          r: "Pode. A ferramenta gratuita de SEO e GEO da Mova Digital analisa uma página, mede a velocidade de carregamento no celular e no computador e mostra o que ajustar, com evidências e instruções. A consultoria aprofunda essa análise para o site inteiro.",
         },
       ],
     },
@@ -464,7 +464,7 @@ export const faq = {
       r: "Varia conforme o tamanho e a complexidade do projeto. Assim que o escopo fica definido, logo depois da primeira conversa, apresentamos um prazo realista e cada etapa até a entrega.",
     },
     {
-      p: "Quais projetos a Konelabs desenvolve?",
+      p: "Quais projetos a Mova Digital desenvolve?",
       r: "Criamos sites institucionais, landing pages, one pages, lojas virtuais, blogs, portais e hotsites. Também desenhamos e evoluímos produtos digitais, como SaaS, aplicativos, plataformas, sistemas internos, interfaces de autocompra e totens. E oferecemos consultoria para times de produto e design.",
     },
     {
@@ -478,7 +478,7 @@ export const faq = {
     {
       // Confirmar com o Joca: promessa comercial.
       p: "O projeto fica comigo depois da entrega?",
-      r: "Fica. Após o pagamento, os arquivos finais são seus, junto com a documentação de design e de implementação que o seu time precisa para dar continuidade. Continuar com a Konelabs depois disso é uma opção, não um compromisso.",
+      r: "Fica. Após o pagamento, os arquivos finais são seus, junto com a documentação de design e de implementação que o seu time precisa para dar continuidade. Continuar com a Mova Digital depois disso é uma opção, não um compromisso.",
     },
     {
       // Confirmar com o Joca: promessa comercial.
@@ -494,7 +494,7 @@ export const chamadaContato = {
 };
 
 export const rodape = {
-  assinatura: "Konelabs® desde 2018",
+  assinatura: "Mova Digital desde 2018",
   lema: "Makers gonna make",
   cnpj: "31.249.727/0001-30",
 };

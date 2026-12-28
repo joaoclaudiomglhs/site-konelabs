@@ -29,11 +29,11 @@
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
 }
 
-.tema-verde {
-  background: linear-gradient(145deg, #02ff55 0%, #00a843 45%, #005c26 100%);
+.tema-marca {
+  background: linear-gradient(145deg, #ff4a57 0%, #be202e 45%, #7a1019 100%);
 }
 
-.tema-verde svg {
+.tema-marca svg {
   color: #ffffff;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .tema-grafite svg {
-  color: #4dff82;
+  color: #ff6b76;
 }
 
 .icone-sm {

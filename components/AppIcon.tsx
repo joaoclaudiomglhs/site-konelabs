@@ -1,11 +1,11 @@
 import { ChartNoAxesCombined, Search, type LucideIcon } from "lucide-react";
 import styles from "./AppIcon.module.css";
 
-export type TemaIcone = "verde" | "grafite";
+export type TemaIcone = "marca" | "grafite";
 export type IconeApp = { Icone: LucideIcon; tema: TemaIcone };
 
 // Icone de cada ferramenta, usado na pagina de ferramentas e no menu.
-export const iconeSeoGeo: IconeApp = { Icone: Search, tema: "verde" };
+export const iconeSeoGeo: IconeApp = { Icone: Search, tema: "marca" };
 export const iconeSerp: IconeApp = { Icone: ChartNoAxesCombined, tema: "grafite" };
 
 // Icone de app no estilo de loja: quadrado de cantos continuos, degradê da marca e simbolo Lucide.

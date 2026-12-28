@@ -109,7 +109,7 @@ export default async function ServicoPage({ params }: Params) {
           <ul className="case-deliverables">
             {pagina.entregas.map((e) => (
               <li key={e}>
-                <Check size={20} aria-hidden="true" color="var(--success)" />
+                <Check size={20} aria-hidden="true" color="var(--accent)" />
                 {e}
               </li>
             ))}

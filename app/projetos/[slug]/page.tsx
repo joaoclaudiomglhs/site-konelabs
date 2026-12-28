@@ -21,7 +21,7 @@ const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 
 function resumo(p: Projeto) {
   if (!p.descricao.toLowerCase().includes("pendente")) return p.descricao;
-  return `${p.nome}: projeto da Konelabs no setor ${p.setor.toLowerCase()}, ${minuscula(p.categoria)}, ${p.ano}.`;
+  return `${p.nome}: projeto da Mova Digital no setor ${p.setor.toLowerCase()}, ${minuscula(p.categoria)}, ${p.ano}.`;
 }
 
 export function generateStaticParams() {
@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       locale: "pt_BR",
       siteName: siteNome,
       url: caminho,
-      title: `${titulo} | Konelabs`,
+      title: `${titulo} | Mova Digital`,
       description: resumo(p),
       images: [imagem],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${titulo} | Konelabs`,
+      title: `${titulo} | Mova Digital`,
       description: resumo(p),
       images: [p.capa],
     },
@@ -152,7 +152,7 @@ export default async function ProjetoPage({ params }: Params) {
               {p.desafio ? (
                 <p className="case-text">{p.desafio}</p>
               ) : (
-                <Pending campo="Desafio" dica="Qual era o problema do cliente antes do projeto e por que ele procurou a Konelabs." />
+                <Pending campo="Desafio" dica="Qual era o problema do cliente antes do projeto e por que ele procurou a Mova Digital." />
               )}
             </CaseSection>
 
@@ -166,7 +166,7 @@ export default async function ProjetoPage({ params }: Params) {
               <ul className="case-deliverables">
                 {p.entregas.map((e) => (
                   <li key={e}>
-                    <Check size={20} aria-hidden="true" color="var(--success)" />
+                    <Check size={20} aria-hidden="true" color="var(--accent)" />
                     {e}
                   </li>
                 ))}

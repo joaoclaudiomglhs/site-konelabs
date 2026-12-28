@@ -1,4 +1,4 @@
-/* Tokens do tema claro do site Konelabs */
+/* Tokens do tema claro do site Mova Digital */
 :root {
   /* Noise de baixa opacidade: obrigatorio em todo fundo (pagina, header, cards, controles) */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -13,11 +13,12 @@
   --text: #101011;
   --text-body: #2b2b2c;
   --text-muted: #606266;
-  --accent: #007a33;
+  /* Vermelho da marca Mova Digital (#BE202E): contraste de 6,1:1 sobre branco, serve a texto e botoes */
+  --accent: #be202e;
   --accent-ink: var(--accent);
-  --accent-light: #4dff82;
+  --accent-light: #ff5a66;
   --success: #007a33;
-  --accent-hover: #006b2d;
+  --accent-hover: #9e1a26;
   --on-accent: #ffffff;
   --warning: #8b480b;
   --danger: #c62828;
@@ -36,7 +37,7 @@
   --spring: linear(0, 0.033, 0.118, 0.236, 0.372, 0.513, 0.648, 0.77, 0.875, 0.961, 1.028, 1.075, 1.106, 1.122, 1.126, 1.122, 1.111, 1.095, 1.078, 1.06, 1.043, 1.028, 1.015, 1.004, 0.996, 0.99, 0.986, 0.985, 0.984, 0.985, 0.986, 0.988, 0.99, 0.993, 0.995, 0.997, 0.998, 1, 1.001, 1.001, 1);
   --spring-duration: 0.6s;
 
-  /* Blur do menu: parte da estetica Konelabs */
+  /* Blur do menu: parte da estetica Mova Digital */
   --header-bg: rgba(255, 255, 255, 0.72);
   /* Painel do menu mobile e sombra de elementos que flutuam (guidelines, secao 14) */
   --panel-bg: #ffffff;
@@ -317,7 +318,7 @@ button {
   transform: translateY(-2px);
 }
 
-/* Botao principal: verde preenchido, so na acao mais importante da tela */
+/* Botao principal: vermelho preenchido, so na acao mais importante da tela */
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent-ink);
@@ -412,8 +413,10 @@ button {
 }
 
 .header-logo img {
+  display: block;
   width: auto;
-  height: 26px;
+  /* Simbolo quadrado da Mova Digital: mais alto que a antiga logo horizontal para as letras ficarem legiveis */
+  height: 40px;
 }
 
 .header-links {
@@ -611,59 +614,6 @@ html.menu-aberto {
 .hero-text .hero-title,
 .hero-text .lead {
   margin-inline: auto;
-}
-
-.secao-ilustracao {
-  padding-block: clamp(24px, 5vw, 56px);
-}
-
-/* Ilustracao 3D dentro de um circulo com fundo branco translucido e borda cinza; um brilho percorre a borda */
-.ilustracao-encerramento {
-  position: relative;
-  width: min(64%, 300px);
-  aspect-ratio: 1;
-  margin-inline: auto;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
-}
-
-/* Posicionada de forma absoluta para o canvas ter um tamanho definido e nao crescer junto com o circulo */
-.ilustracao-encerramento .hero-scene,
-.ilustracao-encerramento .hero-art {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 86%;
-  transform: translate(-50%, -50%);
-}
-
-/* Anel com um arco de luz: o gradiente conico so aparece na faixa da borda (mascara) e o anel gira */
-.ilustracao-encerramento::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  padding: 1px;
-  border-radius: inherit;
-  background: conic-gradient(from 0deg, transparent 0deg 250deg, var(--accent-light) 330deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: luz-borda 6s linear infinite;
-}
-
-@keyframes luz-borda {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ilustracao-encerramento::before {
-    animation: none;
-  }
 }
 
 .hero-art {
@@ -1084,7 +1034,7 @@ html.menu-aberto {
   color: var(--text-muted);
 }
 
-/* Hover do projeto: borda verde na moldura da capa, junto com o zoom da imagem */
+/* Hover do projeto: borda vermelha na moldura da capa, junto com o zoom da imagem */
 .work-cover {
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
@@ -1788,7 +1738,7 @@ html.menu-aberto {
 .senha-campo input:focus-visible {
   outline: none;
   border-color: var(--accent-ink);
-  box-shadow: 0 0 0 3px rgba(0, 122, 51, 0.2);
+  box-shadow: 0 0 0 3px rgba(190, 32, 46, 0.2);
 }
 
 .senha-campo input[aria-invalid="true"] {
@@ -2040,7 +1990,7 @@ html.menu-aberto {
   color: var(--text-muted);
 }
 
-/* Barra vertical a esquerda; o item em foco ganha a borda verde de 2px sobre ela. */
+/* Barra vertical a esquerda; o item em foco ganha a borda vermelha de 2px sobre ela. */
 .indice-lista {
   display: grid;
   border-left: 2px solid var(--line);

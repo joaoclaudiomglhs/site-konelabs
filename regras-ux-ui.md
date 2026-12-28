@@ -1,6 +1,6 @@
-# Regras de UX/UI Konelabs
+# Regras de UX/UI Mova Digital
 
-Documento único com todas as regras de interface, experiência e motion para projetos da Konelabs. Reúne o Guia Konelabs (AI System Guide), as regras de trabalho definidas para o projeto e as decisões tomadas na proposta comercial. Quando houver conflito, vale a ordem de prioridade da seção 16.
+Documento único com todas as regras de interface, experiência e motion para projetos da Mova Digital. Reúne o Guia Mova Digital (AI System Guide), as regras de trabalho definidas para o projeto e as decisões tomadas na proposta comercial. Quando houver conflito, vale a ordem de prioridade da seção 16.
 
 ## 1. Identidade visual
 
@@ -16,7 +16,7 @@ Documento único com todas as regras de interface, experiência e motion para pr
 
 ### Estética de superfícies
 
-- Menu com blur no fundo: o cabeçalho fixo usa fundo translúcido (no site, branco com cerca de 72% de opacidade; na proposta, #0F0F0F com cerca de 55%) e backdrop-filter com blur de 20px. O blur faz parte da estética da Konelabs e deve ser mantido em todo menu fixo, inclusive no menu mobile.
+- Menu com blur no fundo: o cabeçalho fixo usa fundo translúcido (no site, branco com cerca de 72% de opacidade; na proposta, #0F0F0F com cerca de 55%) e backdrop-filter com blur de 20px. O blur faz parte da estética da Mova Digital e deve ser mantido em todo menu fixo, inclusive no menu mobile.
 - Noise em todo background, sempre: o fundo da página, o header, os cards, os blocos de logo e os controles levam uma textura de ruído fina e de baixa opacidade (cerca de 5% a 7% em ruído claro no tema escuro, cerca de 4% em ruído escuro no tema claro). Nenhuma superfície fica lisa. O noise fica atrás do conteúdo, não recebe cliques e nunca prejudica a leitura. No código, use o token `--noise` como primeira camada do `background` de qualquer superfície nova.
 - Cards de destaque: para destacar um card (por exemplo números, a ação de contato principal ou resultados), usar uma superfície que se separa da padrão. No site, #F0F0F0 com borda #CFCFCF, e cards comuns em #F7F7F7. Na proposta, #212121 com borda #3A3A3A, e cards comuns em #151515. Usar com moderação: só alguns cards por tela ficam em destaque.
 
@@ -29,7 +29,7 @@ Contrastes medidos sobre #FFFFFF.
 - Texto #0F0F0F (19,4:1), texto de apoio #5C5C5C (6,7:1), texto corrido em blocos #2E2E2E.
 - Verde de interface #007A33 (5,5:1), com hover #006B2D (6,7:1) só no botão principal. Texto sobre o verde: branco (token `--on-accent`).
 - Erro #C62828 (5,6:1).
-- Logo do header com texto escuro: public/logo-konelabs-escuro.svg.
+- Logo do header: public/logo-mova-digital.svg (símbolo vermelho com as letras MOVA). Favicon e ícones em app/icon.svg, app/favicon.ico e app/apple-icon.png.
 - O fundo animado e as ilustrações dos serviços continuam desenhados nos tons escuros e são invertidos por filtro CSS no site, para manter um só desenho.
 
 ### Tokens da proposta comercial (tema escuro)
@@ -139,14 +139,14 @@ Imagens, cronogramas e resultados:
 
 ## 9. Tipografia
 
-- Preservar a tipografia existente do projeto, a menos que ela faça parte do pedido. Em projetos novos da Konelabs, seguir a fonte padrão abaixo.
+- Preservar a tipografia existente do projeto, a menos que ela faça parte do pedido. Em projetos novos da Mova Digital, seguir a fonte padrão abaixo.
 - Hierarquia clara entre display, título, corpo, rótulo e texto de apoio.
 - Usar pesos variados, não só regular e negrito.
 - Texto longo em largura de leitura confortável, com entrelinha e espaçamento adequados.
 - Números tabulares em interfaces com muitos dados.
 - Usar text-wrap: balance ou pretty quando houver suporte e utilidade.
 - Não trocar fontes só para parecer diferente.
-- Fonte padrão da Konelabs: Inter, para títulos, textos, botões e demais elementos de interface.
+- Fonte padrão da Mova Digital: Inter, para títulos, textos, botões e demais elementos de interface.
 - Space Mono para detalhes: rótulos pequenos, metadados, números de apoio, códigos e legendas técnicas. Não usar Space Mono em texto corrido nem em títulos.
 - Em documentos Word, usar Inter quando instalada. Sem ela, o Word troca por uma fonte do sistema.
 - Títulos em Inter peso 600, espaçamento de letras entre -0,01em e -0,02em e entrelinha de 1,1 a 1,2. Corpo com entrelinha de 1,65.

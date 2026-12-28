@@ -26,7 +26,7 @@ export type SecaoPost = {
 
 export type Post = {
   slug: string;
-  // Titulo da aba e do resultado de busca, ate cerca de 60 caracteres (o layout acrescenta "| Konelabs").
+  // Titulo da aba e do resultado de busca, ate cerca de 60 caracteres (o layout acrescenta "| Mova Digital").
   tituloSeo: string;
   // H1 do artigo, com o termo principal.
   titulo: string;
@@ -38,7 +38,7 @@ export type Post = {
   publicadoEm: string;
   atualizadoEm: string;
   autor: { nome: string; url?: string };
-  // Servico da Konelabs ligado ao tema (id em content/site.ts). Todo post tem um.
+  // Servico da Mova Digital ligado ao tema (id em content/site.ts). Todo post tem um.
   servico: string;
   // Assunto principal e variacoes, usados nos dados estruturados (keywords).
   palavrasChave: string[];
@@ -52,9 +52,9 @@ export type Post = {
 
 export const blog = {
   titulo: "Blog",
-  h1: "Blog da Konelabs",
+  h1: "Blog da Mova Digital",
   descricao:
-    "Artigos da Konelabs sobre sites, software sob medida, UX, SEO e GEO, escritos em Brasília para empresas de todo o Brasil.",
+    "Artigos da Mova Digital sobre sites, software sob medida, UX, SEO e GEO, escritos em Brasília para empresas de todo o Brasil.",
 };
 
 export const posts: Post[] = [
@@ -305,7 +305,7 @@ export const posts: Post[] = [
           {
             tipo: "p",
             texto:
-              "A Konelabs, em Brasília, faz diagnóstico e evolução de sistemas, aplicativos e plataformas com foco em usabilidade, no serviço de [software sob medida](/servicos/software-sob-medida). Quando o esforço está no site, o [desenvolvimento de sites](/servicos/desenvolvimento-de-sites) reorganiza estrutura, conteúdo e interface com foco no objetivo do negócio. Atendemos empresas em todo o Brasil, nos EUA e no Canadá.",
+              "A Mova Digital, em Brasília, faz diagnóstico e evolução de sistemas, aplicativos e plataformas com foco em usabilidade, no serviço de [software sob medida](/servicos/software-sob-medida). Quando o esforço está no site, o [desenvolvimento de sites](/servicos/desenvolvimento-de-sites) reorganiza estrutura, conteúdo e interface com foco no objetivo do negócio. Atendemos empresas em todo o Brasil, nos EUA e no Canadá.",
           },
         ],
       },

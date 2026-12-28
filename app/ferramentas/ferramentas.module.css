@@ -41,7 +41,7 @@
   border-radius: calc(var(--radius) + 8px);
   background:
     var(--noise) 0 0 / var(--noise-size),
-    radial-gradient(120% 140% at 100% 0%, rgba(2, 255, 85, 0.16) 0%, rgba(2, 255, 85, 0) 55%),
+    radial-gradient(120% 140% at 100% 0%, rgba(190, 32, 46, 0.12) 0%, rgba(190, 32, 46, 0) 55%),
     var(--surface-2);
   color: var(--text);
   transition: border-color 0.25s var(--ease);

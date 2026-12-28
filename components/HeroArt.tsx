@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import HeroArtSvg from "@/components/HeroArtSvg";
 
-// Ilustracao 3D do hero: o simbolo da Konelabs com os elementos em orbita (ver heroScene.ts).
+// Ilustracao 3D do hero: o simbolo da Mova Digital com os elementos em orbita (ver heroScene.ts).
 // O three.js so e carregado no navegador, depois que o hero monta, para nao pesar o primeiro carregamento.
 // Sem WebGL, cai para a versao em SVG.
 export default function HeroArt() {
@@ -34,7 +34,7 @@ export default function HeroArt() {
       ref={host}
       className="hero-scene"
       role="img"
-      aria-label="Símbolo da Konelabs em 3D, com janela de site, bloco de código, gráfico, celular, camadas de produto e um chip de IA em órbita ao redor"
+      aria-label="Símbolo da Mova Digital em 3D, com janela de site, bloco de código, gráfico, celular, camadas de produto e um chip de IA em órbita ao redor"
     />
   );
 }

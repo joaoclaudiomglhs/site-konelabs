@@ -5,7 +5,7 @@ import { postsOrdenados } from "@/content/blog";
 // llms.txt (llmstxt.org): resumo em Markdown para assistentes de IA, gerado do mesmo conteudo do site.
 export const dynamic = "force-static";
 
-// O que a Konelabs entregou vem primeiro; a descricao do cliente so entra quando ja esta confirmada.
+// O que a Mova Digital entregou vem primeiro; a descricao do cliente so entra quando ja esta confirmada.
 const descricaoProjeto = (p: (typeof projetos)[number]) => {
   const entrega = `${p.categoria} (${p.setor}, ${p.ano}).`;
   return p.descricao.toLowerCase().includes("pendente") ? entrega : `${entrega} ${p.descricao}`;
@@ -13,7 +13,7 @@ const descricaoProjeto = (p: (typeof projetos)[number]) => {
 
 export function GET() {
   const linhas = [
-    "# Konelabs",
+    "# Mova Digital",
     "",
     `> ${hero.descricao}`,
     "",
