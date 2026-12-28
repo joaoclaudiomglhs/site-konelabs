@@ -32,8 +32,13 @@
   font: inherit;
   color: var(--text);
   background: var(--noise) var(--bg);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-input);
   border-radius: var(--radius-control);
+  transition: border-color 0.25s var(--ease);
+}
+
+.controles input:hover {
+  border-color: var(--text-muted);
 }
 
 .controles button { background: var(--noise) var(--surface-2); }
@@ -176,6 +181,7 @@
 
 .detalhes a {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .guia {
@@ -221,6 +227,14 @@
 
 .guia p a {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Links no meio do texto: sublinhados, ficam na cor de destaque no hover. */
+.detalhes a:hover,
+.guia p a:hover,
+.cartaoNota a:hover {
+  color: var(--accent-ink);
 }
 
 .exemplo {
@@ -422,7 +436,7 @@
 .cartaoNota > svg { color: var(--accent-ink); }
 .cartaoNota h3 { font-size: clamp(.95rem, 2vw, 1.2rem); }
 .cartaoNota p { margin: 0; color: var(--text-muted); font-size: .84rem; }
-.cartaoNota a { text-decoration: underline; }
+.cartaoNota a { text-decoration: underline; text-underline-offset: 3px; }
 .anelNota { width: min(94px, 100%); justify-self: end; }
 .anelNota circle { fill: none; stroke-width: 7; }
 .anelNota span { top: 50%; transform: translate(-50%, -50%); font-size: 1.35rem; }

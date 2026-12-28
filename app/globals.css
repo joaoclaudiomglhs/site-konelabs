@@ -10,6 +10,8 @@
   --line: #e1dfe7;
   --line-soft: #f6f6f6;
   --line-strong: #e1dfe7;
+  /* Borda de campos de formulario: contraste minimo de 3:1 com o fundo (WCAG 1.4.11). */
+  --line-input: #86858c;
   --text: #101011;
   --text-body: #2b2b2c;
   --text-muted: #606266;
@@ -135,6 +137,21 @@ video {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Cursor de mao em todo controle clicavel, inclusive os nativos que o navegador deixa com a seta. */
+button:not(:disabled),
+summary,
+select:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="range"]:not(:disabled),
+label:has(> input[type="checkbox"], > input[type="radio"]) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 h1,
@@ -410,6 +427,11 @@ button {
 
 .header-logo {
   margin-right: auto;
+  transition: opacity 0.25s var(--ease);
+}
+
+.header-logo:hover {
+  opacity: 0.72;
 }
 
 .header-logo img {
@@ -1008,8 +1030,6 @@ html.menu-aberto {
   background: var(--noise) 0 0 / var(--noise-size), var(--surface);
 }
 
-/* O zoom da imagem no hover e animado pelo Framer Motion (components/WorkCard.tsx).
-   A moldura .work-cover corta a imagem, entao o card nao muda de tamanho. */
 .work-cover img {
   display: block;
   width: 100%;
@@ -1361,6 +1381,13 @@ html.menu-aberto {
 .contact-value {
   font-size: 18px;
   word-break: break-word;
+  text-underline-offset: 4px;
+  transition: color 0.25s var(--ease);
+}
+
+.contact-value:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
 }
 
 .copy-btn {
@@ -1550,6 +1577,29 @@ html.menu-aberto {
   object-fit: cover;
 }
 
+/* Pausar e retomar o video do case. Fica no canto, sobre o video. */
+.media-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--noise) 0 0 / var(--noise-size), var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.media-toggle:hover {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
 .case-sections {
   margin-top: var(--section-y);
 }
@@ -1736,7 +1786,7 @@ html.menu-aberto {
   min-height: 48px;
   padding: 0 52px 0 16px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-input);
   background: var(--noise) 0 0 / var(--noise-size), var(--surface);
   color: var(--text);
   font: inherit;
