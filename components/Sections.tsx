@@ -116,12 +116,15 @@ export const servicosTitulo = "Serviços para criar e evoluir sua presença digi
 
 export function Servicos({ cabecalho = true }: SecaoProps) {
   return (
-    <section className={cabecalho ? "section" : "section section-page"} id="servicos" aria-labelledby={cabecalho ? "servicos-title" : undefined} aria-label={cabecalho ? undefined : "Lista de serviços"}>
+    <section className={cabecalho ? "section" : "section section-page"} id="servicos" aria-labelledby="servicos-title">
       <div className="container">
-        {cabecalho && (
+        {cabecalho ? (
           <RevealGroup className="section-head">
             <RevealItem><h2 className="h2" id="servicos-title">{servicosTitulo}</h2></RevealItem>
           </RevealGroup>
+        ) : (
+          // Na pagina propria o titulo visivel e o H1; este H2 so mantem a ordem dos titulos para leitores de tela.
+          <h2 className="sr-only" id="servicos-title">Lista de serviços</h2>
         )}
         <RevealGroup as="ul" className="services-list">
           {servicos.map((servico) => (
@@ -151,9 +154,14 @@ export function Servicos({ cabecalho = true }: SecaoProps) {
 
 export function Projetos({ cabecalho = true }: SecaoProps) {
   return (
-    <section className={cabecalho ? "section" : "section section-page"} id="projetos" aria-labelledby={cabecalho ? "projetos-title" : undefined} aria-label={cabecalho ? undefined : "Lista de projetos"}>
+    <section className={cabecalho ? "section" : "section section-page"} id="projetos" aria-labelledby="projetos-title">
       <div className="container">
-        {cabecalho && <SectionHead tag="Projetos 2024 a 2026" id="projetos-title" titulo="Trabalhos selecionados" />}
+        {cabecalho ? (
+          <SectionHead tag="Projetos 2024 a 2026" id="projetos-title" titulo="Trabalhos selecionados" />
+        ) : (
+          // Na pagina propria o titulo visivel e o H1; este H2 so mantem a ordem dos titulos para leitores de tela.
+          <h2 className="sr-only" id="projetos-title">Lista de projetos</h2>
+        )}
         <RevealGroup as="ul" className="works-grid">
           {projetos.map((p) => (
             <RevealItem as="li" key={p.slug}>

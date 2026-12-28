@@ -32,7 +32,7 @@
   font: inherit;
   color: var(--text);
   background: var(--noise) var(--bg);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-input);
   border-radius: var(--radius-control);
 }
 

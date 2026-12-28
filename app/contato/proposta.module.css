@@ -68,7 +68,7 @@
   min-height: 48px;
   margin-top: 6px;
   padding: 10px 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-input);
   border-radius: var(--radius-control);
   background: var(--surface-2);
   color: var(--text);
