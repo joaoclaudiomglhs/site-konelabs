@@ -375,69 +375,41 @@ button {
   color: var(--text);
 }
 
-/* Header: superficie flutuante com blur e noise. No desktop, os links ficam numa pilula central com um
-   indicador que desliza entre os itens; Servicos e Ferramentas abrem paineis com icone, nome e descricao. */
+/* Header: barra simples com logo, links e Contato. No topo fica sem fundo; ao rolar, ganha
+   fundo claro e uma linha embaixo. */
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 10px 0;
-}
-
-.header-inner {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-  min-height: 58px;
-  /* Espaco interno da barra depois de rolar; o Header.tsx usa os mesmos valores para calcular a largura.
-     A direita, o espaco e igual ao de cima e de baixo do botao Contato (altura da barra menos a do botao, dividido por 2). */
-  --menu-pad-rolado: 20px;
-  --menu-pad-rolado-fim: calc((58px - 48px) / 2);
+  border-bottom: 1px solid transparent;
   transition:
-    max-width var(--spring-duration) var(--spring),
-    padding-inline var(--spring-duration) var(--spring);
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 
-/* Ao rolar, a barra encolhe ate a largura dos itens (logo, links e Contato), calculada em
-   Header.tsx e passada em --menu-largura, e ganha a superficie flutuante */
-@media (min-width: 1001px) {
-  .header[data-scrolled="true"] .header-inner {
-    max-width: min(var(--menu-largura, 1120px), calc(100% - 2 * var(--gutter)));
-    padding-inline: var(--menu-pad-rolado) var(--menu-pad-rolado-fim);
-  }
+.header[data-scrolled="true"],
+.header[data-menu-aberto] {
+  border-bottom-color: var(--line);
+  background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header .header-inner {
+  .header {
     transition: none;
   }
 }
 
-/* A superficie flutuante muda sem deslocar os links da navegacao. */
-.header-fundo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  backdrop-filter: blur(24px) saturate(140%);
-  box-shadow: var(--shadow-float);
-}
-
-@media (min-width: 1001px) {
-  .header-inner {
-    isolation: isolate;
-  }
-
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
 }
 
 .header-logo {
-  justify-self: start;
+  margin-right: auto;
 }
 
 .header-logo img {
@@ -445,158 +417,26 @@ button {
   height: 26px;
 }
 
-/* Sem fundo nem sombra: no topo da pagina o menu fica direto sobre a pagina;
-   ao rolar, a superficie flutuante (.header-fundo) aparece por tras de tudo. */
-.header-nav-track {
-  position: relative;
-  padding: 5px;
-  border-radius: 999px;
-}
-
 .header-links {
-  position: relative;
   display: flex;
-  gap: 2px;
-}
-
-/* Fundo do item sob o ponteiro, com foco, com painel aberto ou da pagina atual */
-.header-nav-indicator {
-  position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 0;
-  border-radius: 999px;
-  background: var(--noise) 0 0 / var(--noise-size), var(--surface-2);
-  pointer-events: none;
+  gap: 4px;
 }
 
 .header-item {
   display: flex;
   align-items: center;
-  gap: 6px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 0;
   border-radius: 999px;
-  background: transparent;
   color: var(--text-muted);
-  font: inherit;
   font-size: .925rem;
   font-weight: 600;
   white-space: nowrap;
-  cursor: pointer;
   transition: color 0.2s var(--ease);
 }
 
-.header-item:hover,
-.header-item[aria-expanded="true"] {
+.header-item:hover {
   color: var(--text);
-}
-
-.header-item-chevron {
-  display: inline-flex;
-}
-
-/* Painel do item, centralizado abaixo da pilula */
-.nav-panel {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  translate: -50% 0;
-  z-index: 1;
-  width: min(640px, calc(100vw - 2 * var(--gutter)));
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--noise) 0 0 / var(--noise-size), var(--panel-bg);
-  box-shadow: var(--shadow-float);
-}
-
-.nav-panel-estreito {
-  width: min(420px, calc(100vw - 2 * var(--gutter)));
-}
-
-/* Ponte invisivel entre o botao e o painel, para o mouse atravessar o espaco sem fechar */
-.nav-panel::before {
-  content: "";
-  position: absolute;
-  inset: -14px 0 auto;
-  height: 14px;
-}
-
-.nav-panel > ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-}
-
-.nav-panel-estreito > ul {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.nav-panel > ul > li {
-  display: flex;
-}
-
-.nav-panel-link {
-  display: flex;
-  flex: 1;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius-control);
-  color: var(--text);
-  transition: background-color 0.2s var(--ease);
-}
-
-.nav-panel-link:hover,
-.nav-panel-link:focus-visible {
-  background: var(--noise) 0 0 / var(--noise-size), var(--surface-raised);
-}
-
-.nav-panel-link:focus-visible {
-  outline-offset: -2px;
-  border-radius: var(--radius-control);
-}
-
-.nav-panel-icon {
-  flex: none;
-  margin-top: 1px;
-  color: var(--accent);
-}
-
-.nav-panel-title {
-  display: block;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.nav-panel-text {
-  display: block;
-  margin-top: 4px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
-
-/* Link para a pagina da secao: ultima celula do painel */
-.nav-panel-all {
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid var(--line);
-}
-
-.nav-panel-all svg {
-  flex: none;
-  color: var(--accent);
-  transition: transform var(--spring-duration) var(--spring);
-}
-
-.nav-panel-all:hover svg,
-.nav-panel-all:focus-visible svg {
-  transform: translateX(3px);
 }
 
 .header-contato,
@@ -607,7 +447,6 @@ button {
 }
 
 .header-contato {
-  justify-self: end;
   white-space: nowrap;
 }
 
@@ -619,28 +458,18 @@ button {
   scroll-margin-top: 90px;
 }
 
-/* Menu mobile: painel flutuante abaixo da barra, com rolagem propria */
+/* Menu mobile: lista abaixo da barra, com rolagem propria */
 .mobile-nav {
   position: absolute;
-  top: calc(100% - 2px);
-  left: var(--gutter);
-  right: var(--gutter);
-  max-height: calc(100dvh - 100px);
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - 72px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--noise) 0 0 / var(--noise-size), var(--panel-bg);
-  box-shadow: var(--shadow-float);
-}
-
-/* Fundo escurecido atras do menu mobile; toque fora fecha o menu */
-.mobile-nav-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: rgba(15, 15, 15, 0.24);
+  padding: 8px var(--gutter) 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--noise) 0 0 / var(--noise-size), var(--bg);
 }
 
 html.menu-aberto {
@@ -650,90 +479,36 @@ html.menu-aberto {
 .mobile-nav-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   min-height: 52px;
-  padding: 12px 16px;
-  border-radius: var(--radius-control);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
   font-size: 18px;
   font-weight: 600;
   color: var(--text);
-  transition: background-color 0.2s var(--ease);
 }
 
 .mobile-nav-link:hover {
-  background: var(--noise) 0 0 / var(--noise-size), var(--surface-raised);
-}
-
-.mobile-nav-group {
-  padding: 14px 16px 6px;
-  font: 400 12px/1.4 var(--font-mono);
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
-}
-
-.mobile-nav-sub {
-  display: grid;
-  gap: 2px;
-  padding-bottom: 8px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--line-soft);
-}
-
-/* No mobile, so o nome de cada item, para o menu caber com pouca rolagem */
-.mobile-nav-sub .nav-panel-link {
-  align-items: center;
-  min-height: 48px;
-  padding: 12px 16px;
-}
-
-.mobile-nav-sub .nav-panel-title {
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.mobile-nav-sub .nav-panel-all {
-  margin-top: 4px;
+  color: var(--accent);
 }
 
 .mobile-nav-cta {
   width: 100%;
   justify-content: center;
-  margin-top: 8px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-panel-all svg {
-    transition: none;
-  }
+  margin-top: 20px;
 }
 
 @media (max-width: 1000px) {
   .header-inner {
-    grid-template-columns: 1fr auto;
-    width: calc(100% - 2 * var(--gutter));
-    padding: 4px clamp(10px, 2.6vw, 16px);
-    border: 1px solid transparent;
-    border-radius: 999px;
-    transition:
-      border-color 0.25s var(--ease),
-      background-color 0.25s var(--ease),
-      box-shadow 0.25s var(--ease);
-  }
-
-  /* No topo, a barra fica sem fundo nem sombra; ao rolar ou com o menu aberto, ganha a superficie */
-  .header[data-scrolled="true"] .header-inner,
-  .header[data-menu-aberto] .header-inner {
-    border-color: var(--line);
-    background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    backdrop-filter: blur(20px) saturate(140%);
-    box-shadow: var(--shadow-float);
+    min-height: 64px;
   }
 
   .header-nav,
-  .header-contato,
-  .header-fundo {
+  .header-contato {
     display: none;
+  }
+
+  .mobile-nav {
+    max-height: calc(100dvh - 64px);
   }
 
   .menu-toggle {
@@ -741,6 +516,7 @@ html.menu-aberto {
     place-items: center;
     width: 44px;
     height: 44px;
+    margin-right: -10px;
     padding: 0;
     border: 0;
     border-radius: 50%;
