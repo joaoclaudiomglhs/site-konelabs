@@ -82,6 +82,11 @@ export function Hero() {
       <RevealGroup className="container">
         <div className="hero-text">
           <RevealItem>
+            <p className="hero-aviso">
+              {hero.aviso.texto} <strong>{hero.aviso.destaque}</strong>
+            </p>
+          </RevealItem>
+          <RevealItem>
             <h1 className="hero-title" id="hero-title">
               {hero.titulo}
             </h1>
