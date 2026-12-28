@@ -57,6 +57,8 @@ export const ferramentaSerp = {
 };
 
 export const hero = {
+  // Linha discreta acima do titulo sobre a troca de marca; o trecho em destaque fica na cor da marca.
+  aviso: { texto: "Konelabs agora é", destaque: "Mova Digital" },
   titulo: "Criamos sites, sistemas SaaS e produtos digitais com IA integrada para sua empresa",
   apoio: "Estratégia, design e desenvolvimento do planejamento ao lançamento, com foco em resultado para o seu negócio.",
   destaquesApoio: ["Estratégia", "resultado"],
