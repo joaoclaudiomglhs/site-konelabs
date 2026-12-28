@@ -139,6 +139,21 @@ a {
   text-decoration: none;
 }
 
+/* Cursor de mao em todo controle clicavel, inclusive os nativos que o navegador deixa com a seta. */
+button:not(:disabled),
+summary,
+select:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="range"]:not(:disabled),
+label:has(> input[type="checkbox"], > input[type="radio"]) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
 h1,
 h2,
 h3,
@@ -412,6 +427,11 @@ button {
 
 .header-logo {
   margin-right: auto;
+  transition: opacity 0.25s var(--ease);
+}
+
+.header-logo:hover {
+  opacity: 0.72;
 }
 
 .header-logo img {
@@ -1348,6 +1368,13 @@ html.menu-aberto {
 .contact-value {
   font-size: 18px;
   word-break: break-word;
+  text-underline-offset: 4px;
+  transition: color 0.25s var(--ease);
+}
+
+.contact-value:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
 }
 
 .copy-btn {
