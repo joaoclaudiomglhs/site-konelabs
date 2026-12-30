@@ -30,7 +30,7 @@ function Simbolo() {
       </defs>
       <path fill="#ffffff" d="M227 237H500V789H227Z" />
       <path fill="url(#hero-dobra)" d="M500 211H773V763H500Z" />
-      <g fill="#bf212f">
+      <g fill="#be202e">
         <path fillRule="evenodd" d="M179 189H500V162H821V811H500V837H179ZM227 237V789H500V763H773V211H500V237Z" />
         <path d="M264 288.5H318.2L363.5 360.8L408.8 288.5H463V475.5H412V369L363.5 441.8L315.2 369V475.5H264Z" />
         <path fillRule="evenodd" d="M636.4 259A101.4 97.75 0 1 1 636.4 454.5A101.4 97.75 0 1 1 636.4 259ZM636.4 305.6A48.6 51.1 0 1 0 636.4 407.8A48.6 51.1 0 1 0 636.4 305.6Z" />
@@ -57,7 +57,7 @@ const ELEMENTOS: Elemento[] = [
           <circle cx={8} cy={31} r={1.2} fill="#6b6b6b" />
           <rect x={5} y={20} width={28} height={3.4} rx={1.7} fill="#6b6b6b" />
           <rect x={5} y={14} width={34} height={2} rx={1} fill="#4a4a4a" />
-          <rect x={5} y={5} width={14} height={5} rx={2.5} fill="#e2313f" />
+          <rect x={5} y={5} width={14} height={5} rx={2.5} fill="#db782d" />
         </FaceEsquerda>
       </>
     ),
@@ -88,7 +88,7 @@ const ELEMENTOS: Elemento[] = [
         <Caixa x={4} y={4} z={24} w={14} d={14} h={2.5} tom={TONS.papel} />
         <Topo z0={26.5}>
           <rect x={6} y={6} width={5} height={5} rx={1} fill="#c9c9c9" />
-          <circle cx={14} cy={14} r={1.6} fill="#e2313f" />
+          <circle cx={14} cy={14} r={1.6} fill="#db782d" />
         </Topo>
       </>
     ),
@@ -114,7 +114,7 @@ const ELEMENTOS: Elemento[] = [
         <FaceEsquerda y0={3}>
           <rect x={2} y={18} width={10} height={2} rx={1} fill="#6b6b6b" />
           <rect x={2} y={8} width={10} height={7} rx={1.5} fill="#c9c9c9" />
-          <rect x={2} y={4} width={6} height={2} rx={1} fill="#e2313f" />
+          <rect x={2} y={4} width={6} height={2} rx={1} fill="#db782d" />
         </FaceEsquerda>
       </>
     ),
@@ -165,7 +165,7 @@ function Orbitas({ frente, pontos }: { frente: boolean; pontos: { x: number; y: 
       {pontos
         .filter((p) => p.frente === frente)
         .map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r={2.6} fill="#e2313f" />
+          <circle key={i} cx={p.x} cy={p.y} r={2.6} fill="#db782d" />
         ))}
     </g>
   );
@@ -241,8 +241,8 @@ export default function HeroArtSvg() {
       >
         <defs>
           <radialGradient id="hero-brilho">
-            <stop offset="0%" stopColor="#e2313f" stopOpacity={0.14} />
-            <stop offset="100%" stopColor="#e2313f" stopOpacity={0} />
+            <stop offset="0%" stopColor="#db782d" stopOpacity={0.14} />
+            <stop offset="100%" stopColor="#db782d" stopOpacity={0} />
           </radialGradient>
         </defs>
         <ellipse cx={0} cy={-60} rx={170} ry={170} fill="url(#hero-brilho)" />
