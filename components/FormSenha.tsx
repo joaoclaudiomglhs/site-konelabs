@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { ArrowRight, CircleAlert, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import type { EstadoAcesso } from "@/lib/propostaAcoes";
 
 export default function FormSenha({
@@ -39,6 +39,7 @@ export default function FormSenha({
         </button>
       </div>
       <p id="senha-erro" className="senha-erro" role="alert">
+        {estado.erro && <CircleAlert className="erro-icone" size={16} aria-hidden="true" />}
         {estado.erro}
       </p>
       <button type="submit" className="btn btn-primary senha-enviar" disabled={enviando}>
