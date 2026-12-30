@@ -3,32 +3,33 @@
   /* Noise de baixa opacidade: obrigatorio em todo fundo (pagina, header, cards, controles) */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --noise-size: 200px 200px;
-  /* Paleta laranja: fundo creme #FCF8EF, primaria #DB782D, secundarias #894221 e #7B4120, apoio #F7CC9D */
-  --bg: #fcf8ef;
+  /* Paleta de outono: fundo marfim #F8F1E6, primaria vermelho outonal #BF212F, texto marrom profundo #30231F,
+     superficie bege areia #E5CBA9. Secundarias (laranja queimado #D47638, mostarda #D5A143, verde oliva #777D48,
+     marrom castanha #704536) ficam nas ilustracoes. */
+  --bg: #f8f1e6;
   --surface: #ffffff;
-  --surface-2: #f6eedf;
-  --surface-raised: #f4ebdb;
-  --line: #ebe0cd;
-  --line-soft: #f6eedf;
-  --line-strong: #ebe0cd;
-  /* Borda de campos de formulario: contraste minimo de 3:1 com o fundo (WCAG 1.4.11). */
-  --line-input: #8a8178;
-  --text: #1c1c1c;
-  --text-body: #35302b;
-  --text-muted: #6b625a;
-  /* Primaria #DB782D so como preenchimento: texto escuro sobre ela tem 5,5:1, branco teria so 3,1:1.
-     Laranja como texto ou contorno sobre o fundo fica em 2,9:1, entao texto, links e foco usam a secundaria (6,9:1). */
-  --accent: #db782d;
-  --accent-ink: #894221;
-  --accent-light: #f7cc9d;
+  --surface-2: #f1e5d3;
+  --surface-raised: #eedfca;
+  --line: #e5cba9;
+  --line-soft: #f1e5d3;
+  --line-strong: #e5cba9;
+  /* Borda de campos de formulario: contraste minimo de 3:1 com o fundo (WCAG 1.4.11), 3,7:1. */
+  --line-input: #8c7a6c;
+  --text: #30231f;
+  --text-body: #4a3a33;
+  --text-muted: #6e5a50;
+  /* Primaria #BF212F: texto branco sobre ela tem 6,1:1. Como texto ou contorno sobre o fundo marfim fica em 5,4:1. */
+  --accent: #bf212f;
+  --accent-ink: #bf212f;
+  --accent-light: #e5cba9;
   --success: #007a33;
-  /* Hover e pressionado escurecem para as secundarias; o texto passa a branco (7,3:1 e 8,0:1) */
-  --accent-hover: #894221;
-  --accent-pressed: #7b4120;
+  /* Hover e pressionado escurecem o vermelho; o texto continua branco (8,0:1 e 10,3:1) */
+  --accent-hover: #9e1b27;
+  --accent-pressed: #7f1620;
   --on-accent-hover: #ffffff;
   /* Apoio: superficies e aneis de foco */
-  --accent-soft: #f7cc9d;
-  --on-accent: #1c1c1c;
+  --accent-soft: #e5cba9;
+  --on-accent: #ffffff;
   --warning: #8b480b;
   /* Erro: sempre com icone e texto */
   --danger: #c62828;
@@ -50,7 +51,7 @@
   --spring-duration: 0.6s;
 
   /* Blur do menu: parte da estetica Mova Digital */
-  --header-bg: rgba(252, 248, 239, 0.72);
+  --header-bg: rgba(248, 241, 230, 0.72);
   /* Painel do menu mobile e sombra de elementos que flutuam (guidelines, secao 14) */
   --panel-bg: #ffffff;
   --shadow-float: 0 8px 24px rgba(28, 28, 28, 0.12);
@@ -99,7 +100,7 @@ body {
   position: absolute;
   width: clamp(200px, 30vw, 420px);
   aspect-ratio: 1;
-  background-image: radial-gradient(circle, #ddcfb8 1.3px, transparent 1.8px);
+  background-image: radial-gradient(circle, #dcc19c 1.3px, transparent 1.8px);
   background-size: 20px 20px;
 }
 
