@@ -73,7 +73,7 @@ const ELEMENTOS: Elemento[] = [
           <path d="M12 17 L10 9" fill="none" stroke="#6b6b6b" strokeWidth={1.6} strokeLinecap="round" />
           <path d="M14 16 L17 13 L14 10" fill="none" stroke="#777d48" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
           <rect x={5} y={4} width={20} height={2} rx={1} fill="#6b6b6b" />
-          <rect className="art-blink" x={21} y={9} width={1.4} height={4} fill="#777d48" />
+          <rect className="art-blink" x={21} y={9} width={1.4} height={4} fill="#d5a143" />
         </FaceEsquerda>
       </>
     ),
@@ -88,7 +88,7 @@ const ELEMENTOS: Elemento[] = [
         <Caixa x={4} y={4} z={24} w={14} d={14} h={2.5} tom={TONS.papel} />
         <Topo z0={26.5}>
           <rect x={6} y={6} width={5} height={5} rx={1} fill="#c9c9c9" />
-          <circle cx={14} cy={14} r={1.6} fill="#bf212f" />
+          <circle cx={14} cy={14} r={1.6} fill="#d47638" />
         </Topo>
       </>
     ),
@@ -114,7 +114,7 @@ const ELEMENTOS: Elemento[] = [
         <FaceEsquerda y0={3}>
           <rect x={2} y={18} width={10} height={2} rx={1} fill="#6b6b6b" />
           <rect x={2} y={8} width={10} height={7} rx={1.5} fill="#c9c9c9" />
-          <rect x={2} y={4} width={6} height={2} rx={1} fill="#bf212f" />
+          <rect x={2} y={4} width={6} height={2} rx={1} fill="#d47638" />
         </FaceEsquerda>
       </>
     ),

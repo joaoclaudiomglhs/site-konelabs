@@ -4,8 +4,9 @@
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --noise-size: 200px 200px;
   /* Paleta de outono: fundo marfim #F8F1E6, primaria vermelho outonal #BF212F, texto marrom profundo #30231F,
-     superficie bege areia #E5CBA9. Secundarias (laranja queimado #D47638, mostarda #D5A143, verde oliva #777D48,
-     marrom castanha #704536) ficam nas ilustracoes. */
+     superficie bege areia #E5CBA9 e contraste marrom castanha #704536 no texto corrido (7,2:1).
+     Laranja queimado, mostarda e verde oliva nao passam de 4,5:1 como texto sobre o marfim:
+     ficam em preenchimentos, pontos e ilustracoes, ou como fundo com texto escuro. */
   --bg: #f8f1e6;
   --surface: #ffffff;
   --surface-2: #f1e5d3;
@@ -16,7 +17,7 @@
   /* Borda de campos de formulario: contraste minimo de 3:1 com o fundo (WCAG 1.4.11), 3,7:1. */
   --line-input: #8c7a6c;
   --text: #30231f;
-  --text-body: #4a3a33;
+  --text-body: #704536;
   --text-muted: #6e5a50;
   /* Primaria #BF212F: texto branco sobre ela tem 6,1:1. Como texto ou contorno sobre o fundo marfim fica em 5,4:1. */
   --accent: #bf212f;
@@ -30,6 +31,10 @@
   /* Apoio: superficies e aneis de foco */
   --accent-soft: #e5cba9;
   --on-accent: #ffffff;
+  /* Secundaria, destaque e complementar: so preenchimento e decoracao */
+  --secondary: #d47638;
+  --highlight: #d5a143;
+  --complement: #777d48;
   --warning: #8b480b;
   /* Erro: sempre com icone e texto */
   --danger: #c62828;
@@ -231,9 +236,10 @@ button {
   border-radius: var(--radius);
 }
 
+/* Selecao em mostarda com texto marrom profundo (6,5:1) */
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--highlight);
+  color: var(--text);
 }
 
 .skip-link {
@@ -327,7 +333,7 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--secondary);
 }
 
 .h2 {

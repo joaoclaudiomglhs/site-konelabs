@@ -199,7 +199,7 @@ const FACES = {
       const bw = 52;
       const x = 52 + i * (bw + 30);
       const bh = (h - 110) * a;
-      retangulo(c, x, h - 56 - bh, bw, bh, 10, i === alturas.length - 1 ? COR.marca : i === 2 ? 0xa3a3a3 : COR.g4);
+      retangulo(c, x, h - 56 - bh, bw, bh, 10, i === alturas.length - 1 ? COR.marca : i === 2 ? 0xd47638 : i === 1 ? 0xd5a143 : COR.g4);
     });
     retangulo(c, 40, h - 46, w - 80, 4, 2, COR.detalheCartao);
   },

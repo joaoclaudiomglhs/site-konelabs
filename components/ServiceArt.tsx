@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 import type { Servico } from "@/content/site";
 
 // Ilustracoes isometricas (3D) dos servicos, desenhadas em SVG puro, sem dependencia.
-// Paleta fechada do sistema (cinzas da marca) e vermelho #BF212F so em um ou dois detalhes por cena.
+// Cinzas da marca com vermelho #BF212F em um ou dois detalhes por cena, lateral em marrom castanha #704536 e cursor em mostarda #D5A143.
 // Movimento so com transform e opacity (classes .art-*), desligado com prefers-reduced-motion.
 
 const K = 0.866;
@@ -21,7 +21,7 @@ export const TONS = {
   medio: { top: "#3a3a3a", left: "#2b2b2b", right: "#212121" },
   claro: { top: "#6b6b6b", left: "#4a4a4a", right: "#3a3a3a" },
   papel: { top: "#ededed", left: "#c9c9c9", right: "#a3a3a3" },
-  marca: { top: "#d8434f", left: "#bf212f", right: "#9e1b27" },
+  marca: { top: "#d8434f", left: "#bf212f", right: "#704536" },
 } satisfies Record<string, Tom>;
 
 // Caixa com as tres faces visiveis: topo, face frontal esquerda (y maximo) e face frontal direita (x maximo).
@@ -150,7 +150,7 @@ function FrontEnd() {
         </g>
         <rect x={12} y={15} width={30} height={2} rx={1} fill="#4a4a4a" />
         <rect x={12} y={10} width={20} height={2} rx={1} fill="#4a4a4a" />
-        <rect className="art-blink" x={34} y={9} width={1.6} height={5} fill="#bf212f" />
+        <rect className="art-blink" x={34} y={9} width={1.6} height={5} fill="#d5a143" />
       </FaceEsquerda>
       <g className="art-bob art-delay-1">
         <Caixa x={46} y={46} z={9} w={10} d={10} h={10} tom={TONS.papel} />
