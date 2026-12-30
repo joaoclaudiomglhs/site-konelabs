@@ -5,7 +5,7 @@
 // Uso:
 //   node scripts/gerar-capas.mjs           tira prints novos dos sites e monta as capas
 //   node scripts/gerar-capas.mjs --montar  so monta, com os prints que ja estao em .capas-fonte/
-// Saida: public/capas/<slug>.jpg. As margens laterais deixam a janela e o aparelho inteiros quando
+// Saida: public/capas/<slug>.jpg e, para o mosaico do hero da home, public/capas/hero/<slug>.jpg. As margens laterais deixam a janela e o aparelho inteiros quando
 // o mosaico do hero corta a capa para 1 x 0,86, e a faixa livre embaixo fica para o rotulo em pilula.
 //
 // Usa o Playwright com Chromium, que nao e dependencia do projeto: rode onde ele estiver instalado.
@@ -94,9 +94,19 @@ body { position: relative; background: ${ruido} 0 0 / 200px 200px, #e5cba9; }
 <div class="aparelho"><img src="data:image/png;base64,${celular}" alt=""></div>
 </body></html>`;
 
+// Versao simples para o mosaico do hero: so a tela de desktop, maior e sangrando pela direita,
+// sem barra de navegador, sem celular e sem pontos. Ja sai na proporcao do mosaico (1 x 0,86),
+// com a faixa de baixo livre para o rotulo em pilula.
+const modeloHero = (desktop) => `<!doctype html><html><head><meta charset="utf-8"><style>
+html, body { margin: 0; width: 1200px; height: 1032px; overflow: hidden; }
+body { position: relative; background: ${ruido} 0 0 / 200px 200px, #e5cba9; }
+img { position: absolute; left: 96px; top: 80px; width: 1180px; display: block; border-radius: 22px;
+  box-shadow: 0 32px 64px -16px rgba(112, 69, 54, 0.38); }
+</style></head><body><img src="data:image/png;base64,${desktop}" alt=""></body></html>`;
+
 const navegador = await chromium.launch();
 await mkdir(fonte, { recursive: true });
-await mkdir(saida, { recursive: true });
+await mkdir(path.join(saida, "hero"), { recursive: true });
 
 if (!process.argv.includes("--montar")) {
   for (const p of projetos) {
@@ -112,6 +122,14 @@ for (const p of projetos) {
   await pagina.setContent(modelo(desktop, celular), { waitUntil: "load" });
   const arquivo = path.join(saida, `${p.slug}.jpg`);
   await pagina.screenshot({ path: arquivo, type: "jpeg", quality: 86 });
+  console.log(arquivo);
+}
+const paginaHero = await navegador.newPage({ viewport: { width: 1200, height: 1032 } });
+for (const p of projetos) {
+  const desktop = (await readFile(path.join(fonte, `${p.slug}-desktop.png`))).toString("base64");
+  await paginaHero.setContent(modeloHero(desktop), { waitUntil: "load" });
+  const arquivo = path.join(saida, "hero", `${p.slug}.jpg`);
+  await paginaHero.screenshot({ path: arquivo, type: "jpeg", quality: 86 });
   console.log(arquivo);
 }
 await navegador.close();

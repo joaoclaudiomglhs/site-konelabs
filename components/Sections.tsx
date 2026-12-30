@@ -101,6 +101,7 @@ const atalhos = [
 ];
 
 // Mosaico de capas ao lado do titulo: os quatro projetos mais recentes, cada um com rotulo em pilula.
+// Usa a versao simples da capa (public/capas/hero, gerada por scripts/gerar-capas.mjs).
 const destaques = projetos.slice(0, 4);
 
 export function Hero() {
@@ -138,7 +139,7 @@ export function Hero() {
             <RevealItem as="li" key={p.slug} className="hero-peca">
               <Link href={`/projetos/${p.slug}`} className="hero-peca-link">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.capa} alt="" />
+                <img src={`/capas/hero/${p.slug}.jpg`} alt="" />
                 <span className="hero-pilula">
                   {p.nome}
                   <ArrowRight size={14} aria-hidden="true" />
