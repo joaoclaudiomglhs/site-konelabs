@@ -16,7 +16,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 export type Cena = { destruir: () => void };
 
 const COR = {
-  fundo: 0xffffff,
+  fundo: 0xf8f1e6,
   g1: 0x1b1b1b,
   faceCartao: 0xf6f6f6,
   corpoCartao: 0xe2e2e5,
@@ -24,10 +24,12 @@ const COR = {
   g4: 0x6b6b6b,
   papel: 0xededed,
   // Detalhes de destaque nos cards e pontos de luz
-  marca: 0xe2313f,
-  // Cores do logo: vermelho da marca na frente, tom mais escuro nas laterais da extrusao
-  logo: 0xbe202e,
-  logoLateral: 0x7e1520,
+  marca: 0xbf212f,
+  // Cores do logo: moldura e letras em vermelho na frente, tons mais escuros nas laterais da extrusao
+  moldura: 0xbf212f,
+  molduraLateral: 0x7f1620,
+  letras: 0xbf212f,
+  letrasLateral: 0x7f1620,
 };
 
 // ---------- Formas do logo ----------
@@ -60,7 +62,7 @@ function formasDoLogo() {
   const v = poligono([[263.5, 548.2], [321.5, 548.2], [364.2, 666.2], [406.8, 548.2], [463.8, 548.2], [387.5, 737], [339, 737]]) as THREE.Shape;
   const a = poligono([[611.5, 522.5], [661.5, 522.5], [740.5, 711.5], [686.2, 711.5], [671.2, 677.8], [600, 677.8], [585.5, 711.5], [531.8, 711.5]]) as THREE.Shape;
   a.holes.push(poligono([[635.5, 585.3], [656.2, 637.7], [614.8, 637.7]], THREE.Path));
-  return [molduras, m, o, v, a];
+  return { molduras: [molduras], letras: [m, o, v, a] };
 }
 
 // ---------- Texturas desenhadas em canvas ----------
@@ -171,7 +173,7 @@ const FACES = {
     c.lineCap = "round";
     c.lineJoin = "round";
     c.lineWidth = 16;
-    c.strokeStyle = "#be202e";
+    c.strokeStyle = "#bf212f";
     c.beginPath();
     c.moveTo(110, 70); c.lineTo(66, 114); c.lineTo(110, 158);
     c.moveTo(200, 70); c.lineTo(244, 114); c.lineTo(200, 158);
@@ -180,7 +182,7 @@ const FACES = {
     c.beginPath(); c.moveTo(170, 60); c.lineTo(140, 168); c.stroke();
     retangulo(c, 66, 206, w * 0.58, 18, 9, COR.g4);
     retangulo(c, 66, 242, w * 0.36, 18, 9, 0xa3a3a3);
-    retangulo(c, 66 + w * 0.36 + 16, 236, 8, 30, 4, "#be202e");
+    retangulo(c, 66 + w * 0.36 + 16, 236, 8, 30, 4, "#bf212f");
   },
   celular: (c: CanvasRenderingContext2D, w: number, h: number) => {
     retangulo(c, 0, 0, w, h, 44, COR.papel);
@@ -197,7 +199,7 @@ const FACES = {
       const bw = 52;
       const x = 52 + i * (bw + 30);
       const bh = (h - 110) * a;
-      retangulo(c, x, h - 56 - bh, bw, bh, 10, i === alturas.length - 1 ? COR.marca : i === 2 ? 0xa3a3a3 : COR.g4);
+      retangulo(c, x, h - 56 - bh, bw, bh, 10, i === alturas.length - 1 ? COR.marca : i === 2 ? 0xd47638 : i === 1 ? 0xd5a143 : COR.g4);
     });
     retangulo(c, 40, h - 46, w - 80, 4, 2, COR.detalheCartao);
   },
@@ -259,7 +261,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   const principal = new THREE.DirectionalLight(0xffffff, 2.8);
   principal.position.set(-5, 6, 6);
   cena.add(principal);
-  const preenchimento = new THREE.DirectionalLight(0xffd6da, 0.35);
+  const preenchimento = new THREE.DirectionalLight(0xf5dcc0, 0.35);
   preenchimento.position.set(6, -1, 4);
   cena.add(preenchimento);
   const contraluz = new THREE.DirectionalLight(0xffffff, 1.4);
@@ -274,15 +276,21 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   const escala = 3.3 / LOGO.altura; // aqui o logo mede 3.3 de altura
   const simbolo = new THREE.Group();
   const espessura = 46;
-  const logoGeo = new THREE.ExtrudeGeometry(formasDoLogo(), { depth: espessura, bevelEnabled: false, curveSegments: 48 });
+  const formas = formasDoLogo();
+  const extrusao = { depth: espessura, bevelEnabled: false, curveSegments: 48 };
+  const molduraGeo = new THREE.ExtrudeGeometry(formas.molduras, extrusao);
+  const letrasGeo = new THREE.ExtrudeGeometry(formas.letras, extrusao);
   // Grupo 0 da ExtrudeGeometry: frente e verso; grupo 1: laterais.
-  const matLogoFrente = new THREE.MeshBasicMaterial({ color: COR.logo, fog: false });
-  const matLogoLateral = new THREE.MeshBasicMaterial({ color: COR.logoLateral, fog: false });
-  const logo = new THREE.Mesh(logoGeo, [matLogoFrente, matLogoLateral]);
+  const matMolduraFrente = new THREE.MeshBasicMaterial({ color: COR.moldura, fog: false });
+  const matMolduraLateral = new THREE.MeshBasicMaterial({ color: COR.molduraLateral, fog: false });
+  const matLetrasFrente = new THREE.MeshBasicMaterial({ color: COR.letras, fog: false });
+  const matLetrasLateral = new THREE.MeshBasicMaterial({ color: COR.letrasLateral, fog: false });
+  const moldura = new THREE.Mesh(molduraGeo, [matMolduraFrente, matMolduraLateral]);
+  const letras = new THREE.Mesh(letrasGeo, [matLetrasFrente, matLetrasLateral]);
   // Painel da esquerda branco; o da direita com a sombra da dobra junto da emenda, como no logo.
   const texDobra = textura(256, 4, (c, w, h) => {
     const g = c.createLinearGradient(0, 0, w, 0);
-    [[0, "#d9d9d9"], [0.13, "#e8e8e8"], [0.24, "#f3f3f3"], [0.36, "#fbfbfb"], [0.5, "#ffffff"]].forEach(([o, cor]) => g.addColorStop(o as number, cor as string));
+    [[0, "#e5cba9"], [0.13, "#ecd8bd"], [0.24, "#f2e5d3"], [0.36, "#f8f1e6"], [0.5, "#ffffff"]].forEach(([o, cor]) => g.addColorStop(o as number, cor as string));
     c.fillStyle = g;
     c.fillRect(0, 0, w, h);
   });
@@ -293,7 +301,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   painelEsq.position.set(ponto(363.5, 0).x, ponto(0, 513).y, 0.5);
   const painelDir = new THREE.Mesh(painelGeo, matPainelDir);
   painelDir.position.set(ponto(636.5, 0).x, ponto(0, 487).y, 0.5);
-  simbolo.add(painelEsq, painelDir, logo);
+  simbolo.add(painelEsq, painelDir, moldura, letras);
   simbolo.scale.setScalar(escala);
   simbolo.position.y = 0.35;
   // Leve giro para mostrar a espessura das letras.
@@ -303,7 +311,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   cena.add(simbolo);
 
   // Brilho vermelho atras do simbolo e sombra de contato abaixo dele
-  const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: gradienteRadial("rgba(226,49,63,A)", 0.16), depthWrite: false, transparent: true }));
+  const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: gradienteRadial("rgba(191, 33, 47,A)", 0.16), depthWrite: false, transparent: true }));
   brilho.scale.set(7.5, 7.5, 1);
   brilho.position.set(0, 0.2, -2.5);
   raiz.add(brilho);
@@ -330,7 +338,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
     return { ...o, grupo };
   });
 
-  const descartaveis: { dispose: () => void }[] = [logoGeo, matLogoFrente, matLogoLateral, texDobra, painelGeo, matPainelEsq, matPainelDir, ambiente, pmrem];
+  const descartaveis: { dispose: () => void }[] = [molduraGeo, letrasGeo, matMolduraFrente, matMolduraLateral, matLetrasFrente, matLetrasLateral, texDobra, painelGeo, matPainelEsq, matPainelDir, ambiente, pmrem];
 
   // Linhas pontilhadas das orbitas: o anel gira devagar, entao os tracos parecem correr pela linha.
   const aneis = orbitas.map((o, i) => {
@@ -346,7 +354,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   });
 
   // Pontos de luz que percorrem as orbitas
-  const texPonto = gradienteRadial("rgba(226,49,63,A)", 1);
+  const texPonto = gradienteRadial("rgba(191, 33, 47,A)", 1);
   descartaveis.push(texPonto);
   const pontos = orbitas.flatMap((o, i) =>
     [0, Math.PI].slice(0, i === 1 ? 2 : 1).map((fase) => {

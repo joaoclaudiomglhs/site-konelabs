@@ -3,47 +3,63 @@
   /* Noise de baixa opacidade: obrigatorio em todo fundo (pagina, header, cards, controles) */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --noise-size: 200px 200px;
-  --bg: #ffffff;
+  /* Paleta de outono: fundo marfim #F8F1E6, primaria vermelho outonal #BF212F, texto marrom profundo #30231F,
+     superficie bege areia #E5CBA9 e contraste marrom castanha #704536 no texto corrido (7,2:1).
+     Laranja queimado, mostarda e verde oliva nao passam de 4,5:1 como texto sobre o marfim:
+     ficam em preenchimentos, pontos e ilustracoes, ou como fundo com texto escuro. */
+  --bg: #f8f1e6;
   --surface: #ffffff;
-  --surface-2: #f6f6f6;
-  --surface-raised: #f3f4f6;
-  --line: #e1dfe7;
-  --line-soft: #f6f6f6;
-  --line-strong: #e1dfe7;
-  /* Borda de campos de formulario: contraste minimo de 3:1 com o fundo (WCAG 1.4.11). */
-  --line-input: #86858c;
-  --text: #101011;
-  --text-body: #2b2b2c;
-  --text-muted: #606266;
-  /* Vermelho da marca Mova Digital (#BE202E): contraste de 6,1:1 sobre branco, serve a texto e botoes */
-  --accent: #be202e;
-  --accent-ink: var(--accent);
-  --accent-light: #ff5a66;
+  --surface-2: #f1e5d3;
+  --surface-raised: #eedfca;
+  --line: #e5cba9;
+  --line-soft: #f1e5d3;
+  --line-strong: #e5cba9;
+  /* Borda de campos de formulario: contraste minimo de 3:1 com o fundo (WCAG 1.4.11), 3,7:1. */
+  --line-input: #8c7a6c;
+  --text: #30231f;
+  --text-body: #704536;
+  --text-muted: #6e5a50;
+  /* Primaria #BF212F: texto branco sobre ela tem 6,1:1. Como texto ou contorno sobre o fundo marfim fica em 5,4:1. */
+  --accent: #bf212f;
+  --accent-ink: #bf212f;
+  --accent-light: #e5cba9;
   --success: #007a33;
-  --accent-hover: #9e1a26;
+  /* Hover e pressionado escurecem o vermelho; o texto continua branco (8,0:1 e 10,3:1) */
+  --accent-hover: #9e1b27;
+  --accent-pressed: #7f1620;
+  --on-accent-hover: #ffffff;
+  /* Apoio: superficies e aneis de foco */
+  --accent-soft: #e5cba9;
   --on-accent: #ffffff;
+  /* Secundaria, destaque e complementar: so preenchimento e decoracao */
+  --secondary: #d47638;
+  --highlight: #d5a143;
+  --complement: #777d48;
   --warning: #8b480b;
+  /* Erro: sempre com icone e texto */
   --danger: #c62828;
 
-  /* Inter em toda a interface. Space Mono so em rotulos pequenos, metadados e numeros de apoio. */
-  --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Lexend em toda a interface. Space Mono so em rotulos pequenos, metadados e numeros de apoio. */
+  --font: "Lexend Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font);
   --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --container: 1180px;
   --gutter: clamp(16px, 4vw, 40px);
   --section-y: clamp(64px, 8vw, 104px);
-  --radius: 14px;
-  --radius-control: 10px;
+  /* Cantos generosos, como nos cards do Inter e do app */
+  --radius: 20px;
+  --radius-lg: 28px;
+  --radius-control: 12px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Curva de mola para deslocamentos em elementos interativos */
   --spring: linear(0, 0.033, 0.118, 0.236, 0.372, 0.513, 0.648, 0.77, 0.875, 0.961, 1.028, 1.075, 1.106, 1.122, 1.126, 1.122, 1.111, 1.095, 1.078, 1.06, 1.043, 1.028, 1.015, 1.004, 0.996, 0.99, 0.986, 0.985, 0.984, 0.985, 0.986, 0.988, 0.99, 0.993, 0.995, 0.997, 0.998, 1, 1.001, 1.001, 1);
   --spring-duration: 0.6s;
 
   /* Blur do menu: parte da estetica Mova Digital */
-  --header-bg: rgba(255, 255, 255, 0.72);
+  --header-bg: rgba(248, 241, 230, 0.72);
   /* Painel do menu mobile e sombra de elementos que flutuam (guidelines, secao 14) */
   --panel-bg: #ffffff;
-  --shadow-float: 0 8px 24px rgba(15, 15, 15, 0.12);
+  --shadow-float: 0 8px 24px rgba(28, 28, 28, 0.12);
 }
 
 *,
@@ -89,7 +105,7 @@ body {
   position: absolute;
   width: clamp(200px, 30vw, 420px);
   aspect-ratio: 1;
-  background-image: radial-gradient(circle, #cbc9d3 1.3px, transparent 1.8px);
+  background-image: radial-gradient(circle, #dcc19c 1.3px, transparent 1.8px);
   background-size: 20px 20px;
 }
 
@@ -209,9 +225,21 @@ button {
   border-radius: 50%;
 }
 
+/* Cards arredondados: o contorno de foco acompanha o canto */
+.hero-peca-link:focus-visible,
+.service-link:focus-visible,
+.work-card:focus-visible {
+  border-radius: var(--radius-lg);
+}
+
+.atalho:focus-visible {
+  border-radius: var(--radius);
+}
+
+/* Selecao em mostarda com texto marrom profundo (6,5:1) */
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--highlight);
+  color: var(--text);
 }
 
 .skip-link {
@@ -253,6 +281,22 @@ button {
   border-top: 1px solid var(--line);
 }
 
+/* Faixa branca de largura total, alternando com o fundo creme, como as secoes do site do Inter.
+   A cor da faixa ja separa o conteudo, entao a linha some nela e na secao seguinte. */
+.section-band {
+  background: var(--noise) 0 0 / var(--noise-size), var(--surface);
+}
+
+.section-band,
+.section-band + .section,
+.hero + .section {
+  border-top-color: transparent;
+}
+
+.hero + .section {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
 /* Cabecalho de secao: tag somente antes do H2 */
 .section-head {
   display: grid;
@@ -289,12 +333,14 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--secondary);
 }
 
 .h2 {
-  font-size: clamp(28px, 3.6vw, 44px);
-  line-height: 1.15;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 600;
 }
 
 .lead {
@@ -338,7 +384,7 @@ button {
 /* Botao principal: vermelho preenchido, so na acao mais importante da tela */
 .btn-primary {
   background: var(--accent);
-  border-color: var(--accent-ink);
+  border-color: var(--accent);
   color: var(--on-accent);
 }
 
@@ -350,10 +396,22 @@ button {
 .btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
+  color: var(--on-accent-hover);
+}
+
+.btn-primary:hover .btn-icon,
+.btn-primary:hover svg {
+  color: var(--on-accent-hover);
 }
 
 .btn:active {
   transform: translateY(0);
+}
+
+.btn-primary:active {
+  background: var(--accent-pressed);
+  border-color: var(--accent-pressed);
+  color: var(--on-accent-hover);
 }
 
 /* O icone se desloca na direcao da seta, com mola */
@@ -392,37 +450,48 @@ button {
   color: var(--text);
 }
 
-/* Header: barra simples com logo, links e Contato. No topo fica sem fundo; ao rolar, ganha
-   fundo claro e uma linha embaixo. */
+/* Header: barra em pilula que flutua sobre a pagina, como no site do Inter.
+   No topo fica sem sombra; ao rolar, ganha sombra para se destacar do conteudo. */
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid transparent;
-  transition:
-    background-color 0.25s var(--ease),
-    border-color 0.25s var(--ease);
-}
-
-.header[data-scrolled="true"],
-.header[data-menu-aberto] {
-  border-bottom-color: var(--line);
-  background: var(--noise) 0 0 / var(--noise-size), var(--header-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header {
-    transition: none;
-  }
+  padding: 12px var(--gutter) 0;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   gap: 24px;
-  min-height: 72px;
+  min-height: 64px;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  padding-inline: 12px 8px;
+  border-radius: 999px;
+  /* Vidro como no menu do Inter: branco bem translucido com desfoque forte, o conteudo aparece por tras */
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 2px 12px rgba(60, 40, 20, 0.06);
+  transition: box-shadow 0.3s var(--ease);
+}
+
+.header[data-scrolled="true"] .header-inner,
+.header[data-menu-aberto] .header-inner {
+  box-shadow: 0 8px 28px rgba(60, 40, 20, 0.1);
+}
+
+/* Sem suporte a desfoque, o fundo fica quase opaco para o texto do menu continuar legivel */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header-inner {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-inner {
+    transition: none;
+  }
 }
 
 .header-logo {
@@ -452,15 +521,17 @@ button {
   min-height: 44px;
   padding: 8px 12px;
   border-radius: 999px;
-  color: var(--text-muted);
+  /* Cor do texto principal: o menu e translucido e precisa de contraste sobre qualquer fundo */
+  color: var(--text);
   font-size: .925rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: color 0.2s var(--ease);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
 .header-item:hover {
   color: var(--text);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .header-contato,
@@ -485,15 +556,16 @@ button {
 /* Menu mobile: lista abaixo da barra, com rolagem propria */
 .mobile-nav {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  max-height: calc(100dvh - 72px);
+  top: calc(100% + 8px);
+  left: var(--gutter);
+  right: var(--gutter);
+  max-height: calc(100dvh - 96px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 8px var(--gutter) 24px;
-  border-bottom: 1px solid var(--line);
-  background: var(--noise) 0 0 / var(--noise-size), var(--bg);
+  padding: 8px 20px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--noise) 0 0 / var(--noise-size), var(--panel-bg);
+  box-shadow: 0 16px 40px rgba(60, 40, 20, 0.16);
 }
 
 html.menu-aberto {
@@ -512,7 +584,7 @@ html.menu-aberto {
 }
 
 .mobile-nav-link:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .mobile-nav-cta {
@@ -523,7 +595,8 @@ html.menu-aberto {
 
 @media (max-width: 1000px) {
   .header-inner {
-    min-height: 64px;
+    min-height: 60px;
+    padding-inline: 16px 8px;
   }
 
   .header-nav,
@@ -532,7 +605,7 @@ html.menu-aberto {
   }
 
   .mobile-nav {
-    max-height: calc(100dvh - 64px);
+    max-height: calc(100dvh - 88px);
   }
 
   .menu-toggle {
@@ -540,7 +613,7 @@ html.menu-aberto {
     place-items: center;
     width: 44px;
     height: 44px;
-    margin-right: -10px;
+    margin-right: 0;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -619,30 +692,34 @@ html.menu-aberto {
   padding-top: clamp(40px, 6vw, 72px);
 }
 
-/* Hero */
+/* Hero: texto a esquerda e mosaico de capas a direita, como as vitrines de produto do Inter.
+   Abaixo, uma fileira de atalhos no estilo das acoes rapidas do app. */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(64px, 12vw, 160px) clamp(56px, 8vw, 104px);
+  padding-block: clamp(40px, 7vw, 96px) clamp(48px, 6vw, 80px);
 }
 
-.hero-text {
-  max-width: 880px;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.hero-text .hero-title,
-.hero-text .lead {
-  margin-inline: auto;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
 }
 
 /* Linha discreta acima do titulo sobre a troca de marca */
 .hero-aviso {
-  margin: 0 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(28, 28, 28, 0.06);
   color: var(--text-muted);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -651,141 +728,229 @@ html.menu-aberto {
   font-weight: 600;
 }
 
-.hero-art {
-  width: 100%;
-  max-width: 680px;
-  margin-inline: auto;
-  touch-action: pan-y;
-}
-
-/* Cena 3D: quadro com proporcao fixa, o canvas ocupa tudo e entra com fade quando estiver pronto */
-.hero-scene {
-  position: relative;
-  width: 100%;
-  max-width: 720px;
-  aspect-ratio: 1 / 0.92;
-  margin-inline: auto;
-  touch-action: pan-y;
-}
-
-.hero-scene canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  opacity: 0;
-  transition: opacity 0.8s var(--ease);
-}
-
-.hero-scene[data-pronto="true"] canvas {
-  opacity: 1;
-}
-
-.hero-art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-@media (max-width: 1000px) {
-  .hero-art,
-  .hero-scene {
-    max-width: 520px;
-  }
-}
-
 .hero-title {
-  font-size: clamp(36px, 4.8vw, 60px);
-  line-height: 1.12;
-  max-width: 22ch;
+  font-size: clamp(36px, 4.6vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  max-width: 18ch;
 }
 
 .hero-bottom {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: end;
-  gap: 32px;
+  gap: 0;
+  margin-top: 24px;
+}
+
+.hero-bottom .lead {
+  max-width: 46ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
-/* Indicador de rolagem do hero, igual ao da proposta comercial */
-.scroll-cue {
-  display: flex;
-  flex-direction: column;
+/* Mosaico: quatro capas com cantos bem arredondados, deslocadas em alturas diferentes */
+.hero-mosaico {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+/* Deslocamento por margem: o transform fica livre para a animacao de entrada */
+.hero-peca:nth-child(even) {
+  margin-top: clamp(24px, 4vw, 56px);
+}
+
+.hero-peca:nth-child(odd) {
+  margin-bottom: clamp(24px, 4vw, 56px);
+}
+
+.hero-peca-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 0.86;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: 0 12px 32px rgba(60, 40, 20, 0.12);
+}
+
+.hero-peca-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s var(--ease);
+}
+
+/* Rotulo em pilula escura e translucida sobre a capa, com seta */
+.hero-pilula {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  width: max-content;
-  margin: clamp(32px, 5vw, 56px) auto 0;
-  padding: 8px 12px;
-  border-radius: var(--radius-control);
-  color: var(--text-muted);
-  transition: color 0.25s var(--ease);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(28, 24, 20, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: background-color 0.25s var(--ease);
 }
 
-.scroll-cue:hover,
-.scroll-cue:focus-visible {
+.hero-pilula svg {
+  transition: transform var(--spring-duration) var(--spring);
+}
+
+.hero-peca-link:hover img,
+.hero-peca-link:focus-visible img {
+  transform: translateY(-3%);
+}
+
+.hero-peca-link:hover .hero-pilula,
+.hero-peca-link:focus-visible .hero-pilula {
+  background: var(--accent-pressed);
+}
+
+.hero-peca-link:hover .hero-pilula svg,
+.hero-peca-link:focus-visible .hero-pilula svg {
+  transform: translateX(3px);
+}
+
+/* Atalhos: icone em circulo claro e nome embaixo, como as acoes rapidas do app */
+.atalhos-wrap {
+  margin-top: clamp(72px, 9vw, 120px);
+}
+
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(28, 28, 28, 0.05);
+}
+
+.atalho {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 8px;
+  border-radius: var(--radius);
+  text-align: center;
+  transition: background-color 0.2s var(--ease);
+}
+
+.atalho-icone {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--accent-ink);
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform var(--spring-duration) var(--spring);
+}
+
+.atalho-label {
+  max-width: 16ch;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--text);
 }
 
-.scroll-mouse {
-  display: block;
-  position: relative;
-  width: 24px;
-  height: 38px;
-  border: 2px solid currentColor;
-  border-radius: 14px;
+.atalho:hover {
+  background: var(--bg);
 }
 
-.scroll-mouse i {
-  position: absolute;
-  left: 50%;
-  top: 7px;
-  width: 4px;
-  height: 8px;
-  margin-left: -2px;
-  border-radius: 2px;
+.atalho:hover .atalho-icone,
+.atalho:focus-visible .atalho-icone {
   background: var(--accent);
-  animation: cue-dot 1.8s cubic-bezier(0.5, 0, 0.2, 1) infinite;
-}
-
-.scroll-chev {
-  animation: cue-chev 1.8s ease-in-out infinite;
-}
-
-@keyframes cue-dot {
-  0% { opacity: 0; transform: translateY(0); }
-  20% { opacity: 1; }
-  70% { opacity: 1; transform: translateY(12px); }
-  100% { opacity: 0; transform: translateY(14px); }
-}
-
-@keyframes cue-chev {
-  0%, 100% { opacity: 0.35; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(4px); }
+  color: var(--on-accent);
+  transform: translateY(-3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-mouse i,
-  .scroll-chev {
-    animation: none;
+  .hero-peca-link img,
+  .atalho-icone {
+    transition: none;
   }
 }
 
-.hero-bottom .lead {
-  max-width: 48ch;
-}
-
-@media (max-width: 720px) {
-  .hero-bottom {
+@media (max-width: 1000px) {
+  .hero-grid {
     grid-template-columns: 1fr;
-    align-items: start;
+  }
+
+  /* No celular as capas viram um carrossel horizontal, como os cards do app */
+  .hero-mosaico {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .hero-mosaico::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-peca {
+    flex: 0 0 min(62vw, 280px);
+    scroll-snap-align: start;
+  }
+
+  .hero-peca:nth-child(even),
+  .hero-peca:nth-child(odd) {
+    margin: 0;
+  }
+
+  .atalhos-wrap {
+    margin-top: 40px;
+  }
+
+  .atalhos {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 12px;
+  }
+
+  .atalhos::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atalhos > li {
+    flex: 0 0 104px;
+  }
+
+  .atalho-icone {
+    width: 54px;
+    height: 54px;
+  }
+
+  .atalho-label {
+    font-size: 13px;
   }
 }
 
@@ -806,9 +971,10 @@ html.menu-aberto {
 .service-link {
   display: grid;
   grid-template-rows: auto 1fr;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
   background: var(--noise), var(--surface);
+  box-shadow: 0 1px 2px rgba(28, 28, 28, 0.05);
   transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
 }
 
@@ -823,9 +989,9 @@ html.menu-aberto {
   display: grid;
   place-items: center;
   min-height: 176px;
+  margin: 8px 8px 0;
   padding: 8px 16px;
-  border-radius: var(--radius) var(--radius) 0 0;
-  border-bottom: 1px solid var(--line-soft);
+  border-radius: calc(var(--radius-lg) - 8px);
   background: var(--noise), radial-gradient(ellipse at center, var(--surface) 0%, var(--surface-2) 78%);
 }
 
@@ -1024,9 +1190,9 @@ html.menu-aberto {
 .work-cover {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   background: var(--noise) 0 0 / var(--noise-size), var(--surface);
 }
 
@@ -1100,9 +1266,9 @@ html.menu-aberto {
   display: grid;
   height: 100%;
   min-height: 104px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--noise) 0 0 / var(--noise-size), var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--noise) 0 0 / var(--noise-size), var(--bg);
   /* Curva sem ultrapassagem e duracao mais longa: subida e descida suaves, sem quique */
   transition:
     transform 0.5s var(--ease),
@@ -1190,9 +1356,10 @@ html.menu-aberto {
 
 /* Card de destaque: cinza mais claro, sem borda lateral */
 .card-raised {
-  background: var(--noise) 0 0 / var(--noise-size), var(--surface-raised);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  background: var(--noise) 0 0 / var(--noise-size), var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(28, 28, 28, 0.05);
 }
 
 .stat {
@@ -1202,6 +1369,10 @@ html.menu-aberto {
 }
 
 .stat-icon {
+  box-sizing: content-box;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--surface-2);
   color: var(--accent-ink);
   margin-bottom: 14px;
 }
@@ -1356,15 +1527,11 @@ html.menu-aberto {
   display: grid;
   gap: 16px;
   align-content: start;
-  padding: 24px;
+  padding: 28px;
   background: var(--noise) 0 0 / var(--noise-size), var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.contact-item.card-raised {
-  background: var(--noise) 0 0 / var(--noise-size), var(--surface-raised);
-  border-color: var(--line-strong);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(28, 28, 28, 0.05);
 }
 
 .contact-icon {
@@ -1801,7 +1968,7 @@ html.menu-aberto {
 .senha-campo input:focus-visible {
   outline: none;
   border-color: var(--accent-ink);
-  box-shadow: 0 0 0 3px rgba(190, 32, 46, 0.2);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .senha-campo input[aria-invalid="true"] {
@@ -1837,6 +2004,13 @@ html.menu-aberto {
 
 .senha-erro:empty {
   min-height: 0;
+}
+
+/* Icone de erro: o vermelho da marca e o do erro sao proximos, entao o erro nunca depende so da cor */
+.erro-icone {
+  flex: none;
+  margin-right: 6px;
+  vertical-align: -3px;
 }
 
 .senha-enviar {
@@ -2104,7 +2278,7 @@ html.menu-aberto {
   }
 
   .indice-botao {
-    box-shadow: 0 6px 24px rgba(15, 15, 15, 0.12);
+    box-shadow: 0 6px 24px rgba(28, 28, 28, 0.12);
   }
 
   .indice-painel {
@@ -2120,7 +2294,7 @@ html.menu-aberto {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--noise) 0 0 / var(--noise-size), var(--surface);
-    box-shadow: 0 12px 40px rgba(15, 15, 15, 0.14);
+    box-shadow: 0 12px 40px rgba(28, 28, 28, 0.14);
   }
 }
 

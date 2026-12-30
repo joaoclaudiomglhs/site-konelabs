@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, CircleAlert, Search } from "lucide-react";
 import { chaveSerp, regioesSerp, validarConsulta, type ConsultaSerp, type MedicaoSerp } from "@/lib/serp";
 import styles from "./serp.module.css";
 
@@ -184,7 +184,7 @@ export default function AnalisadorSerp({ automatico }: { automatico: boolean }) 
           </div>
         </details>
         <p role="status">{status}</p>
-        {erro && <p role="alert" className={styles.erro}>{erro}</p>}
+        {erro && <p role="alert" className={styles.erro}><CircleAlert className="erro-icone" size={16} aria-hidden="true" />{erro}</p>}
       </form>
 
       <section className={styles.painel} aria-labelledby="historico-serp">

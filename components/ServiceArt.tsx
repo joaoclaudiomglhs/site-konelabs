@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 import type { Servico } from "@/content/site";
 
 // Ilustracoes isometricas (3D) dos servicos, desenhadas em SVG puro, sem dependencia.
-// Paleta fechada do sistema (cinzas da marca) e vermelho #E2313F so em um ou dois detalhes por cena.
+// Cinzas da marca com vermelho #BF212F em um ou dois detalhes por cena, lateral em marrom castanha #704536 e cursor em mostarda #D5A143.
 // Movimento so com transform e opacity (classes .art-*), desligado com prefers-reduced-motion.
 
 const K = 0.866;
@@ -21,7 +21,7 @@ export const TONS = {
   medio: { top: "#3a3a3a", left: "#2b2b2b", right: "#212121" },
   claro: { top: "#6b6b6b", left: "#4a4a4a", right: "#3a3a3a" },
   papel: { top: "#ededed", left: "#c9c9c9", right: "#a3a3a3" },
-  marca: { top: "#e2313f", left: "#be202e", right: "#8e1822" },
+  marca: { top: "#d8434f", left: "#bf212f", right: "#704536" },
 } satisfies Record<string, Tom>;
 
 // Caixa com as tres faces visiveis: topo, face frontal esquerda (y maximo) e face frontal direita (x maximo).
@@ -68,7 +68,7 @@ function Web() {
         <rect x={11} y={30} width={26} height={3} rx={1.5} fill="#6b6b6b" />
         <rect x={11} y={24} width={34} height={2} rx={1} fill="#4a4a4a" />
         <rect x={11} y={20} width={30} height={2} rx={1} fill="#4a4a4a" />
-        <rect className="art-pulse" x={11} y={11} width={14} height={5} rx={2.5} fill="#e2313f" />
+        <rect className="art-pulse" x={11} y={11} width={14} height={5} rx={2.5} fill="#bf212f" />
       </FaceEsquerda>
       <g className="art-bob art-delay-1">
         <Caixa x={44} y={44} z={10} w={14} d={3} h={26} tom={TONS.papel} />
@@ -125,7 +125,7 @@ function Produtos() {
           <rect x={33} y={20} width={11} height={11} rx={1.5} fill="#c9c9c9" />
           <rect x={20} y={33} width={24} height={3} rx={1.5} fill="#a3a3a3" />
           <rect x={20} y={39} width={16} height={3} rx={1.5} fill="#a3a3a3" />
-          <circle className="art-pulse" cx={40} cy={40.5} r={2.6} fill="#e2313f" />
+          <circle className="art-pulse" cx={40} cy={40.5} r={2.6} fill="#bf212f" />
         </Topo>
       </g>
     </>
@@ -139,9 +139,9 @@ function FrontEnd() {
       <Caixa x={0} y={0} z={0} w={64} d={64} h={5} tom={TONS.base} />
       <Caixa x={8} y={26} z={5} w={50} d={10} h={36} tom={TONS.medio} />
       <FaceEsquerda y0={36}>
-        <path d="M16 31 L12 27 L16 23" fill="none" stroke="#e2313f" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M16 31 L12 27 L16 23" fill="none" stroke="#bf212f" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
         <path d="M22 33 L19 21" fill="none" stroke="#6b6b6b" strokeWidth={1.8} strokeLinecap="round" />
-        <path d="M25 31 L29 27 L25 23" fill="none" stroke="#e2313f" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M25 31 L29 27 L25 23" fill="none" stroke="#bf212f" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
         <g className="art-slide">
           <rect x={33} y={30} width={18} height={2} rx={1} fill="#6b6b6b" />
         </g>
@@ -150,7 +150,7 @@ function FrontEnd() {
         </g>
         <rect x={12} y={15} width={30} height={2} rx={1} fill="#4a4a4a" />
         <rect x={12} y={10} width={20} height={2} rx={1} fill="#4a4a4a" />
-        <rect className="art-blink" x={34} y={9} width={1.6} height={5} fill="#e2313f" />
+        <rect className="art-blink" x={34} y={9} width={1.6} height={5} fill="#d5a143" />
       </FaceEsquerda>
       <g className="art-bob art-delay-1">
         <Caixa x={46} y={46} z={9} w={10} d={10} h={10} tom={TONS.papel} />
