@@ -46,7 +46,7 @@ export const cssCarregamento = `
   stroke: #2b2b2b;
 }
 .kl-carregando-arco {
-  stroke: #e2313f;
+  stroke: #db782d;
   stroke-linecap: round;
   stroke-dasharray: 64 225;
 }

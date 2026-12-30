@@ -2,17 +2,23 @@ import Link from "next/link";
 import {
   ArrowRight,
   CalendarClock,
-  ChevronDown,
+  ChartLine,
+  Code,
+  Compass,
   Cpu,
   Factory,
   HeartPulse,
   Landmark,
+  Layers,
   LayoutGrid,
   Mail,
   MapPin,
+  MonitorSmartphone,
   Phone,
+  SearchCheck,
   Ship,
   ShoppingBag,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
@@ -28,6 +34,8 @@ import {
   contato,
   ctaProjeto,
   faq,
+  ferramentaSeoGeo,
+  ferramentaSerp,
   hero,
   projetos,
   servicos,
@@ -76,11 +84,30 @@ function SectionHead({ tag, id, titulo, apoio }: { tag: string; id: string; titu
   );
 }
 
+// Icones dos servicos nos atalhos do hero, pelo mesmo nome usado em content/site.ts.
+const iconesServicos: Record<string, LucideIcon> = {
+  "monitor-smartphone": MonitorSmartphone,
+  compass: Compass,
+  layers: Layers,
+  code: Code,
+  users: Users,
+};
+
+// Atalhos do hero, como a fileira de acoes rapidas de um app: os servicos e as ferramentas gratuitas.
+const atalhos = [
+  ...servicos.map((s) => ({ href: `/servicos/${s.id}`, label: s.titulo, Icone: iconesServicos[s.icone] ?? LayoutGrid })),
+  { href: ferramentaSeoGeo.href, label: "Análise de SEO e GEO", Icone: SearchCheck },
+  { href: ferramentaSerp.href, label: "Analisador de SERP", Icone: ChartLine },
+];
+
+// Mosaico de capas ao lado do titulo: os quatro projetos mais recentes, cada um com rotulo em pilula.
+const destaques = projetos.slice(0, 4);
+
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <RevealGroup className="container">
-        <div className="hero-text">
+      <div className="container hero-grid">
+        <RevealGroup className="hero-text">
           <RevealItem>
             <p className="hero-aviso">
               {hero.aviso.texto} <strong>{hero.aviso.destaque}</strong>
@@ -104,15 +131,38 @@ export function Hero() {
               </Link>
             </div>
           </RevealItem>
-        </div>
-      </RevealGroup>
-      {/* Indicador de rolagem, como na capa da proposta comercial: mouse com ponto que desce e seta que pulsa */}
-      <a className="scroll-cue" href="#servicos" aria-label="Rolar para os serviços">
-        <span className="scroll-mouse" aria-hidden="true">
-          <i />
-        </span>
-        <ChevronDown className="scroll-chev" size={18} aria-hidden="true" />
-      </a>
+        </RevealGroup>
+
+        <RevealGroup as="ul" className="hero-mosaico" aria-label="Projetos recentes">
+          {destaques.map((p) => (
+            <RevealItem as="li" key={p.slug} className="hero-peca">
+              <Link href={`/projetos/${p.slug}`} className="hero-peca-link">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.capa} alt="" />
+                <span className="hero-pilula">
+                  {p.nome}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </span>
+              </Link>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </div>
+
+      <nav className="container atalhos-wrap" aria-label="Atalhos">
+        <RevealGroup as="ul" className="atalhos">
+          {atalhos.map(({ href, label, Icone }) => (
+            <RevealItem as="li" key={href}>
+              <Link href={href} className="atalho">
+                <span className="atalho-icone" aria-hidden="true">
+                  <Icone size={26} strokeWidth={1.75} />
+                </span>
+                <span className="atalho-label">{label}</span>
+              </Link>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </nav>
     </section>
   );
 }
@@ -181,7 +231,7 @@ export function Projetos({ cabecalho = true }: SecaoProps) {
 
 export function Clientes() {
   return (
-    <section className="section" id="clientes" aria-labelledby="clientes-title">
+    <section className="section section-band" id="clientes" aria-labelledby="clientes-title">
       <div className="container">
         <SectionHead tag="Clientes" id="clientes-title" titulo="Marcas que confiam no nosso trabalho" />
         <RevealGroup as="ul" className="clients-grid">
@@ -248,7 +298,7 @@ export function Sobre({ cabecalho = true }: SecaoProps) {
 
 export function Faq() {
   return (
-    <section className="section" id="faq" aria-labelledby="faq-title">
+    <section className="section section-band" id="faq" aria-labelledby="faq-title">
       <div className="container faq-grid">
         <SectionHead tag="FAQ" id="faq-title" titulo={faq.titulo} apoio={faq.apoio} />
         <FaqList itens={faq.itens} />
