@@ -25,11 +25,11 @@ const COR = {
   papel: 0xededed,
   // Detalhes de destaque nos cards e pontos de luz
   marca: 0xdb782d,
-  // Cores do logo: moldura laranja e letras marrons na frente, tons mais escuros nas laterais da extrusao
-  moldura: 0xdb782d,
-  molduraLateral: 0x894221,
-  letras: 0x7b4120,
-  letrasLateral: 0x4a2713,
+  // Cores do logo: moldura e letras em laranja na frente, tons mais escuros nas laterais da extrusao
+  moldura: 0xea7100,
+  molduraLateral: 0x943d15,
+  letras: 0xea7100,
+  letrasLateral: 0x943d15,
 };
 
 // ---------- Formas do logo ----------
@@ -290,7 +290,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   // Painel da esquerda branco; o da direita com a sombra da dobra junto da emenda, como no logo.
   const texDobra = textura(256, 4, (c, w, h) => {
     const g = c.createLinearGradient(0, 0, w, 0);
-    [[0, "#f2d3ae"], [0.13, "#f7e0c6"], [0.24, "#fbecdc"], [0.36, "#fdf6ee"], [0.5, "#ffffff"]].forEach(([o, cor]) => g.addColorStop(o as number, cor as string));
+    [[0, "#ffd9b3"], [0.13, "#ffe4c9"], [0.24, "#ffefdf"], [0.36, "#fff7ef"], [0.5, "#ffffff"]].forEach(([o, cor]) => g.addColorStop(o as number, cor as string));
     c.fillStyle = g;
     c.fillRect(0, 0, w, h);
   });
