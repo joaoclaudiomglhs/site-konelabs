@@ -25,8 +25,8 @@
   --warning: #8b480b;
   --danger: #c62828;
 
-  /* Inter em toda a interface. Space Mono so em rotulos pequenos, metadados e numeros de apoio. */
-  --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Sora em toda a interface. Space Mono so em rotulos pequenos, metadados e numeros de apoio. */
+  --font: "Sora Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font);
   --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --container: 1180px;
