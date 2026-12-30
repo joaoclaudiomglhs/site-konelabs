@@ -21,17 +21,17 @@ function Simbolo() {
     <g transform="translate(0 -70) scale(0.34) translate(-500 -499.5)">
       <defs>
         <linearGradient id="hero-dobra" x1="500" y1="0" x2="773" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#d9d9d9" />
-          <stop offset="0.13" stopColor="#e8e8e8" />
-          <stop offset="0.24" stopColor="#f3f3f3" />
-          <stop offset="0.36" stopColor="#fbfbfb" />
+          <stop offset="0" stopColor="#f2d3ae" />
+          <stop offset="0.13" stopColor="#f7e0c6" />
+          <stop offset="0.24" stopColor="#fbecdc" />
+          <stop offset="0.36" stopColor="#fdf6ee" />
           <stop offset="0.5" stopColor="#ffffff" />
         </linearGradient>
       </defs>
       <path fill="#ffffff" d="M227 237H500V789H227Z" />
       <path fill="url(#hero-dobra)" d="M500 211H773V763H500Z" />
-      <g fill="#be202e">
-        <path fillRule="evenodd" d="M179 189H500V162H821V811H500V837H179ZM227 237V789H500V763H773V211H500V237Z" />
+      <path fill="#db782d" fillRule="evenodd" d="M179 189H500V162H821V811H500V837H179ZM227 237V789H500V763H773V211H500V237Z" />
+      <g fill="#7b4120">
         <path d="M264 288.5H318.2L363.5 360.8L408.8 288.5H463V475.5H412V369L363.5 441.8L315.2 369V475.5H264Z" />
         <path fillRule="evenodd" d="M636.4 259A101.4 97.75 0 1 1 636.4 454.5A101.4 97.75 0 1 1 636.4 259ZM636.4 305.6A48.6 51.1 0 1 0 636.4 407.8A48.6 51.1 0 1 0 636.4 305.6Z" />
         <path d="M263.5 548.2H321.5L364.2 666.2L406.8 548.2H463.8L387.5 737H339Z" />

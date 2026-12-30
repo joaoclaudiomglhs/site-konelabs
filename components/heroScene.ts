@@ -25,9 +25,11 @@ const COR = {
   papel: 0xededed,
   // Detalhes de destaque nos cards e pontos de luz
   marca: 0xdb782d,
-  // Cores do logo: vermelho da marca na frente, tom mais escuro nas laterais da extrusao
-  logo: 0xbe202e,
-  logoLateral: 0x7e1520,
+  // Cores do logo: moldura laranja e letras marrons na frente, tons mais escuros nas laterais da extrusao
+  moldura: 0xdb782d,
+  molduraLateral: 0x894221,
+  letras: 0x7b4120,
+  letrasLateral: 0x4a2713,
 };
 
 // ---------- Formas do logo ----------
@@ -60,7 +62,7 @@ function formasDoLogo() {
   const v = poligono([[263.5, 548.2], [321.5, 548.2], [364.2, 666.2], [406.8, 548.2], [463.8, 548.2], [387.5, 737], [339, 737]]) as THREE.Shape;
   const a = poligono([[611.5, 522.5], [661.5, 522.5], [740.5, 711.5], [686.2, 711.5], [671.2, 677.8], [600, 677.8], [585.5, 711.5], [531.8, 711.5]]) as THREE.Shape;
   a.holes.push(poligono([[635.5, 585.3], [656.2, 637.7], [614.8, 637.7]], THREE.Path));
-  return [molduras, m, o, v, a];
+  return { molduras: [molduras], letras: [m, o, v, a] };
 }
 
 // ---------- Texturas desenhadas em canvas ----------
@@ -274,15 +276,21 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   const escala = 3.3 / LOGO.altura; // aqui o logo mede 3.3 de altura
   const simbolo = new THREE.Group();
   const espessura = 46;
-  const logoGeo = new THREE.ExtrudeGeometry(formasDoLogo(), { depth: espessura, bevelEnabled: false, curveSegments: 48 });
+  const formas = formasDoLogo();
+  const extrusao = { depth: espessura, bevelEnabled: false, curveSegments: 48 };
+  const molduraGeo = new THREE.ExtrudeGeometry(formas.molduras, extrusao);
+  const letrasGeo = new THREE.ExtrudeGeometry(formas.letras, extrusao);
   // Grupo 0 da ExtrudeGeometry: frente e verso; grupo 1: laterais.
-  const matLogoFrente = new THREE.MeshBasicMaterial({ color: COR.logo, fog: false });
-  const matLogoLateral = new THREE.MeshBasicMaterial({ color: COR.logoLateral, fog: false });
-  const logo = new THREE.Mesh(logoGeo, [matLogoFrente, matLogoLateral]);
+  const matMolduraFrente = new THREE.MeshBasicMaterial({ color: COR.moldura, fog: false });
+  const matMolduraLateral = new THREE.MeshBasicMaterial({ color: COR.molduraLateral, fog: false });
+  const matLetrasFrente = new THREE.MeshBasicMaterial({ color: COR.letras, fog: false });
+  const matLetrasLateral = new THREE.MeshBasicMaterial({ color: COR.letrasLateral, fog: false });
+  const moldura = new THREE.Mesh(molduraGeo, [matMolduraFrente, matMolduraLateral]);
+  const letras = new THREE.Mesh(letrasGeo, [matLetrasFrente, matLetrasLateral]);
   // Painel da esquerda branco; o da direita com a sombra da dobra junto da emenda, como no logo.
   const texDobra = textura(256, 4, (c, w, h) => {
     const g = c.createLinearGradient(0, 0, w, 0);
-    [[0, "#d9d9d9"], [0.13, "#e8e8e8"], [0.24, "#f3f3f3"], [0.36, "#fbfbfb"], [0.5, "#ffffff"]].forEach(([o, cor]) => g.addColorStop(o as number, cor as string));
+    [[0, "#f2d3ae"], [0.13, "#f7e0c6"], [0.24, "#fbecdc"], [0.36, "#fdf6ee"], [0.5, "#ffffff"]].forEach(([o, cor]) => g.addColorStop(o as number, cor as string));
     c.fillStyle = g;
     c.fillRect(0, 0, w, h);
   });
@@ -293,7 +301,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   painelEsq.position.set(ponto(363.5, 0).x, ponto(0, 513).y, 0.5);
   const painelDir = new THREE.Mesh(painelGeo, matPainelDir);
   painelDir.position.set(ponto(636.5, 0).x, ponto(0, 487).y, 0.5);
-  simbolo.add(painelEsq, painelDir, logo);
+  simbolo.add(painelEsq, painelDir, moldura, letras);
   simbolo.scale.setScalar(escala);
   simbolo.position.y = 0.35;
   // Leve giro para mostrar a espessura das letras.
@@ -330,7 +338,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
     return { ...o, grupo };
   });
 
-  const descartaveis: { dispose: () => void }[] = [logoGeo, matLogoFrente, matLogoLateral, texDobra, painelGeo, matPainelEsq, matPainelDir, ambiente, pmrem];
+  const descartaveis: { dispose: () => void }[] = [molduraGeo, letrasGeo, matMolduraFrente, matMolduraLateral, matLetrasFrente, matLetrasLateral, texDobra, painelGeo, matPainelEsq, matPainelDir, ambiente, pmrem];
 
   // Linhas pontilhadas das orbitas: o anel gira devagar, entao os tracos parecem correr pela linha.
   const aneis = orbitas.map((o, i) => {
