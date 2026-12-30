@@ -3,8 +3,8 @@
   /* Noise de baixa opacidade: obrigatorio em todo fundo (pagina, header, cards, controles) */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --noise-size: 200px 200px;
-  /* Paleta laranja: fundo creme #FCF8EF, primaria #DB782D, secundarias #894221 e #7B4120, apoio #F7CC9D */
-  --bg: #fcf8ef;
+  /* Paleta laranja: fundo creme #FDF8EE, primaria #EA7100, secundarias #943D15 e #7B4120, apoio #FFCA96 */
+  --bg: #fdf8ee;
   --surface: #ffffff;
   --surface-2: #f6eedf;
   --surface-raised: #f4ebdb;
@@ -16,19 +16,19 @@
   --text: #1c1c1c;
   --text-body: #35302b;
   --text-muted: #6b625a;
-  /* Primaria #DB782D so como preenchimento. Por pedido do Joca, todo botao primario usa texto branco
+  /* Primaria #EA7100 so como preenchimento. Por pedido do Joca, todo botao primario usa texto branco
      (3,1:1: passa para texto grande e negrito, fica abaixo de 4,5:1 para texto pequeno).
-     Laranja como texto ou contorno sobre o fundo fica em 2,9:1, entao texto, links e foco usam a secundaria (6,9:1). */
-  --accent: #db782d;
-  --accent-ink: #894221;
-  --accent-light: #f7cc9d;
+     Laranja como texto ou contorno sobre o fundo fica em 2,9:1, entao texto, links e foco usam a secundaria (6,8:1). */
+  --accent: #ea7100;
+  --accent-ink: #943d15;
+  --accent-light: #ffca96;
   --success: #007a33;
-  /* Hover e pressionado escurecem para as secundarias; o texto passa a branco (7,3:1 e 8,0:1) */
-  --accent-hover: #894221;
+  /* Hover e pressionado escurecem para as secundarias; o texto passa a branco (7,2:1 e 8,0:1) */
+  --accent-hover: #943d15;
   --accent-pressed: #7b4120;
   --on-accent-hover: #ffffff;
   /* Apoio: superficies e aneis de foco */
-  --accent-soft: #f7cc9d;
+  --accent-soft: #ffca96;
   --on-accent: #ffffff;
   --warning: #8b480b;
   /* Erro: sempre com icone e texto */
@@ -51,7 +51,7 @@
   --spring-duration: 0.6s;
 
   /* Blur do menu: parte da estetica Mova Digital */
-  --header-bg: rgba(252, 248, 239, 0.72);
+  --header-bg: rgba(253, 248, 238, 0.72);
   /* Painel do menu mobile e sombra de elementos que flutuam (guidelines, secao 14) */
   --panel-bg: #ffffff;
   --shadow-float: 0 8px 24px rgba(28, 28, 28, 0.12);

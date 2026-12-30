@@ -57,7 +57,7 @@ const ELEMENTOS: Elemento[] = [
           <circle cx={8} cy={31} r={1.2} fill="#6b6b6b" />
           <rect x={5} y={20} width={28} height={3.4} rx={1.7} fill="#6b6b6b" />
           <rect x={5} y={14} width={34} height={2} rx={1} fill="#4a4a4a" />
-          <rect x={5} y={5} width={14} height={5} rx={2.5} fill="#db782d" />
+          <rect x={5} y={5} width={14} height={5} rx={2.5} fill="#ea7100" />
         </FaceEsquerda>
       </>
     ),
@@ -88,7 +88,7 @@ const ELEMENTOS: Elemento[] = [
         <Caixa x={4} y={4} z={24} w={14} d={14} h={2.5} tom={TONS.papel} />
         <Topo z0={26.5}>
           <rect x={6} y={6} width={5} height={5} rx={1} fill="#c9c9c9" />
-          <circle cx={14} cy={14} r={1.6} fill="#db782d" />
+          <circle cx={14} cy={14} r={1.6} fill="#ea7100" />
         </Topo>
       </>
     ),
@@ -114,7 +114,7 @@ const ELEMENTOS: Elemento[] = [
         <FaceEsquerda y0={3}>
           <rect x={2} y={18} width={10} height={2} rx={1} fill="#6b6b6b" />
           <rect x={2} y={8} width={10} height={7} rx={1.5} fill="#c9c9c9" />
-          <rect x={2} y={4} width={6} height={2} rx={1} fill="#db782d" />
+          <rect x={2} y={4} width={6} height={2} rx={1} fill="#ea7100" />
         </FaceEsquerda>
       </>
     ),
@@ -165,7 +165,7 @@ function Orbitas({ frente, pontos }: { frente: boolean; pontos: { x: number; y: 
       {pontos
         .filter((p) => p.frente === frente)
         .map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r={2.6} fill="#db782d" />
+          <circle key={i} cx={p.x} cy={p.y} r={2.6} fill="#ea7100" />
         ))}
     </g>
   );
@@ -241,8 +241,8 @@ export default function HeroArtSvg() {
       >
         <defs>
           <radialGradient id="hero-brilho">
-            <stop offset="0%" stopColor="#db782d" stopOpacity={0.14} />
-            <stop offset="100%" stopColor="#db782d" stopOpacity={0} />
+            <stop offset="0%" stopColor="#ea7100" stopOpacity={0.14} />
+            <stop offset="100%" stopColor="#ea7100" stopOpacity={0} />
           </radialGradient>
         </defs>
         <ellipse cx={0} cy={-60} rx={170} ry={170} fill="url(#hero-brilho)" />
