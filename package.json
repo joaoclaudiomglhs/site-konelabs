@@ -10,7 +10,7 @@
     "imagens": "bash scripts/baixar-imagens.sh"
   },
   "dependencies": {
-    "@fontsource-variable/sora": "^6.0.2",
+    "@fontsource-variable/lexend": "^6.0.2",
     "@fontsource/space-mono": "^5.3.0",
     "@sparticuz/chromium": "153.0.0",
     "lucide-react": "^1.70.0",
