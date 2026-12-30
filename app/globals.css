@@ -3,26 +3,32 @@
   /* Noise de baixa opacidade: obrigatorio em todo fundo (pagina, header, cards, controles) */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --noise-size: 200px 200px;
-  --bg: #ffffff;
+  /* Paleta vermelha: fundo creme quente, primaria #BF212F, secundarias #811D22 e #5B1719, apoio #FFC5B3 */
+  --bg: #fff7f1;
   --surface: #ffffff;
-  --surface-2: #f6f6f6;
-  --surface-raised: #f3f4f6;
-  --line: #e1dfe7;
-  --line-soft: #f6f6f6;
-  --line-strong: #e1dfe7;
+  --surface-2: #fbece5;
+  --surface-raised: #faeae3;
+  --line: #f0ddd5;
+  --line-soft: #fbece5;
+  --line-strong: #f0ddd5;
   /* Borda de campos de formulario: contraste minimo de 3:1 com o fundo (WCAG 1.4.11). */
-  --line-input: #86858c;
-  --text: #101011;
-  --text-body: #2b2b2c;
-  --text-muted: #606266;
-  /* Vermelho da marca Mova Digital (#BE202E): contraste de 6,1:1 sobre branco, serve a texto e botoes */
-  --accent: #be202e;
+  --line-input: #8c7b77;
+  --text: #211a19;
+  --text-body: #3b302e;
+  --text-muted: #6e5f5c;
+  /* Primaria #BF212F: texto branco sobre ela tem 6,0:1; ela sobre o fundo tem 5,7:1.
+     Nao usar texto escuro sobre a primaria (2,8:1) nem texto pequeno em primaria sobre o apoio (4,0:1). */
+  --accent: #bf212f;
   --accent-ink: var(--accent);
   --accent-light: #ff5a66;
   --success: #007a33;
-  --accent-hover: #9e1a26;
+  --accent-hover: #811d22;
+  --accent-pressed: #5b1719;
+  /* Apoio: so em superficies e aneis de foco, nunca como cor de texto pequeno em vermelho */
+  --accent-soft: #ffc5b3;
   --on-accent: #ffffff;
   --warning: #8b480b;
+  /* Erro: sempre com icone e texto, para nao se confundir com o vermelho da marca */
   --danger: #c62828;
 
   /* Inter em toda a interface. Space Mono so em rotulos pequenos, metadados e numeros de apoio. */
@@ -40,10 +46,10 @@
   --spring-duration: 0.6s;
 
   /* Blur do menu: parte da estetica Mova Digital */
-  --header-bg: rgba(255, 255, 255, 0.72);
+  --header-bg: rgba(255, 247, 241, 0.72);
   /* Painel do menu mobile e sombra de elementos que flutuam (guidelines, secao 14) */
   --panel-bg: #ffffff;
-  --shadow-float: 0 8px 24px rgba(15, 15, 15, 0.12);
+  --shadow-float: 0 8px 24px rgba(33, 26, 25, 0.12);
 }
 
 *,
@@ -89,7 +95,7 @@ body {
   position: absolute;
   width: clamp(200px, 30vw, 420px);
   aspect-ratio: 1;
-  background-image: radial-gradient(circle, #cbc9d3 1.3px, transparent 1.8px);
+  background-image: radial-gradient(circle, #e3c9bf 1.3px, transparent 1.8px);
   background-size: 20px 20px;
 }
 
@@ -354,6 +360,11 @@ button {
 
 .btn:active {
   transform: translateY(0);
+}
+
+.btn-primary:active {
+  background: var(--accent-pressed);
+  border-color: var(--accent-pressed);
 }
 
 /* O icone se desloca na direcao da seta, com mola */
@@ -1801,7 +1812,7 @@ html.menu-aberto {
 .senha-campo input:focus-visible {
   outline: none;
   border-color: var(--accent-ink);
-  box-shadow: 0 0 0 3px rgba(190, 32, 46, 0.2);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .senha-campo input[aria-invalid="true"] {
@@ -1837,6 +1848,13 @@ html.menu-aberto {
 
 .senha-erro:empty {
   min-height: 0;
+}
+
+/* Icone de erro: o vermelho da marca e o do erro sao proximos, entao o erro nunca depende so da cor */
+.erro-icone {
+  flex: none;
+  margin-right: 6px;
+  vertical-align: -3px;
 }
 
 .senha-enviar {
@@ -2104,7 +2122,7 @@ html.menu-aberto {
   }
 
   .indice-botao {
-    box-shadow: 0 6px 24px rgba(15, 15, 15, 0.12);
+    box-shadow: 0 6px 24px rgba(33, 26, 25, 0.12);
   }
 
   .indice-painel {
@@ -2120,7 +2138,7 @@ html.menu-aberto {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--noise) 0 0 / var(--noise-size), var(--surface);
-    box-shadow: 0 12px 40px rgba(15, 15, 15, 0.14);
+    box-shadow: 0 12px 40px rgba(33, 26, 25, 0.14);
   }
 }
 

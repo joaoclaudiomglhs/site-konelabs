@@ -30,7 +30,7 @@ function Simbolo() {
       </defs>
       <path fill="#ffffff" d="M227 237H500V789H227Z" />
       <path fill="url(#hero-dobra)" d="M500 211H773V763H500Z" />
-      <g fill="#be202e">
+      <g fill="#bf212f">
         <path fillRule="evenodd" d="M179 189H500V162H821V811H500V837H179ZM227 237V789H500V763H773V211H500V237Z" />
         <path d="M264 288.5H318.2L363.5 360.8L408.8 288.5H463V475.5H412V369L363.5 441.8L315.2 369V475.5H264Z" />
         <path fillRule="evenodd" d="M636.4 259A101.4 97.75 0 1 1 636.4 454.5A101.4 97.75 0 1 1 636.4 259ZM636.4 305.6A48.6 51.1 0 1 0 636.4 407.8A48.6 51.1 0 1 0 636.4 305.6Z" />

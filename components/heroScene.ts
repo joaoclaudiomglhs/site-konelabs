@@ -16,7 +16,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 export type Cena = { destruir: () => void };
 
 const COR = {
-  fundo: 0xffffff,
+  fundo: 0xfff7f1,
   g1: 0x1b1b1b,
   faceCartao: 0xf6f6f6,
   corpoCartao: 0xe2e2e5,
@@ -26,8 +26,8 @@ const COR = {
   // Detalhes de destaque nos cards e pontos de luz
   marca: 0xe2313f,
   // Cores do logo: vermelho da marca na frente, tom mais escuro nas laterais da extrusao
-  logo: 0xbe202e,
-  logoLateral: 0x7e1520,
+  logo: 0xbf212f,
+  logoLateral: 0x811d22,
 };
 
 // ---------- Formas do logo ----------
@@ -171,7 +171,7 @@ const FACES = {
     c.lineCap = "round";
     c.lineJoin = "round";
     c.lineWidth = 16;
-    c.strokeStyle = "#be202e";
+    c.strokeStyle = "#bf212f";
     c.beginPath();
     c.moveTo(110, 70); c.lineTo(66, 114); c.lineTo(110, 158);
     c.moveTo(200, 70); c.lineTo(244, 114); c.lineTo(200, 158);
@@ -180,7 +180,7 @@ const FACES = {
     c.beginPath(); c.moveTo(170, 60); c.lineTo(140, 168); c.stroke();
     retangulo(c, 66, 206, w * 0.58, 18, 9, COR.g4);
     retangulo(c, 66, 242, w * 0.36, 18, 9, 0xa3a3a3);
-    retangulo(c, 66 + w * 0.36 + 16, 236, 8, 30, 4, "#be202e");
+    retangulo(c, 66 + w * 0.36 + 16, 236, 8, 30, 4, "#bf212f");
   },
   celular: (c: CanvasRenderingContext2D, w: number, h: number) => {
     retangulo(c, 0, 0, w, h, 44, COR.papel);

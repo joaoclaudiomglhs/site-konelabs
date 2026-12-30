@@ -21,7 +21,7 @@ export const TONS = {
   medio: { top: "#3a3a3a", left: "#2b2b2b", right: "#212121" },
   claro: { top: "#6b6b6b", left: "#4a4a4a", right: "#3a3a3a" },
   papel: { top: "#ededed", left: "#c9c9c9", right: "#a3a3a3" },
-  marca: { top: "#e2313f", left: "#be202e", right: "#8e1822" },
+  marca: { top: "#e2313f", left: "#bf212f", right: "#811d22" },
 } satisfies Record<string, Tom>;
 
 // Caixa com as tres faces visiveis: topo, face frontal esquerda (y maximo) e face frontal direita (x maximo).
