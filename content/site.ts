@@ -326,7 +326,7 @@ export const projetos: Projeto[] = [
     descricao:
       "Site de Pedro Nomu, tatuador e artista visual em Brasília. Reúne portfólio autoral, processo criativo, informações do estúdio e canais para agendamento.",
     url: "https://www.pedronomu.com.br/",
-    capa: "/capas/pedro-nomu.png",
+    capa: "/capas/pedro-nomu.jpg",
     entregas: ["Design do site", "Desenvolvimento do site"],
     ferramentas: ["Web"],
     desafio:
@@ -344,7 +344,7 @@ export const projetos: Projeto[] = [
     descricao:
       "Internet por fibra óptica para residências, empresas e provedores, líder no mercado do Norte e Nordeste do Brasil.",
     url: "https://aranetplay.com.br/",
-    capa: "/capas/aranet-play.png",
+    capa: "/capas/aranet-play.jpg",
     entregas: ["Design do site", "Desenvolvimento em Framer"],
     ferramentas: ["Framer"],
   },
@@ -357,7 +357,7 @@ export const projetos: Projeto[] = [
     descricao:
       "Um dos maiores grupos privados de saúde do Centro-Oeste, com mais de 10 hospitais e mais de 1 milhão de pacientes atendidos por ano.",
     url: "https://gruposanta.com.br/",
-    capa: "/capas/grupo-santa.png",
+    capa: "/capas/grupo-santa.jpg",
     entregas: ["Design do site", "Desenvolvimento em Framer"],
     ferramentas: ["Framer"],
   },
@@ -371,7 +371,7 @@ export const projetos: Projeto[] = [
       "Fundada na França, é uma das maiores representantes de empresas de segurança no Brasil, com equipamentos para áreas militares, indústria e esporte.",
     // O site atual aponta para brasimpex.framer.website; a faixa de clientes usa o dominio oficial.
     url: "https://www.brasimpex.com.br/",
-    capa: "/capas/brasimpex.png",
+    capa: "/capas/brasimpex.jpg",
     entregas: ["Design do site", "Desenvolvimento em Framer"],
     ferramentas: ["Framer"],
   },
@@ -384,7 +384,7 @@ export const projetos: Projeto[] = [
     descricao:
       "Uma das primeiras associações de manufatura reversa do mundo, que trabalha pelo reconhecimento da cadeia formal de reciclagem de eletrônicos como um segmento econômico próspero e sustentável.",
     url: "https://abramar.org/",
-    capa: "/capas/abramar.png",
+    capa: "/capas/abramar.jpg",
     video: "/videos/abramar.mp4",
     entregas: ["Branding", "Design do site", "Desenvolvimento em Framer"],
     ferramentas: ["Framer"],
@@ -398,7 +398,7 @@ export const projetos: Projeto[] = [
     descricao:
       "Health tech focada em gestão de saúde, que leva inovação e eficiência para redes hospitalares privadas no Brasil.",
     url: "https://www.invisual.com.br/",
-    capa: "/capas/invisual.png",
+    capa: "/capas/invisual.jpg",
     entregas: ["Design do site", "Desenvolvimento em Framer"],
     ferramentas: ["Framer"],
   },
@@ -411,7 +411,7 @@ export const projetos: Projeto[] = [
     // O site atual nao tem descricao para este projeto. Texto pendente.
     descricao: "Descrição do projeto pendente.",
     url: "https://autoinsp.framer.website/",
-    capa: "/capas/autoinsp.png",
+    capa: "/capas/autoinsp.jpg",
     entregas: ["Design do site", "Desenvolvimento em Framer"],
     ferramentas: ["Framer"],
   },
