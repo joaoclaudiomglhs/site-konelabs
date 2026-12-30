@@ -16,7 +16,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 export type Cena = { destruir: () => void };
 
 const COR = {
-  fundo: 0xffffff,
+  fundo: 0xfcf8ef,
   g1: 0x1b1b1b,
   faceCartao: 0xf6f6f6,
   corpoCartao: 0xe2e2e5,
@@ -24,7 +24,7 @@ const COR = {
   g4: 0x6b6b6b,
   papel: 0xededed,
   // Detalhes de destaque nos cards e pontos de luz
-  marca: 0xe2313f,
+  marca: 0xdb782d,
   // Cores do logo: vermelho da marca na frente, tom mais escuro nas laterais da extrusao
   logo: 0xbe202e,
   logoLateral: 0x7e1520,
@@ -171,7 +171,7 @@ const FACES = {
     c.lineCap = "round";
     c.lineJoin = "round";
     c.lineWidth = 16;
-    c.strokeStyle = "#be202e";
+    c.strokeStyle = "#db782d";
     c.beginPath();
     c.moveTo(110, 70); c.lineTo(66, 114); c.lineTo(110, 158);
     c.moveTo(200, 70); c.lineTo(244, 114); c.lineTo(200, 158);
@@ -180,7 +180,7 @@ const FACES = {
     c.beginPath(); c.moveTo(170, 60); c.lineTo(140, 168); c.stroke();
     retangulo(c, 66, 206, w * 0.58, 18, 9, COR.g4);
     retangulo(c, 66, 242, w * 0.36, 18, 9, 0xa3a3a3);
-    retangulo(c, 66 + w * 0.36 + 16, 236, 8, 30, 4, "#be202e");
+    retangulo(c, 66 + w * 0.36 + 16, 236, 8, 30, 4, "#db782d");
   },
   celular: (c: CanvasRenderingContext2D, w: number, h: number) => {
     retangulo(c, 0, 0, w, h, 44, COR.papel);
@@ -259,7 +259,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   const principal = new THREE.DirectionalLight(0xffffff, 2.8);
   principal.position.set(-5, 6, 6);
   cena.add(principal);
-  const preenchimento = new THREE.DirectionalLight(0xffd6da, 0.35);
+  const preenchimento = new THREE.DirectionalLight(0xffe2c4, 0.35);
   preenchimento.position.set(6, -1, 4);
   cena.add(preenchimento);
   const contraluz = new THREE.DirectionalLight(0xffffff, 1.4);
@@ -302,8 +302,8 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   // So os elementos em volta se movem.
   cena.add(simbolo);
 
-  // Brilho vermelho atras do simbolo e sombra de contato abaixo dele
-  const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: gradienteRadial("rgba(226,49,63,A)", 0.16), depthWrite: false, transparent: true }));
+  // Brilho laranja atras do simbolo e sombra de contato abaixo dele
+  const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: gradienteRadial("rgba(219,120,45,A)", 0.16), depthWrite: false, transparent: true }));
   brilho.scale.set(7.5, 7.5, 1);
   brilho.position.set(0, 0.2, -2.5);
   raiz.add(brilho);
@@ -346,7 +346,7 @@ export function criarCena(host: HTMLElement, opcoes: { reduzir: boolean }): Cena
   });
 
   // Pontos de luz que percorrem as orbitas
-  const texPonto = gradienteRadial("rgba(226,49,63,A)", 1);
+  const texPonto = gradienteRadial("rgba(219,120,45,A)", 1);
   descartaveis.push(texPonto);
   const pontos = orbitas.flatMap((o, i) =>
     [0, Math.PI].slice(0, i === 1 ? 2 : 1).map((fase) => {
