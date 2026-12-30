@@ -16,7 +16,8 @@
   --text: #1c1c1c;
   --text-body: #35302b;
   --text-muted: #6b625a;
-  /* Primaria #DB782D so como preenchimento: texto escuro sobre ela tem 5,5:1, branco teria so 3,1:1.
+  /* Primaria #DB782D so como preenchimento. Por pedido do Joca, todo botao primario usa texto branco
+     (3,1:1: passa para texto grande e negrito, fica abaixo de 4,5:1 para texto pequeno).
      Laranja como texto ou contorno sobre o fundo fica em 2,9:1, entao texto, links e foco usam a secundaria (6,9:1). */
   --accent: #db782d;
   --accent-ink: #894221;
@@ -28,7 +29,7 @@
   --on-accent-hover: #ffffff;
   /* Apoio: superficies e aneis de foco */
   --accent-soft: #f7cc9d;
-  --on-accent: #1c1c1c;
+  --on-accent: #ffffff;
   --warning: #8b480b;
   /* Erro: sempre com icone e texto */
   --danger: #c62828;
@@ -460,17 +461,25 @@ button {
   max-width: calc(var(--container) + var(--gutter) * 2);
   padding-inline: 12px 8px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--noise) 0 0 / var(--noise-size), rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: 0 2px 8px rgba(60, 40, 20, 0.06);
+  /* Vidro como no menu do Inter: branco bem translucido com desfoque forte, o conteudo aparece por tras */
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 2px 12px rgba(60, 40, 20, 0.06);
   transition: box-shadow 0.3s var(--ease);
 }
 
 .header[data-scrolled="true"] .header-inner,
 .header[data-menu-aberto] .header-inner {
-  box-shadow: 0 8px 28px rgba(60, 40, 20, 0.12);
+  box-shadow: 0 8px 28px rgba(60, 40, 20, 0.1);
+}
+
+/* Sem suporte a desfoque, o fundo fica quase opaco para o texto do menu continuar legivel */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header-inner {
+    background: rgba(255, 255, 255, 0.94);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -506,15 +515,17 @@ button {
   min-height: 44px;
   padding: 8px 12px;
   border-radius: 999px;
-  color: var(--text-muted);
+  /* Cor do texto principal: o menu e translucido e precisa de contraste sobre qualquer fundo */
+  color: var(--text);
   font-size: .925rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: color 0.2s var(--ease);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
 .header-item:hover {
   color: var(--text);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .header-contato,
