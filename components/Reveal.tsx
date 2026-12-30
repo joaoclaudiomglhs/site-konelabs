@@ -19,16 +19,18 @@ type Props = {
   children: ReactNode;
   className?: string;
   as?: "div" | "ul" | "section";
+  "aria-label"?: string;
 };
 
 const groupTags = { div: m.div, ul: m.ul, section: m.section };
 const itemTags = { div: m.div, li: m.li };
 
-export function RevealGroup({ children, className, as = "div" }: Props) {
+export function RevealGroup({ children, className, as = "div", "aria-label": ariaLabel }: Props) {
   const Tag = groupTags[as];
   return (
     <Tag
       className={className}
+      aria-label={ariaLabel}
       variants={group}
       initial="hidden"
       whileInView="show"
